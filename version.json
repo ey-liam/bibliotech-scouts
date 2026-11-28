@@ -1,8 +1,8 @@
 {
-  "version": "10.3.0",
-  "mobileVersion": "4.3.0",
-  "cache": "bibliotech-scout-v64",
-  "releasedAt": "2026-11-26",
+  "version": "10.4.0",
+  "mobileVersion": "4.4.0",
+  "cache": "bibliotech-scout-v65",
+  "releasedAt": "2026-11-28",
   "schemaCookieVersion": "9.7",
-  "notes": "Versión 10.3.0 / Mobile 4.3.0: Colores corregidos en los 4 Ejes Temáticos (Salud azul, Habilidades naranja, Ambiente verde, Paz rosa); listas renovadas de Tu Mochila (Campamento, Ataque de 1 día sin equipo pesado de dormir y De Bolsillo con referencia ASMAC); rediseño completo de los 10 Nudos y Amarres SVG reales; citas oficiales ASMAC en Silbato; renovación visual de La Fogata; barra ordenada con Guía en 2.º lugar y nombres exactos sin botones cruzados; 35+ nuevas preguntas en FAQ; explicación ampliada en Bienvenida y Modal automático de Novedades."
+  "notes": "Versión 10.4.0 / Mobile 4.4.0: Correcciones reales basadas en telemetría (CPRC y CNRC ordenados sin duplicar resumen, CarpetApp para Scouters, JSN 25.137 completo, Aventuras en la Naturaleza en las 4 secciones con tolerancia a errores, Plantilla P2.0.1 transversal PJOS); integración directa Llenar en Editor desde el visor de documentos para los 16 formatos editables; filtro rápido por categorías en Editor de archivos; sincronización del menú desplegable con la vista activa y animaciones GPU más fluidas en claro y oscuro."
 }

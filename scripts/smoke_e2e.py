@@ -533,7 +533,7 @@ def run_e2e(test_webkit: bool = False):
             wn_ctx = browser.new_context(viewport={"width": 1440, "height": 900})
             wn_page = wn_ctx.new_page()
             wn_page.add_init_script(
-                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '10.2.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
+                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '10.3.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
             )
             wn_page.goto("http://127.0.0.1:18775/", wait_until="networkidle")
             wn_page.wait_for_selector("#whatsNewModal:not(.hidden)", timeout=4000)
@@ -541,7 +541,7 @@ def run_e2e(test_webkit: bool = False):
             assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper() and "CAMBIADO" in wn_txt.upper() and "ELIMINADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
             wn_page.click("#whatsNewAcceptBtn")
             wn_page.locator("#whatsNewModal").wait_for(state="hidden", timeout=3000)
-            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "10.3.0", "No guardó versión vista tras cerrar #whatsNewModal"
+            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "10.4.0", "No guardó versión vista tras cerrar #whatsNewModal"
             wn_ctx.close()
 
             page.click('.desktop-quick-nav [data-bt-go-view="inicio"]')
@@ -562,6 +562,59 @@ def run_e2e(test_webkit: bool = False):
             page.wait_for_selector("#answerContainer:not(.hidden)", timeout=5000)
             ans_manada = page.locator("#answerBody").inner_text()
             assert "Cazaderos" in ans_manada and "P2.1" in ans_manada, f"Consulta Manada con typo falló: {ans_manada}"
+
+            # Regresiones v10.4.0 basadas en reportes reales de telemetría
+            page.fill("#askInput", "¿Qué es el CPRC y qué es el CNRC (Comité Nacional de la Red de Caminantes) y quiénes son sus integrantes actuales?")
+            page.click("#askSubmitBtn")
+            page.wait_for_selector("#answerContainer:not(.hidden)", timeout=5000)
+            ans_cprc = page.locator("#answerBody").inner_text()
+            assert ans_cprc.count("En concreto:") <= 1, f"Encabezado En concreto duplicado en CPRC/CNRC: {ans_cprc[:320]}"
+            assert "1." in ans_cprc and "2." in ans_cprc and ans_cprc.index("1.") < ans_cprc.index("2."), f"Orden 1->2 incorrecto en CPRC/CNRC: {ans_cprc[:320]}"
+            assert "Anamari" in ans_cprc and "CNRC" in ans_cprc, f"Faltan integrantes del CNRC: {ans_cprc[:320]}"
+
+            page.fill("#askInput", "¿Qué es CarpetApp y para qué sirve a los Scouters?")
+            page.click("#askSubmitBtn")
+            page.wait_for_selector("#answerContainer:not(.hidden)", timeout=5000)
+            ans_carp = page.locator("#answerBody").inner_text()
+            assert "ExplorApp" in ans_carp and "Scouters" in ans_carp and "Derechos Reservados" not in ans_carp, f"CarpetApp devolvió portada o texto incompleto: {ans_carp[:260]}"
+
+            page.fill("#askInput", "aventuas en la naturaleza")
+            page.click("#askSubmitBtn")
+            page.wait_for_selector("#answerContainer:not(.hidden)", timeout=5000)
+            ans_av = page.locator("#answerBody").inner_text()
+            assert "Aventuras en la Naturaleza" in ans_av and "Manada" in ans_av and "Clan" in ans_av, f"Typo aventuas no devolvió guía de 4 secciones: {ans_av[:260]}"
+
+            page.fill("#askInput", "¿Qué secciones del Movimiento Scout pueden utilizar «Plantilla P2.0.1 — Anexo Evaluación Auxiliar de Acciones Educativas»?")
+            page.click("#askSubmitBtn")
+            page.wait_for_selector("#answerContainer:not(.hidden)", timeout=5000)
+            ans_p201 = page.locator("#answerBody").inner_text()
+            assert "todas las secciones" in ans_p201.lower() and "Manada" in ans_p201 and "Tropa" in ans_p201, f"P2.0.1 siguió restringida a una sola sección: {ans_p201[:260]}"
+
+            # Sincronización del menú desplegable (#navegacion-principal) con la vista activa
+            page.click('.desktop-quick-nav [data-bt-go-view="skills"]')
+            assert page.locator('#navegacion-principal a[data-bt-go-view="skills"]').evaluate("el => el.classList.contains('active')"), "#navegacion-principal no marcó Skills como activo"
+
+            # Integración contextual Visor (#docModal) -> Llenar en Editor -> Editor de archivos (y filtro de 16 plantillas)
+            page.click('.desktop-quick-nav [data-bt-go-view="biblioteca"]')
+            page.click('#btLibraryModeBar [data-lib-mode="shelves"]')
+            page.click('#libraryShelfTabs [data-shelf="formatos"]')
+            page.fill("#libraryFilterInput", "FICHA SALUD 2026 EDITABLE")
+            page.wait_for_timeout(200)
+            page.locator("#libraryBookshelfGrid .book-read-btn").first.click()
+            page.wait_for_selector("#docModal:not(.hidden)", timeout=4000)
+            assert page.locator("#modalFillInEditorBtn").is_visible(), "Botón Llenar en Editor no visible para Ficha de Salud"
+            page.click("#modalFillInEditorBtn")
+            page.locator("#docModal").wait_for(state="hidden", timeout=3000)
+            assert page.evaluate("document.documentElement.getAttribute('data-bt-active-view') === 'formatos'"), "Llenar en Editor no cambió a formatos"
+            assert page.locator("#sfTemplateSelect").input_value() == "salud", "Llenar en Editor no cargó plantilla salud"
+            assert page.locator('#btEditorFormatFilterBar [data-tpl-filter="all"]').is_visible(), "Falta barra de filtro #btEditorFormatFilterBar"
+            page.click('#btEditorFormatFilterBar [data-tpl-filter="insignias_p9"]')
+            assert page.locator('#smartFormTemplateCards [data-template-card]:not(.hidden)').count() == 4, "Filtro P9 debe mostrar exactamente 4 tarjetas"
+            page.click('#btEditorFormatFilterBar [data-tpl-filter="all"]')
+            assert page.locator('#smartFormTemplateCards [data-template-card]:not(.hidden)').count() == 16, "Filtro Todos debe mostrar las 16 tarjetas"
+            page.click('.desktop-quick-nav [data-bt-go-view="biblioteca"]')
+            page.click("#resetLibraryFiltersBtn")
+            page.click('.desktop-quick-nav [data-bt-go-view="inicio"]')
 
             # Verificar contraste real en Modo oscuro (esperando >=350ms tras activar transiciones CSS)
             page.emulate_media(color_scheme="dark")
@@ -644,7 +697,14 @@ def run_e2e(test_webkit: bool = False):
             page.emulate_media(color_scheme="light")
             page.wait_for_function("() => document.documentElement.getAttribute('data-camp-mode') === 'false'", timeout=3000)
 
-            # Vista 1200px sin desborde
+            # Vista 1272px y 1200px sin desborde
+            page.set_viewport_size({"width": 1272, "height": 720})
+            page.wait_for_timeout(150)
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Desktop 1272px horizontal overflow"
+            nav_wrap_ok = page.evaluate(
+                "() => { const hdr = document.querySelector('#barra-principal .header-inner'); return hdr ? hdr.scrollWidth <= hdr.clientWidth + 2 : false; }"
+            )
+            assert nav_wrap_ok, "Barra superior 1272px se desbordó horizontalmente"
             page.set_viewport_size({"width": 1200, "height": 820})
             page.wait_for_timeout(150)
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Desktop 1200px horizontal overflow"

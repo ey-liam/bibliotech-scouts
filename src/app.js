@@ -680,21 +680,38 @@ function setupHeaderUI() {
   const progress = document.getElementById("scrollProgressBar");
   const firstNavLink = nav ? nav.querySelector(".nav-link") : null;
 
+  let backdropHideTimer = null;
+
   const closeNav = (returnFocus = false) => {
     header.classList.remove("nav-open");
     document.body.classList.remove("nav-open");
     if (toggle) toggle.setAttribute("aria-expanded", "false");
-    if (backdrop) backdrop.hidden = true;
+    if (backdrop) {
+      backdrop.classList.remove("is-visible");
+      if (backdropHideTimer) clearTimeout(backdropHideTimer);
+      backdropHideTimer = setTimeout(() => {
+        if (!header.classList.contains("nav-open")) backdrop.hidden = true;
+      }, 210);
+    }
     if (returnFocus && toggle) toggle.focus();
   };
 
   const openNav = () => {
+    if (backdropHideTimer) {
+      clearTimeout(backdropHideTimer);
+      backdropHideTimer = null;
+    }
     header.classList.add("nav-open");
     document.body.classList.add("nav-open");
     if (toggle) toggle.setAttribute("aria-expanded", "true");
-    if (backdrop) backdrop.hidden = false;
+    if (backdrop) {
+      backdrop.hidden = false;
+      window.requestAnimationFrame(() => backdrop.classList.add("is-visible"));
+    }
     if (firstNavLink) firstNavLink.focus({ preventScroll: true });
   };
+
+  window.__btCloseNavDrawer = closeNav;
 
   if (toggle) {
     toggle.addEventListener("click", () => {
@@ -796,14 +813,74 @@ function btSetLibraryMode(mode = "shelves") {
   });
 }
 
+function btCenterTabInBar(tabEl) {
+  if (!tabEl || typeof tabEl.closest !== "function") return;
+  const bar = tabEl.parentElement;
+  if (!bar || bar.scrollWidth <= bar.clientWidth + 4) return;
+  try {
+    const targetLeft = Math.max(0, tabEl.offsetLeft - (bar.clientWidth - tabEl.offsetWidth) / 2);
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    bar.scrollTo({ left: targetLeft, behavior: reduced ? "instant" : "smooth" });
+  } catch (_) {}
+}
+
+function btSyncNavigationMenus() {
+  const nextView = STATE.activeWorkspaceView || "inicio";
+  const activeGuide = STATE.activeGuideTab || "all";
+
+  document.querySelectorAll(".desktop-quick-nav [data-bt-go-view]").forEach((link) => {
+    const linkView = link.getAttribute("data-bt-go-view");
+    const guideJump = link.getAttribute("data-bt-guide-jump");
+    let isAct = false;
+    if (guideJump === "app") {
+      isAct = nextView === "guia" && activeGuide === "app";
+    } else if (linkView === "guia") {
+      isAct = nextView === "guia" && activeGuide !== "app";
+    } else {
+      isAct = linkView === nextView;
+    }
+    link.classList.toggle("active", isAct);
+    if (isAct) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+
+  document.querySelectorAll("#navegacion-principal [data-bt-go-view]").forEach((link) => {
+    const linkView = link.getAttribute("data-bt-go-view");
+    const guideJump = link.getAttribute("data-bt-guide-jump");
+    let isAct = false;
+    if (nextView === "guia") {
+      if (activeGuide === "all") {
+        isAct = linkView === "guia" && guideJump === "guia-inicio";
+      } else {
+        isAct = linkView === "guia" && guideJump === activeGuide;
+      }
+    } else {
+      isAct = linkView === nextView;
+    }
+    link.classList.toggle("active", isAct);
+    if (isAct) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+
+  document.querySelectorAll("#unifiedBottomDock .bt-dock-item[data-bt-go-view]").forEach((btn) => {
+    const isAct = btn.getAttribute("data-bt-go-view") === nextView;
+    btn.classList.toggle("is-active", isAct);
+    if (isAct) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
+  });
+}
+
 function btSetGuideTab(tab = "all") {
   const safeTab = tab || "all";
   STATE.activeGuideTab = safeTab;
+  let activePill = null;
   document.querySelectorAll("#btGuideSubnav [data-guide-tab]").forEach((btn) => {
     const isAct = btn.getAttribute("data-guide-tab") === safeTab;
     btn.classList.toggle("active", isAct);
     btn.setAttribute("aria-selected", String(isAct));
+    if (isAct) activePill = btn;
   });
+  if (activePill) btCenterTabInBar(activePill);
   document.querySelectorAll("[data-bt-guide-panel]").forEach((sec) => {
     const pName = sec.getAttribute("data-bt-guide-panel");
     const visible = safeTab === "all" || pName === safeTab;
@@ -812,6 +889,7 @@ function btSetGuideTab(tab = "all") {
       sec.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.add("revealed"));
     }
   });
+  btSyncNavigationMenus();
 }
 
 function btSwitchView(viewName, options = {}) {
@@ -855,25 +933,7 @@ function btSwitchView(viewName, options = {}) {
     btSetGuideTab(options.guideTab !== undefined ? options.guideTab : (STATE.activeGuideTab || "all"));
   }
 
-  // Sincronizar estado activo en barra superior desktop
-  document.querySelectorAll(".desktop-quick-nav [data-bt-go-view]").forEach((link) => {
-    const linkView = link.getAttribute("data-bt-go-view");
-    const guideJump = link.getAttribute("data-bt-guide-jump");
-    let isAct = false;
-    if (guideJump === "app") {
-      isAct = nextView === "guia" && STATE.activeGuideTab === "app";
-    } else if (linkView === "guia") {
-      isAct = nextView === "guia" && STATE.activeGuideTab !== "app";
-    } else {
-      isAct = linkView === nextView;
-    }
-    link.classList.toggle("active", isAct);
-  });
-
-  // Sincronizar dock inferior móvil / Android
-  document.querySelectorAll("#unifiedBottomDock .bt-dock-item[data-bt-go-view]").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.getAttribute("data-bt-go-view") === nextView);
-  });
+  btSyncNavigationMenus();
 
   // Actualizar URL compartible (?vista=...) en web sin afectar Capacitor ni file://
   if (
@@ -935,15 +995,7 @@ function setupWorkspaceViews() {
     const openSavedTrigger = e.target.closest("[data-action-open-saved]");
     if (openSavedTrigger) {
       e.preventDefault();
-      const header = document.querySelector(".main-header");
-      if (header && header.classList.contains("nav-open")) {
-        header.classList.remove("nav-open");
-        document.body.classList.remove("nav-open");
-        const navToggle = document.getElementById("navToggle");
-        const navBackdrop = document.getElementById("navBackdrop");
-        if (navToggle) navToggle.setAttribute("aria-expanded", "false");
-        if (navBackdrop) navBackdrop.hidden = true;
-      }
+      if (typeof window.__btCloseNavDrawer === "function") window.__btCloseNavDrawer(false);
       openSavedPanel();
       return;
     }
@@ -985,15 +1037,7 @@ function setupWorkspaceViews() {
       }
 
       // Cerrar menú desplegable si estaba abierto
-      const header = document.querySelector(".main-header");
-      if (header && header.classList.contains("nav-open")) {
-        header.classList.remove("nav-open");
-        document.body.classList.remove("nav-open");
-        const navToggle = document.getElementById("navToggle");
-        const navBackdrop = document.getElementById("navBackdrop");
-        if (navToggle) navToggle.setAttribute("aria-expanded", "false");
-        if (navBackdrop) navBackdrop.hidden = true;
-      }
+      if (typeof window.__btCloseNavDrawer === "function") window.__btCloseNavDrawer(false);
       return;
     }
 
@@ -2421,6 +2465,23 @@ function editDistanceDL(a, b, maxDist = 2) {
   return prev1[n];
 }
 
+const DIRECT_QUERY_TYPOS = {
+  aventuas: "aventuras",
+  aventua: "aventura",
+  muscielago: "murcielago",
+  murciegalo: "murcielago",
+  carpetap: "carpetapp",
+  explorap: "explorapp",
+  caminates: "caminantes",
+  especilidad: "especialidad",
+  especialiad: "especialidad",
+  insiginia: "insignia",
+  campameto: "campamento",
+  spleeping: "sleeping",
+  badenpowel: "baden powell",
+  progesion: "progresion"
+};
+
 function correctQueryTypos(rawQuery) {
   const vocab = ensureCorpusVocabulary();
   if (!vocab.size) return { correctedQuery: rawQuery, wasCorrected: false, replacements: [] };
@@ -2435,11 +2496,17 @@ function correctQueryTypos(rawQuery) {
     if (!m) return part;
     const [, lead, core, trail] = m;
     const norm = normalizeStr(core);
+    if (Object.prototype.hasOwnProperty.call(DIRECT_QUERY_TYPOS, norm)) {
+      const fixedDirect = DIRECT_QUERY_TYPOS[norm];
+      wasCorrected = true;
+      replacements.push({ from: core, to: fixedDirect });
+      return `${lead}${fixedDirect}${trail}`;
+    }
     if (
       norm.length < 4 ||
       /\d/.test(norm) ||
       ENGINE_STOPWORDS.has(norm) ||
-      vocab.has(norm) ||
+      (vocab.get(norm) || 0) >= 3 ||
       Object.prototype.hasOwnProperty.call(SYNONYMS, norm)
     ) {
       return part;
@@ -2687,7 +2754,8 @@ function prepareTopic(topic) {
   if (topic._sections) return topic;
   const { title, intro, sections } = splitTopicSections(topic.content);
   topic._intro = intro || (title ? `**${title}**` : "");
-  topic._sections = sections.map((section) => ({
+  topic._sections = sections.map((section, idx) => ({
+    _idx: idx,
     text: section.text,
     heading: section.heading,
     headingTokens: expandTokenSet(section.heading),
@@ -2783,6 +2851,8 @@ function phraseLine(excerpt, query) {
   for (const raw of String(excerpt || "").split("\n")) {
     const line = raw.trim();
     if (!line || /^#{2,4}\s/.test(line) || line.length < 35) continue;
+    // No extraer pasos numerados o incisos de una lista ordenada fuera de su secuencia
+    if (/^(?:\d+[\.\)\-]|[a-z][\.\)]|paso\s+\d+\b)/i.test(line)) continue;
     const normalized = normalizeQuestionKey(line);
     let primaryHits = 0;
     for (const word of primary) if (normalized.includes(word)) primaryHits++;
@@ -2817,7 +2887,7 @@ function trimSection(text, maxChars) {
   return (lastStop > limit * 0.55 ? cut.slice(0, lastStop + 1) : cut).trim() + "…";
 }
 
-function buildTopicAnswer(topic, query, maxChars = 4200) {
+function buildTopicAnswer(topic, query, maxChars = 4200, allowLeadSummary = true) {
   prepareTopic(topic);
   const qSet = expandTokenSet(query);
   const qNorm = normalizeQuestionKey(query);
@@ -2880,21 +2950,27 @@ function buildTopicAnswer(topic, query, maxChars = 4200) {
   const intro = topic._intro && !/^#{2,4}\s/.test(topic._intro) ? topic._intro : "";
   let out = intro;
   if (best) {
-    if (out) out += "\n\n";
-    out += best.section.text;
+    const selected = [best];
+    let projectedLen = out.length + (out ? 2 : 0) + best.section.text.length;
     for (let i = 1; i < Math.min(3, scored.length); i++) {
       const nxt = scored[i];
       if (!nxt || nxt.hits < 1) continue;
       if (nxt.score < best.score * 0.45) continue;
-      if ((out + "\n\n" + nxt.section.text).length > maxChars) break;
-      out += "\n\n" + nxt.section.text;
+      if (projectedLen + 2 + nxt.section.text.length > maxChars) break;
+      selected.push(nxt);
+      projectedLen += 2 + nxt.section.text.length;
+    }
+    // Conservar el orden natural del documento (1 -> 2 -> 3) al concatenar subsecciones
+    selected.sort((a, b) => (a.section._idx ?? 0) - (b.section._idx ?? 0));
+    for (const item of selected) {
+      out += (out ? "\n\n" : "") + item.section.text;
     }
   } else if (!out && topic._sections.length) {
     out = topic._sections[0].text;
   }
   if (!out) out = topic.content || "";
   out = trimSection(out, maxChars);
-  const phrase = phraseLine(out, query);
+  const phrase = allowLeadSummary ? phraseLine(out, query) : null;
   if (phrase && out.indexOf(phrase.line) > 80 && !(/\$/.test(phrase.line) && !wantsPrice)) {
     const withoutPhrase = out
       .split("\n")
@@ -3082,7 +3158,7 @@ function buildAnswerLocally(query) {
     let text = qa.item.ans;
     let extraTopic = null;
     if (top && topicScore >= 12 && top.topic.id !== qa.item.topic_id) {
-      const related = buildTopicAnswer(top.topic, query, 2400);
+      const related = buildTopicAnswer(top.topic, query, 2400, false);
       if (related) {
         text += "\n\n**Información relacionada:**\n" + related;
         extraTopic = top.topic;
@@ -3093,9 +3169,9 @@ function buildAnswerLocally(query) {
   if (top && topicScore >= 20) {
     let primary = top;
     let secondary = second;
-    let text = buildTopicAnswer(primary.topic, query, 4200);
+    let text = buildTopicAnswer(primary.topic, query, 4200, true);
     let primaryPhrase = phraseLine(text, query);
-    let secondText = secondary ? buildTopicAnswer(secondary.topic, query, 2400) : "";
+    let secondText = secondary ? buildTopicAnswer(secondary.topic, query, 2400, false) : "";
     let secondPhrase = secondText ? phraseLine(secondText, query) : null;
     if (
       secondary &&
@@ -3103,16 +3179,18 @@ function buildAnswerLocally(query) {
       secondPhrase &&
       (!primaryPhrase || secondPhrase.score > primaryPhrase.score)
     ) {
-      [primary, secondary] = [secondary, primary];
-      [text, secondText] = [secondText, text];
-      [primaryPhrase, secondPhrase] = [secondPhrase, primaryPhrase];
+      primary = secondary;
+      secondary = top;
+      text = buildTopicAnswer(primary.topic, query, 4200, true);
+      secondText = buildTopicAnswer(secondary.topic, query, 2400, false);
     }
     let extraTopic = null;
     if (secondary && secondary.score >= Math.max(16, primary.score * 0.62) && secondary.topic.id !== primary.topic.id) {
+      const cleanSecond = secondText.replace(/^\*\*En concreto:\*\*[^\n]*\n+/, "").trim();
       const firstNorm = normalizeStr(text);
-      const secondLead = normalizeStr(secondText).slice(0, 120);
-      if (secondLead && !firstNorm.includes(secondLead)) {
-        text += "\n\n**También aplica:**\n" + secondText;
+      const secondLead = normalizeStr(cleanSecond).slice(0, 120);
+      if (cleanSecond && secondLead && !firstNorm.includes(secondLead)) {
+        text += "\n\n**También aplica:**\n" + cleanSecond;
         extraTopic = secondary.topic;
       }
     }
@@ -3231,7 +3309,7 @@ function buildExecutiveDocCard(doc, siblings = []) {
   }
   const cleanSummary = cleanDocExcerpt(doc.summary || "", doc.title);
   if (cleanSummary && cleanSummary.length > 25) {
-    lines.push("", "**Qué contiene y para qué sirve (resumen documental):**", cleanSummary.slice(0, 620));
+    lines.push("", "**Qué contiene y para qué sirve (resumen documental):**", cleanSummary.length > 820 ? cleanSummary.slice(0, 820).replace(/\s+\S*$/, "") + "…" : cleanSummary);
   }
   const docChunks = (STATE.webChunks || []).filter((c) => c[0] === doc.id).slice(0, 2);
   const excerptParts = [];
@@ -4405,6 +4483,58 @@ function renderSpreadsheetReaderView(doc, sheetPkg, dlUrl, viewUrl, fullTextCont
   `;
 }
 
+function getEditableTemplateForDoc(doc) {
+  if (!doc) return null;
+  const did = String(doc.id || "").trim();
+  const byDocId = {
+    "doc-0117": "salud",
+    "doc-0325": "salud",
+    "doc-0304": "jl304",
+    "doc-0305": "jl304",
+    "doc-0356": "vales",
+    "doc-0670": "p1",
+    "doc-0683": "p2",
+    "doc-0695": "fes",
+    "doc-0697": "smart",
+    "doc-0698": "programa",
+    "doc-0699": "acta",
+    "doc-0705": "p8",
+    "doc-0707": "p8_mop",
+    "doc-0710": "p8_solar",
+    "doc-0711": "p9_alfa",
+    "doc-0712": "p9",
+    "doc-0713": "p9_everest",
+    "doc-0714": "p9_bp"
+  };
+  if (Object.prototype.hasOwnProperty.call(byDocId, did)) return byDocId[did];
+
+  const code = String(doc.code || "").trim().toUpperCase();
+  const byCode = {
+    "P1.0.1": "p1",
+    "P2.1": "p2",
+    "P5.1": "fes",
+    "P6.2": "smart",
+    "P6.3": "programa",
+    "P6.4": "acta",
+    "P8.1": "p8",
+    "P8.3": "p8_mop",
+    "P8.7": "p8_solar",
+    "P9.1": "p9_alfa",
+    "P9.2": "p9",
+    "P9.3": "p9_everest",
+    "P9.4": "p9_bp",
+    "ASMAC/DNGDI/CNAR/JL304": "jl304",
+    "ASMAC/DNGDI/CNAR/JL306": "jl304"
+  };
+  if (Object.prototype.hasOwnProperty.call(byCode, code)) return byCode[code];
+
+  const txt = normalizeStr(`${doc.title || ""} ${doc.filename || ""}`);
+  if (/(?:ficha.*salud.*editable|ficha.*medica.*editable|ficha.*salud.*2026)/.test(txt)) return "salud";
+  if (/\bjl\s*30[46]\b/.test(txt) && /(?:evento|salida|autorizacion|ingreso)/.test(txt)) return "jl304";
+  if (/\bno[\s_]*3\b.*vale|vales\s+de\s+caja/.test(txt)) return "vales";
+  return null;
+}
+
 async function openDocumentModal(docId, shelfIndex = -1, targetPage = null) {
   const doc = STATE.docsById[docId];
   if (!doc) return;
@@ -4496,6 +4626,28 @@ async function openDocumentModal(docId, shelfIndex = -1, targetPage = null) {
   dlBtn.setAttribute("download", cleanDownloadFilename(doc));
   dlBtn.setAttribute("data-dl-doc", doc.id);
   dlBtn.textContent = docSizeLabel ? `Descargar (${docSizeLabel})` : "Descargar";
+
+  const fillEditorBtn = document.getElementById("modalFillInEditorBtn");
+  if (fillEditorBtn) {
+    const editableTplId = getEditableTemplateForDoc(doc);
+    fillEditorBtn.classList.toggle("hidden", !editableTplId);
+    if (editableTplId) {
+      const tplObj = typeof SMART_FORM_TEMPLATES !== "undefined" ? SMART_FORM_TEMPLATES[editableTplId] : null;
+      fillEditorBtn.title = tplObj
+        ? `Llenar ${tplObj.title} en Editor de archivos`
+        : "Llenar este formato oficial en Editor de archivos";
+      fillEditorBtn.onclick = () => {
+        const closeBtn = document.getElementById("closeDocModalBtn");
+        if (closeBtn) closeBtn.click();
+        if (typeof window.__btSelectSmartTemplate === "function") {
+          window.__btSelectSmartTemplate(editableTplId, true);
+        }
+        enqueueAnonTelemetry({ t: "editor_desde_visor", tpl: editableTplId, doc: doc.title || doc.id }, false);
+      };
+    } else {
+      fillEditorBtn.onclick = null;
+    }
+  }
 
   // Si es una imagen (PNG, JPG, WEBP, AVIF), 'Abrir en pestaña' abre un visor web
   // limpio en la nueva pestaña para evitar que el navegador la descargue forzosamente
@@ -7387,13 +7539,13 @@ function setupIosExperience() {
   setupGlobalShortcuts();
 }
 
-const APP_WEB_VERSION = "10.3.0";
-const APP_MOBILE_VERSION = "4.3.0";
+const APP_WEB_VERSION = "10.4.0";
+const APP_MOBILE_VERSION = "4.4.0";
 const APP_COOKIE_SCHEMA = "9.7";
 const BT_SEEN_VERSION_KEY = "bt_seen_app_version_v1";
 const BT_COOKIE_SCHEMA_KEY = "bt_cookie_schema_v1";
 const BT_ACK_REMOTE_VER_KEY = "bt_ack_remote_version_v1";
-const WEB_OFFLINE_CACHE = "bibliotech-scout-v64";
+const WEB_OFFLINE_CACHE = "bibliotech-scout-v65";
 const WEB_OFFLINE_META_KEY = "bt_web_offline_meta_v1";
 
 function setupVersionAndUpdateChecker() {
@@ -7877,7 +8029,7 @@ function setupWelcomeModal() {
       const shareUrl = "https://ey-liam.github.io/bibliotech-scouts/";
       const shareData = {
         title: "BiblioTech Scout — Biblioteca e Inteligencia Documental Scout",
-        text: "Explora 883 documentos oficiales (incluyendo 220 FAES y 82 FES) y 21,290+ respuestas scouts en BiblioTech Scout:",
+        text: "Explora 883 documentos oficiales (incluyendo 220 FAES y 82 FES) y 21,310+ respuestas scouts en BiblioTech Scout:",
         url: shareUrl
       };
       enqueueAnonTelemetry({ t: "enlace_externo", label: "Compartir QR / Sitio Bienvenida", url: shareUrl }, false);
@@ -8840,7 +8992,7 @@ function setupFullActivityObservers() {
       },
       { threshold: 0.25 }
     );
-    document.querySelectorAll("main section[id], footer.site-footer").forEach((el) => {
+    document.querySelectorAll("main section[id]").forEach((el) => {
       if (el.id) secObs.observe(el);
     });
   }
@@ -11526,6 +11678,25 @@ function setupSmartFormsEngine(readFormProfileFn) {
     });
   });
 
+  const formatFilterBar = document.getElementById("btEditorFormatFilterBar");
+  if (formatFilterBar) {
+    formatFilterBar.addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-tpl-filter]");
+      if (!pill) return;
+      const cat = pill.getAttribute("data-tpl-filter") || "all";
+      formatFilterBar.querySelectorAll("[data-tpl-filter]").forEach((btn) => {
+        const active = btn === pill;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      btCenterTabInBar(pill);
+      document.querySelectorAll("#smartFormTemplateCards [data-template-card]").forEach((card) => {
+        const show = cat === "all" || card.getAttribute("data-tpl-cat") === cat;
+        card.classList.toggle("hidden", !show);
+      });
+    });
+  }
+
   if (applyProfileBtn) {
     applyProfileBtn.addEventListener("click", () => applyProfileToCurrent(null, true));
   }
@@ -13224,6 +13395,7 @@ function setupScoutForum() {
         t.classList.toggle("active", active);
         t.setAttribute("aria-selected", String(active));
       });
+      btCenterTabInBar(btn);
       renderForum();
     });
   }
@@ -14915,11 +15087,14 @@ function setupPjosAxesHub() {
   const panes = Array.from(sectionEl.querySelectorAll("[data-ejes-pane]"));
   const selectEjesTab = (tabId) => {
     const safe = ["explorar", "salud", "ambiente", "paz", "habilidades"].includes(tabId) ? tabId : "explorar";
+    let activeTabEl = null;
     tabBtns.forEach((b) => {
       const act = b.getAttribute("data-ejes-tab") === safe;
       b.classList.toggle("active", act);
       b.setAttribute("aria-selected", String(act));
+      if (act) activeTabEl = b;
     });
+    if (activeTabEl) btCenterTabInBar(activeTabEl);
     panes.forEach((p) => {
       p.classList.toggle("hidden", p.getAttribute("data-ejes-pane") !== safe);
     });
@@ -15791,11 +15966,14 @@ function setupScoutSkillsHub() {
     const safe = SKILL_TABS.includes(tabId) ? tabId : "claves";
     STATE.activeSkillsTab = safe;
     stopSkillAudio();
+    let activeTabEl = null;
     tabBtns.forEach((b) => {
       const act = b.getAttribute("data-skills-tab") === safe;
       b.classList.toggle("active", act);
       b.setAttribute("aria-selected", String(act));
+      if (act) activeTabEl = b;
     });
+    if (activeTabEl) btCenterTabInBar(activeTabEl);
     panes.forEach((p) => {
       p.classList.toggle("hidden", p.getAttribute("data-skills-pane") !== safe);
     });
@@ -18301,6 +18479,33 @@ function setupAutofillQrSharing() {
 }
 
 const BT_RELEASE_NOTES = [
+  {
+    version: "Web v10.4.0 / APK v4.4.0",
+    date: "28/11/2026",
+    sections: {
+      added: [
+        "Botón contextual «Llenar en Editor» dentro del visor de documentos cuando abres cualquiera de los 16 formatos oficiales editables (Ficha de Salud 2026, JL304, P1.0.1, P2.1, P5.1, P6.2–P6.4, P8.1–P8.7, P9.1–P9.4 y Vales NO 3).",
+        "Barra de filtro por categorías en Editor de archivos para ubicar rápido los 16 formatos oficiales editables (Salud y Salidas, Diagnóstico, Proyectos, Mundo Mejor P8 e Insignias Finales P9).",
+        "Más preguntas y respuestas verificadas en el buscador para dudas reales detectadas en reportes: CarpetApp vs ExplorApp y SISAS, JSN 25.137 (Foros 2026), Red de Caminantes, CPRC/CNRC ordenado, Aventuras en la Naturaleza en las 4 secciones, dónde encontrar un Grupo Scout, P1.0.1, P3.3.1, P3.3.2 y P7.4."
+      ],
+      improved: [
+        "Motor de respuestas más preciso: conserva el orden natural 1 -> 2 -> 3 en listas numeradas (como CPRC y CNRC), elimina encabezados «En concreto:» duplicados, corrige errores de dedo comunes como «aventuas» y evita textos basura o cortes en CarpetApp y JSN 25.137.",
+        "Menús sincronizados en todas las pantallas: el cajón desplegable (Menú) ahora resalta siempre el apartado activo y agrupa espacios principales y secciones de Guía; las barras horizontales en móvil centran suavemente la pestaña elegida.",
+        "Animaciones 60fps más fluidas al cambiar de vista, abrir el menú con fondo difuminado, desplegar modales y cambiar de pestaña en Ejes Temáticos, Skills, Guía y Biblioteca (respetando Modo Lite y reducir movimiento)."
+      ],
+      changed: [
+        "Clasificación corregida de las plantillas transversales PJOS P2.0.1, P10.4 y P10.5 para todas las secciones (Manada, Tropa, Comunidad y Clan), junto con descripción actualizada de las 16 plantillas del Editor de archivos."
+      ],
+      removed: [
+        "Se retiraron avisos obsoletos de «Próximamente» o «6 archivos» en el Editor de archivos y se dejó de contar el pie de página como sección visitada en los reportes de uso."
+      ]
+    },
+    items: [
+      "Conexión directa «Llenar en Editor» al abrir formatos oficiales en el visor de documentos.",
+      "Respuestas corregidas a partir de reportes reales (CPRC/CNRC ordenado, CarpetApp para Scouters, JSN 25.137, Aventuras en la Naturaleza en 4 secciones y P2.0.1 transversal).",
+      "Menú desplegable sincronizado con la vista activa, filtro de las 16 plantillas editables y animaciones más fluidas en claro y oscuro."
+    ]
+  },
   {
     version: "Web v10.3.0 / APK v4.3.0",
     date: "26/11/2026",

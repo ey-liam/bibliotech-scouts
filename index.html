@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=51" />
+  <link rel="stylesheet" href="styles.css?v=52" />
 </head>
 <body>
   <canvas id="btAmbientCanvas" aria-hidden="true"></canvas>
@@ -132,11 +132,9 @@
       </nav>
 
       <nav class="main-nav" id="navegacion-principal" aria-label="Todos los apartados">
+        <span class="bt-drawer-group-label" aria-hidden="true">Espacios principales</span>
         <a href="#inicio" class="nav-link active" data-bt-go-view="inicio">Inicio y Buscador</a>
         <a href="#guia-inicio" class="nav-link" data-bt-go-view="guia" data-bt-guide-jump="guia-inicio">Guía de Uso</a>
-        <a href="#secciones" class="nav-link" data-bt-go-view="guia" data-bt-guide-jump="secciones">Secciones</a>
-        <a href="#servicios" class="nav-link" data-bt-go-view="guia" data-bt-guide-jump="servicios">Trámites</a>
-        <a href="#cambios" class="nav-link" data-bt-go-view="guia" data-bt-guide-jump="cambios">Cambios</a>
         <a href="#biblioteca" class="nav-link" data-bt-go-view="biblioteca" data-bt-lib-jump="shelves">Biblioteca</a>
         <a href="#ejes-pjos" class="nav-link" data-bt-go-view="ejes">Ejes Temáticos</a>
         <a href="#skills" class="nav-link" data-bt-go-view="skills">Skills</a>
@@ -144,6 +142,10 @@
         <a href="#foro" class="nav-link" data-bt-go-view="fogata">La Fogata</a>
         <a href="#editor-formatos" class="nav-link" data-bt-go-view="formatos">Editor de archivos</a>
         <a href="#acerca" class="nav-link" data-bt-go-view="acerca">¿Qué es BiblioTech?</a>
+        <span class="bt-drawer-group-label" aria-hidden="true">Guía Scout, Descarga y Soporte</span>
+        <a href="#secciones" class="nav-link" data-bt-go-view="guia" data-bt-guide-jump="secciones">Secciones</a>
+        <a href="#servicios" class="nav-link" data-bt-go-view="guia" data-bt-guide-jump="servicios">Trámites</a>
+        <a href="#cambios" class="nav-link" data-bt-go-view="guia" data-bt-guide-jump="cambios">Cambios</a>
         <a href="#app" class="nav-link" data-bt-go-view="guia" data-bt-guide-jump="app" data-bt-native-open-offline="1">Descarga</a>
         <button type="button" id="openBugReportMenuBtn" class="nav-link nav-link-report">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2417,7 +2419,7 @@
         <div class="editor-coming-copy">
           <h2 id="editorFormatosTitle" class="section-title">Editor de Archivos</h2>
           <p class="section-subtitle">
-            Elige cualquiera de los 6 archivos editables, llena tus datos directamente sobre el documento oficial de base, autollena en 1 toque con tu Perfil Local, guarda borradores en tu dispositivo y descárgalo listo en PDF oficial, imagen o para imprimir.
+            Elige cualquiera de los 16 archivos oficiales editables, llena tus datos directamente sobre el documento de base, autollena en 1 toque con tu Perfil Local, guarda borradores en tu dispositivo y descárgalo listo en PDF oficial, imagen o para imprimir.
           </p>
           <div class="bt-sf-device-tip" role="note">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
@@ -2491,8 +2493,17 @@
         </div>
       </section>
 
+      <div class="bt-editor-filter-bar" id="btEditorFormatFilterBar" role="tablist" aria-label="Filtrar formatos editables por categoría">
+        <button type="button" class="bt-editor-filter-pill is-active" data-tpl-filter="all" role="tab" aria-selected="true">Todos (16)</button>
+        <button type="button" class="bt-editor-filter-pill" data-tpl-filter="salud_salidas" role="tab" aria-selected="false">Salud y Salidas (3)</button>
+        <button type="button" class="bt-editor-filter-pill" data-tpl-filter="diagnostico" role="tab" aria-selected="false">Diagnóstico y Evaluación (2)</button>
+        <button type="button" class="bt-editor-filter-pill" data-tpl-filter="proyectos_actas" role="tab" aria-selected="false">Especialidades y Proyectos (4)</button>
+        <button type="button" class="bt-editor-filter-pill" data-tpl-filter="mundo_mejor" role="tab" aria-selected="false">Mundo Mejor P8 (3)</button>
+        <button type="button" class="bt-editor-filter-pill" data-tpl-filter="insignias_p9" role="tab" aria-selected="false">Insignias Finales P9 (4)</button>
+      </div>
+
       <div class="editor-formats-grid" id="smartFormTemplateCards">
-        <article class="editor-format-card is-active-template" data-template-card="salud">
+        <article class="editor-format-card is-active-template" data-template-card="salud" data-tpl-cat="salud_salidas">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
@@ -2504,7 +2515,7 @@
           <button type="button" class="bt-open-template-btn" data-open-template="salud">Abrir y llenar archivo</button>
         </article>
 
-        <article class="editor-format-card" data-template-card="jl304">
+        <article class="editor-format-card" data-template-card="jl304" data-tpl-cat="salud_salidas">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 20h20L12 2z"/><path d="M12 2v18"/><path d="M8.5 20l3.5-6 3.5 6"/></svg>
@@ -2516,7 +2527,7 @@
           <button type="button" class="bt-open-template-btn" data-open-template="jl304">Abrir y llenar archivo</button>
         </article>
 
-        <article class="editor-format-card" data-template-card="fes">
+        <article class="editor-format-card" data-template-card="fes" data-tpl-cat="proyectos_actas">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
@@ -2528,7 +2539,7 @@
           <button type="button" class="bt-open-template-btn" data-open-template="fes">Abrir y llenar archivo</button>
         </article>
 
-        <article class="editor-format-card" data-template-card="smart">
+        <article class="editor-format-card" data-template-card="smart" data-tpl-cat="proyectos_actas">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -2540,7 +2551,7 @@
           <button type="button" class="bt-open-template-btn" data-open-template="smart">Abrir y llenar archivo</button>
         </article>
 
-        <article class="editor-format-card" data-template-card="programa">
+        <article class="editor-format-card" data-template-card="programa" data-tpl-cat="proyectos_actas">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
@@ -2552,7 +2563,7 @@
           <button type="button" class="bt-open-template-btn" data-open-template="programa">Abrir y llenar archivo</button>
         </article>
 
-        <article class="editor-format-card" data-template-card="acta">
+        <article class="editor-format-card" data-template-card="acta" data-tpl-cat="proyectos_actas">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -2563,7 +2574,7 @@
           <p>Actas de Consejo de Grupo, Corte de Honor, Asamblea de Comunidad, Consejo de Clan o acuerdos de Diálogo Directo.</p>
           <button type="button" class="bt-open-template-btn" data-open-template="acta">Abrir y llenar archivo</button>
         </article>
-        <article class="editor-format-card" data-template-card="p1">
+        <article class="editor-format-card" data-template-card="p1" data-tpl-cat="diagnostico">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
@@ -2574,7 +2585,7 @@
           <p>Ficha oficial de diagnóstico inicial de competencias para nuevo ingreso, enlace y cambio de Grupo en PJOS.</p>
           <button type="button" class="bt-open-template-btn" data-open-template="p1">Abrir y llenar archivo</button>
         </article>
-        <article class="editor-format-card" data-template-card="p2">
+        <article class="editor-format-card" data-template-card="p2" data-tpl-cat="diagnostico">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
@@ -2585,7 +2596,7 @@
           <p>Formato auxiliar de evaluación de progresión personal, dentelladas, actividades significativas y firma de scouter.</p>
           <button type="button" class="bt-open-template-btn" data-open-template="p2">Abrir y llenar archivo</button>
         </article>
-        <article class="editor-format-card" data-template-card="p8">
+        <article class="editor-format-card" data-template-card="p8" data-tpl-cat="mundo_mejor">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
@@ -2596,7 +2607,7 @@
           <p>Solicitud digital oficial de Mundo Mejor / Tribu de la Tierra con CUM, voluntariado, enlace sdgs.scout.org y Drive.</p>
           <button type="button" class="bt-open-template-btn" data-open-template="p8">Abrir y llenar archivo</button>
         </article>
-        <article class="editor-format-card" data-template-card="p8_mop">
+        <article class="editor-format-card" data-template-card="p8_mop" data-tpl-cat="mundo_mejor">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
@@ -2607,7 +2618,7 @@
           <p>Formato oficial Mundo Mejor para registrar proyecto de servicio, horas totales de voluntariado, eje temático y avales.</p>
           <button type="button" class="bt-open-template-btn" data-open-template="p8_mop">Abrir y llenar archivo</button>
         </article>
-        <article class="editor-format-card" data-template-card="p8_solar">
+        <article class="editor-format-card" data-template-card="p8_solar" data-tpl-cat="mundo_mejor">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
@@ -2618,7 +2629,7 @@
           <p>Formato oficial de energía solar y cambio climático con ligas de evidencias en sdgs.scout.org, Drive y aval de Grupo.</p>
           <button type="button" class="bt-open-template-btn" data-open-template="p8_solar">Abrir y llenar archivo</button>
         </article>
-        <article class="editor-format-card" data-template-card="p9_alfa">
+        <article class="editor-format-card" data-template-card="p9_alfa" data-tpl-cat="insignias_p9">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -2629,7 +2640,7 @@
           <p>Insignia Final y Terminal de Manada con fechas de Pata Tierna, Saltador, Rastreador, Cazador y especialidades.</p>
           <button type="button" class="bt-open-template-btn" data-open-template="p9_alfa">Abrir y llenar archivo</button>
         </article>
-        <article class="editor-format-card" data-template-card="p9">
+        <article class="editor-format-card" data-template-card="p9" data-tpl-cat="insignias_p9">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -2640,7 +2651,7 @@
           <p>Trámite completo de Insignia Final de Tropa ante Corte de Honor y Consejo de Grupo (Obsidiana/Jade y 8 requisitos).</p>
           <button type="button" class="bt-open-template-btn" data-open-template="p9">Abrir y llenar archivo</button>
         </article>
-        <article class="editor-format-card" data-template-card="p9_everest">
+        <article class="editor-format-card" data-template-card="p9_everest" data-tpl-cat="insignias_p9">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -2651,7 +2662,7 @@
           <p>Trámite de Insignia Final y Terminal de Caminantes con Congreso, etapas de progresión, proyectos y Consejo.</p>
           <button type="button" class="bt-open-template-btn" data-open-template="p9_everest">Abrir y llenar archivo</button>
         </article>
-        <article class="editor-format-card" data-template-card="p9_bp">
+        <article class="editor-format-card" data-template-card="p9_bp" data-tpl-cat="insignias_p9">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -2662,7 +2673,7 @@
           <p>Trámite de Insignia Final de Rovers ante Consejo de Clan y de Grupo con proyecto de vida y competencias.</p>
           <button type="button" class="bt-open-template-btn" data-open-template="p9_bp">Abrir y llenar archivo</button>
         </article>
-        <article class="editor-format-card" data-template-card="vales">
+        <article class="editor-format-card" data-template-card="vales" data-tpl-cat="salud_salidas">
           <div class="editor-format-top">
             <span class="editor-format-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
@@ -3201,6 +3212,10 @@
             <a id="modalOpenTabBtn" href="#" target="_blank" rel="noopener" class="btn-modal-secondary bt-hide-xs">
               Abrir en pestaña
             </a>
+            <button type="button" id="modalFillInEditorBtn" class="btn-modal-editor hidden" title="Llenar este formato oficial en Editor de archivos">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              <span>Llenar en Editor</span>
+            </button>
             <a id="modalDownloadBtn" href="#" download class="btn-modal-primary">
               Descargar
             </a>
@@ -3362,7 +3377,7 @@
 
       <div class="footer-legal-disclaimer">
         <p class="footer-db-cutoff">
-          Base de datos: 24/11/2026 (883 documentos · 21,230 preguntas) · v10.0.0 Web - 4.0.0 Mobile (24/11/2026) ·
+          Base de datos: 28/11/2026 (883 documentos · 21,310+ preguntas) · v10.4.0 Web - 4.4.0 Mobile (28/11/2026) ·
           <button type="button" id="openConsentModalBtn" class="footer-privacy-btn">Privacidad y cookies</button> ·
           <button type="button" id="openSettingsFooterBtn" class="footer-privacy-btn" data-action-open-settings="1">Ajustes y versión</button>
         </p>
@@ -4073,7 +4088,7 @@
             <div class="bt-setting-block-head">
               <div>
                 <h4>iPhone / iPad (App Web) y Modo sin conexión</h4>
-                <p>Descarga las 21,290+ preguntas y el catálogo completo para abrir BiblioTech aunque no tengas cobertura.</p>
+                <p>Descarga las 21,310+ preguntas y el catálogo completo para abrir BiblioTech aunque no tengas cobertura.</p>
               </div>
               <span id="settingsOfflineStatusBadge" class="bt-setting-pill">Sin descargar</span>
             </div>
@@ -4229,6 +4244,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=51"></script>
+  <script src="app.js?v=52"></script>
 </body>
 </html>
