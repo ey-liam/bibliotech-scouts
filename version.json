@@ -1,8 +1,8 @@
 {
-  "version": "10.4.0",
-  "mobileVersion": "4.4.0",
-  "cache": "bibliotech-scout-v65",
-  "releasedAt": "2026-11-28",
+  "version": "10.5.0",
+  "mobileVersion": "4.5.0",
+  "cache": "bibliotech-scout-v66",
+  "releasedAt": "2026-11-29",
   "schemaCookieVersion": "9.7",
-  "notes": "Versión 10.4.0 / Mobile 4.4.0: Correcciones reales basadas en telemetría (CPRC y CNRC ordenados sin duplicar resumen, CarpetApp para Scouters, JSN 25.137 completo, Aventuras en la Naturaleza en las 4 secciones con tolerancia a errores, Plantilla P2.0.1 transversal PJOS); integración directa Llenar en Editor desde el visor de documentos para los 16 formatos editables; filtro rápido por categorías en Editor de archivos; sincronización del menú desplegable con la vista activa y animaciones GPU más fluidas en claro y oscuro."
+  "notes": "Versión 10.5.0 / Mobile 4.5.0: Motor de firmas multifirmante corregido en Ficha de Salud (Tutor y Titular) y Permiso de Actividad JL304/JL306 (Padre y Madre en Autorización y Medios) con tinta azul oficial o negra, recorte automático de trazo y clic directo en vista previa; ajuste de firma en Vales NO 3 y Acta P6.4; y nuevas respuestas verificadas por telemetría (Abandono JL308/JL310, Progresiones en Manada, Carnets de Aventuras y Especialidad FES libre)."
 }

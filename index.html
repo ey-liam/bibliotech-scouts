@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=52" />
+  <link rel="stylesheet" href="styles.css?v=53" />
 </head>
 <body>
   <canvas id="btAmbientCanvas" aria-hidden="true"></canvas>
@@ -2743,13 +2743,19 @@
                   <span id="btSigStatusText" class="bt-sig-status">En blanco para firmar en físico</span>
                 </div>
               </div>
+              <div id="btSigSlotTabs" class="bt-sig-slot-tabs hidden" role="tablist" aria-label="Espacio de firma en el documento"></div>
               <div class="bt-sig-mode-row" role="group" aria-label="Modo de firma">
                 <button type="button" class="bt-sig-mode-btn is-active" data-sig-mode="blank">Dejar en blanco</button>
                 <button type="button" class="bt-sig-mode-btn" data-sig-mode="draw">Dibujar firma</button>
                 <button type="button" class="bt-sig-mode-btn" data-sig-mode="upload">Subir imagen</button>
               </div>
               <div id="btSigDrawWrap" class="bt-sig-draw-wrap hidden">
-                <canvas id="btSigPadCanvas" width="360" height="110" class="bt-sig-canvas" aria-label="Área para dibujar firma digital"></canvas>
+                <div class="bt-sig-ink-row" role="group" aria-label="Color de tinta">
+                  <span id="btSigInkLabel" class="bt-sig-ink-label">Tinta:</span>
+                  <button type="button" class="bt-sig-ink-btn is-active" data-sig-ink="#1d4ed8" aria-pressed="true"><span class="bt-sig-ink-dot is-blue" aria-hidden="true"></span><span>Azul oficial</span></button>
+                  <button type="button" class="bt-sig-ink-btn" data-sig-ink="#0f172a" aria-pressed="false"><span class="bt-sig-ink-dot is-black" aria-hidden="true"></span><span>Negro</span></button>
+                </div>
+                <canvas id="btSigPadCanvas" width="520" height="160" class="bt-sig-canvas" aria-label="Área para dibujar firma digital"></canvas>
                 <div class="bt-sig-pad-actions">
                   <button type="button" id="btSigClearBtn" class="bt-sf-btn is-subtle">Limpiar trazo</button>
                   <button type="button" id="btSigSavePadBtn" class="bt-sf-btn is-accent">Aplicar firma</button>
@@ -2757,7 +2763,7 @@
               </div>
               <div id="btSigUploadWrap" class="bt-sig-upload-wrap hidden">
                 <label class="bt-sig-upload-label">
-                  <span>Selecciona PNG, JPG o WEBP (se vuelve transparente el fondo claro):</span>
+                  <span id="btSigUploadHint">Selecciona PNG, JPG o WEBP (se vuelve transparente el fondo claro):</span>
                   <input type="file" id="btSigUploadInput" accept="image/png,image/jpeg,image/webp" />
                 </label>
                 <div id="btSigUploadPreviewWrap" class="bt-sig-preview-wrap hidden">
@@ -3377,7 +3383,7 @@
 
       <div class="footer-legal-disclaimer">
         <p class="footer-db-cutoff">
-          Base de datos: 28/11/2026 (883 documentos · 21,310+ preguntas) · v10.4.0 Web - 4.4.0 Mobile (28/11/2026) ·
+          Base de datos: 29/11/2026 (883 documentos · 21,315+ preguntas) · v10.5.0 Web - 4.5.0 Mobile (29/11/2026) ·
           <button type="button" id="openConsentModalBtn" class="footer-privacy-btn">Privacidad y cookies</button> ·
           <button type="button" id="openSettingsFooterBtn" class="footer-privacy-btn" data-action-open-settings="1">Ajustes y versión</button>
         </p>
@@ -4088,7 +4094,7 @@
             <div class="bt-setting-block-head">
               <div>
                 <h4>iPhone / iPad (App Web) y Modo sin conexión</h4>
-                <p>Descarga las 21,310+ preguntas y el catálogo completo para abrir BiblioTech aunque no tengas cobertura.</p>
+                <p>Descarga las 21,315+ preguntas y el catálogo completo para abrir BiblioTech aunque no tengas cobertura.</p>
               </div>
               <span id="settingsOfflineStatusBadge" class="bt-setting-pill">Sin descargar</span>
             </div>
@@ -4244,6 +4250,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=52"></script>
+  <script src="app.js?v=53"></script>
 </body>
 </html>

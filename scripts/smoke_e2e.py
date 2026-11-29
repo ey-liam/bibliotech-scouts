@@ -533,7 +533,7 @@ def run_e2e(test_webkit: bool = False):
             wn_ctx = browser.new_context(viewport={"width": 1440, "height": 900})
             wn_page = wn_ctx.new_page()
             wn_page.add_init_script(
-                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '10.3.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
+                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '10.4.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
             )
             wn_page.goto("http://127.0.0.1:18775/", wait_until="networkidle")
             wn_page.wait_for_selector("#whatsNewModal:not(.hidden)", timeout=4000)
@@ -541,7 +541,7 @@ def run_e2e(test_webkit: bool = False):
             assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper() and "CAMBIADO" in wn_txt.upper() and "ELIMINADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
             wn_page.click("#whatsNewAcceptBtn")
             wn_page.locator("#whatsNewModal").wait_for(state="hidden", timeout=3000)
-            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "10.4.0", "No guardó versión vista tras cerrar #whatsNewModal"
+            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "10.5.0", "No guardó versión vista tras cerrar #whatsNewModal"
             wn_ctx.close()
 
             page.click('.desktop-quick-nav [data-bt-go-view="inicio"]')
@@ -787,6 +787,94 @@ def run_e2e(test_webkit: bool = False):
             mpage.wait_for_timeout(180)
             assert mpage.locator("#sfDocumentSheet canvas.bt-sf-preview-canvas").count() == 2, "Hoja JL304 debe renderizar 2 canvas en vivo"
             assert mpage.locator("#sfDocumentSheet canvas.bt-sf-preview-canvas").first.is_visible(), "Canvas JL304 no visible en pestaña Vista previa móvil"
+
+            # Probar firma multifirmante real en JL304 (Autorización superior + Medios inferior)
+            mpage.click('[data-sf-mob-pane="edit"]')
+            assert mpage.locator('#btSigSlotTabs [data-sig-slot]').count() == 2, "JL304 debe mostrar 2 firmantes (Padre y Madre)"
+            mpage.fill('#sfFormFieldsContainer [data-sf-field="parent1Name"]', "Tutor Prueba E2E")
+            mpage.click('#btSigSlotTabs [data-sig-slot="padre"]')
+            mpage.click('[data-sig-mode="draw"]')
+            mpage.click('[data-sig-ink="#1d4ed8"]')
+            mpage.locator("#btSigPadCanvas").evaluate("el => el.scrollIntoView({ behavior: 'instant', block: 'center' })")
+            mpage.wait_for_timeout(60)
+            pad_box = mpage.locator("#btSigPadCanvas").bounding_box()
+            assert pad_box and pad_box["width"] > 100, "Bounding box inválido para #btSigPadCanvas"
+            mpage.mouse.move(pad_box["x"] + 25, pad_box["y"] + 45)
+            mpage.mouse.down()
+            mpage.mouse.move(pad_box["x"] + 90, pad_box["y"] + 22, steps=6)
+            mpage.mouse.move(pad_box["x"] + 165, pad_box["y"] + 58, steps=6)
+            mpage.mouse.up()
+            mpage.click("#btSigSavePadBtn")
+            mpage.click('[data-sf-mob-pane="preview"]')
+            mpage.wait_for_timeout(320)
+            jl_blue = mpage.evaluate(
+                """() => {
+                  const c = document.querySelectorAll('#sfDocumentSheet canvas.bt-sf-preview-canvas')[1];
+                  const ctx = c.getContext('2d');
+                  const countBlue = (x0p, x1p, y0p, y1p) => {
+                    const x0 = Math.floor(c.width * x0p), x1 = Math.floor(c.width * x1p);
+                    const y0 = Math.floor(c.height * y0p), y1 = Math.floor(c.height * y1p);
+                    const d = ctx.getImageData(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0)).data;
+                    let cnt = 0;
+                    for (let i = 0; i < d.length; i += 4) {
+                      if (d[i+2] > d[i] + 30 && d[i+2] > 120) cnt++;
+                    }
+                    return cnt;
+                  };
+                  return {
+                    topLeft: countBlue(0.121, 0.401, 0.301, 0.344),
+                    botLeft: countBlue(0.121, 0.401, 0.775, 0.817)
+                  };
+                }"""
+            )
+            assert jl_blue["topLeft"] > 20, f"Firma JL304 superior izquierda vacía: {jl_blue}"
+            assert jl_blue["botLeft"] > 20, f"Firma JL304 Medios izquierda vacía: {jl_blue}"
+
+            # Probar firma dual (Tutor y Titular) en Ficha de Salud (Hoja 2)
+            mpage.click('[data-sf-mob-pane="edit"]')
+            mpage.select_option("#sfTemplateSelect", "salud")
+            assert mpage.locator('#btSigSlotTabs [data-sig-slot]').count() == 2, "Ficha de Salud debe mostrar Tutor y Titular"
+            for sid in ("tutor", "titular"):
+                mpage.click(f'#btSigSlotTabs [data-sig-slot="{sid}"]')
+                mpage.click('[data-sig-mode="draw"]')
+                mpage.locator("#btSigPadCanvas").evaluate("el => el.scrollIntoView({ behavior: 'instant', block: 'center' })")
+                mpage.wait_for_timeout(60)
+                pb = mpage.locator("#btSigPadCanvas").bounding_box()
+                mpage.mouse.move(pb["x"] + 28, pb["y"] + 48)
+                mpage.mouse.down()
+                mpage.mouse.move(pb["x"] + 140, pb["y"] + 28, steps=6)
+                mpage.mouse.move(pb["x"] + 190, pb["y"] + 54, steps=4)
+                mpage.mouse.up()
+                mpage.click("#btSigSavePadBtn")
+            mpage.click('[data-sf-mob-pane="preview"]')
+            mpage.wait_for_timeout(240)
+            salud_blue = mpage.evaluate(
+                """() => {
+                  const c = document.querySelectorAll('#sfDocumentSheet canvas.bt-sf-preview-canvas')[1];
+                  const ctx = c.getContext('2d');
+                  const countBlue = (x0p, x1p, y0p, y1p) => {
+                    const x0 = Math.floor(c.width * x0p), x1 = Math.floor(c.width * x1p);
+                    const y0 = Math.floor(c.height * y0p), y1 = Math.floor(c.height * y1p);
+                    const d = ctx.getImageData(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0)).data;
+                    let cnt = 0;
+                    for (let i = 0; i < d.length; i += 4) {
+                      if (d[i+2] > d[i] + 30 && d[i+2] > 120) cnt++;
+                    }
+                    return cnt;
+                  };
+                  return {
+                    tutor: countBlue(0.112, 0.377, 0.660, 0.722),
+                    titular: countBlue(0.622, 0.887, 0.660, 0.722)
+                  };
+                }"""
+            )
+            assert salud_blue["tutor"] > 20, f"Firma Tutor en Ficha de Salud vacía: {salud_blue}"
+            assert salud_blue["titular"] > 20, f"Firma Titular en Ficha de Salud vacía: {salud_blue}"
+            mpage.click('[data-sf-mob-pane="edit"]')
+            for sid in ("tutor", "titular"):
+                mpage.click(f'#btSigSlotTabs [data-sig-slot="{sid}"]')
+                mpage.click('[data-sig-mode="blank"]')
+
             editor_fit = mpage.evaluate(
                 "() => Array.from(document.querySelectorAll('#editor-formatos .editor-format-card')).every(el => el.getBoundingClientRect().right <= window.innerWidth + 1)"
             )
@@ -811,6 +899,16 @@ def run_e2e(test_webkit: bool = False):
             assert mpage.locator("#btnSpeakAnswer").is_visible(), "Falta botón Escuchar en respuesta"
             assert mpage.locator("#btnShareAnswerLink").is_visible(), "Falta botón Compartir enlace en respuesta"
             assert mpage.locator("#btnPrintAnswerPdf").is_visible(), "Falta botón Imprimir / PDF en respuesta"
+
+            # Probar consulta real de telemetría: Abandono (JL308 / JL310)
+            mpage.fill("#askInput", "Abandono")
+            mpage.click("#askForm button[type='submit']")
+            mpage.wait_for_function(
+                "() => { const el = document.getElementById('answerBody'); return Boolean(el && el.innerText.includes('JL310')); }",
+                timeout=5000,
+            )
+            ab_text = mpage.locator("#answerBody").inner_text()
+            assert "JL308" in ab_text and "tinta azul" in ab_text.lower(), f"Respuesta Abandono incompleta: {ab_text[:200]}"
 
             # Probar Modo oscuro visible en móvil y detección automática de sistema (prefers-color-scheme)
             assert mpage.locator("#btnToggleCampMode").is_visible(), "Botón Modo oscuro oculto en móvil"

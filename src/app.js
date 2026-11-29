@@ -2479,16 +2479,30 @@ const DIRECT_QUERY_TYPOS = {
   campameto: "campamento",
   spleeping: "sleeping",
   badenpowel: "baden powell",
-  progesion: "progresion"
+  progesion: "progresion",
+  progesiones: "progresiones",
+  avandono: "abandono",
+  habandono: "abandono",
+  abandno: "abandono",
+  autorisacion: "autorizacion",
+  autorisasion: "autorizacion",
+  permizo: "permiso",
+  fihca: "ficha"
 };
 
 function correctQueryTypos(rawQuery) {
   const vocab = ensureCorpusVocabulary();
   if (!vocab.size) return { correctedQuery: rawQuery, wasCorrected: false, replacements: [] };
 
-  const tokens = String(rawQuery || "").split(/(\s+)/);
+  let sourceQuery = String(rawQuery || "");
   let wasCorrected = false;
   const replacements = [];
+  if (/^\s*con\s+trabajo\s+(?:el|la|los|las|mi|mis|un|una|progresi[oó]n|especialidad|proyecto|insignia|etapa)/i.test(sourceQuery)) {
+    sourceQuery = sourceQuery.replace(/^(\s*)con(\s+trabajo\b)/i, "$1como$2");
+    wasCorrected = true;
+    replacements.push({ from: "con trabajo", to: "como trabajo" });
+  }
+  const tokens = sourceQuery.split(/(\s+)/);
 
   const outTokens = tokens.map((part) => {
     if (!part || /^\s+$/.test(part)) return part;
@@ -7539,13 +7553,13 @@ function setupIosExperience() {
   setupGlobalShortcuts();
 }
 
-const APP_WEB_VERSION = "10.4.0";
-const APP_MOBILE_VERSION = "4.4.0";
+const APP_WEB_VERSION = "10.5.0";
+const APP_MOBILE_VERSION = "4.5.0";
 const APP_COOKIE_SCHEMA = "9.7";
 const BT_SEEN_VERSION_KEY = "bt_seen_app_version_v1";
 const BT_COOKIE_SCHEMA_KEY = "bt_cookie_schema_v1";
 const BT_ACK_REMOTE_VER_KEY = "bt_ack_remote_version_v1";
-const WEB_OFFLINE_CACHE = "bibliotech-scout-v65";
+const WEB_OFFLINE_CACHE = "bibliotech-scout-v66";
 const WEB_OFFLINE_META_KEY = "bt_web_offline_meta_v1";
 
 function setupVersionAndUpdateChecker() {
@@ -8029,7 +8043,7 @@ function setupWelcomeModal() {
       const shareUrl = "https://ey-liam.github.io/bibliotech-scouts/";
       const shareData = {
         title: "BiblioTech Scout — Biblioteca e Inteligencia Documental Scout",
-        text: "Explora 883 documentos oficiales (incluyendo 220 FAES y 82 FES) y 21,310+ respuestas scouts en BiblioTech Scout:",
+        text: "Explora 883 documentos oficiales (incluyendo 220 FAES y 82 FES) y 21,315+ respuestas scouts en BiblioTech Scout:",
         url: shareUrl
       };
       enqueueAnonTelemetry({ t: "enlace_externo", label: "Compartir QR / Sitio Bienvenida", url: shareUrl }, false);
@@ -8993,7 +9007,7 @@ function setupFullActivityObservers() {
       { threshold: 0.25 }
     );
     document.querySelectorAll("main section[id]").forEach((el) => {
-      if (el.id) secObs.observe(el);
+      if (el.id && el.id !== "aportar") secObs.observe(el);
     });
   }
 
@@ -9782,7 +9796,7 @@ function buildSaludPage2Boxes() {
   boxes.push({ key: "im_covid_marca3", x: 80.0, y: 34.8, w: 8.2, h: 1.8, align: "center" });
   boxes.push({ key: "im_covid_marca4", x: 88.4, y: 34.8, w: 6.7, h: 1.8, align: "center" });
 
-  // Contacto de Emergencias — Contacto 1 y Contacto 2 (Observaciones y Firmas se dejan en blanco para llenar a mano)
+  // Contacto de Emergencias — Contacto 1 y Contacto 2 + Observaciones y Firmas (Tutor / Titular)
   boxes.push({ key: "em1_name", x: 21.0, y: 39.4, w: 33.8, h: 1.1 });
   boxes.push({ key: "em1_relation", x: 68.0, y: 39.4, w: 27.0, h: 1.1 });
   boxes.push({ key: "em1_phone1", x: 21.0, y: 40.5, w: 33.8, h: 1.1 });
@@ -9796,6 +9810,36 @@ function buildSaludPage2Boxes() {
   boxes.push({ key: "em2_phone2", x: 68.0, y: 45.3, w: 27.0, h: 1.1 });
   boxes.push({ key: "em2_address", x: 21.0, y: 46.4, w: 33.8, h: 1.1 });
   boxes.push({ key: "em2_email", x: 68.0, y: 46.4, w: 27.0, h: 1.1 });
+
+  boxes.push({ key: "saludObs", x: 8.6, y: 49.4, w: 25.9, h: 10.5, multiline: true });
+  boxes.push({
+    key: "_sigTutor",
+    sigSlot: "tutor",
+    nameField: "tutorSignName",
+    x: 11.2,
+    y: 65.8,
+    yNoName: 66.1,
+    w: 26.5,
+    h: 4.5,
+    hNoName: 6.0,
+    isSignature: true,
+    sigLabel: "Firma del Tutor"
+  });
+  boxes.push({ key: "tutorSignName", x: 11.2, y: 70.4, w: 26.5, h: 1.8, align: "center" });
+  boxes.push({
+    key: "_sigTitular",
+    sigSlot: "titular",
+    nameField: "titularSignName",
+    x: 62.2,
+    y: 65.8,
+    yNoName: 66.1,
+    w: 26.5,
+    h: 4.5,
+    hNoName: 6.0,
+    isSignature: true,
+    sigLabel: "Firma del Titular"
+  });
+  boxes.push({ key: "titularSignName", x: 62.2, y: 70.4, w: 26.5, h: 1.8, align: "center" });
 
   return boxes;
 }
@@ -9831,6 +9875,10 @@ const SMART_FORM_TEMPLATES = {
     baseDocName: "FICHA MÉDICA EDITABLE.pdf",
     title: "Ficha de Salud Oficial ASMAC (2 páginas)",
     subtitle: "Documento oficial FICHA MÉDICA EDITABLE.pdf de ASMAC",
+    signatureSlots: [
+      { id: "tutor", label: "Firma del Tutor" },
+      { id: "titular", label: "Firma del Titular" }
+    ],
     officialPages: [
       {
         src: "img/forms/salud_p1.webp",
@@ -9907,7 +9955,12 @@ const SMART_FORM_TEMPLATES = {
       { key: "em2_phone1", label: "Teléfono (Contacto 2)", type: "text", placeholder: "Escribe aquí el teléfono principal" },
       { key: "em2_phone2", label: "Teléfono 2 (Contacto 2)", type: "text", placeholder: "Escribe aquí el segundo teléfono" },
       { key: "em2_address", label: "Dirección (Contacto 2)", type: "text", placeholder: "Escribe aquí la dirección" },
-      { key: "em2_email", label: "Correo electrónico (Contacto 2)", type: "text", placeholder: "Escribe aquí el correo electrónico" }
+      { key: "em2_email", label: "Correo electrónico (Contacto 2)", type: "text", placeholder: "Escribe aquí el correo electrónico" },
+
+      { type: "section_heading", label: "Observaciones y Nombres en Firmas (Página 2)" },
+      { key: "saludObs", label: "Observaciones médicas adicionales (opcional)", type: "textarea", full: true, placeholder: "Anota observaciones médicas o indicaciones especiales si aplica" },
+      { key: "tutorSignName", label: "Nombre del Padre, Madre o Tutor (opcional)", type: "text", placeholder: "Opcional — arriba de NOMBRE Y FIRMA DEL TUTOR" },
+      { key: "titularSignName", label: "Nombre del Titular (opcional)", type: "text", placeholder: "Opcional — arriba de NOMBRE Y FIRMA DEL TITULAR" }
     ]
   },
 
@@ -9919,6 +9972,10 @@ const SMART_FORM_TEMPLATES = {
     baseDocName: "ASMAC/DNGDI/CNAR/JL306 — Autorización de eventos",
     title: "Autorización de Participación en Eventos (JL304 / JL306 · 2 páginas)",
     subtitle: "Documento oficial ASMAC/DNGDI/CNAR/JL306",
+    signatureSlots: [
+      { id: "padre", label: "Padre o Tutor" },
+      { id: "madre", label: "Madre o Tutor (opcional)" }
+    ],
     officialPages: [
       {
         src: "img/forms/jl304_p1.webp",
@@ -9929,9 +9986,16 @@ const SMART_FORM_TEMPLATES = {
         src: "img/forms/jl304_p2.webp",
         aspect: "1347 / 1743",
         boxes: [
+          { key: "parent1Name", x: 12.1, y: 26.4, w: 28.0, h: 2.3, align: "center" },
+          { key: "_sigPadreTop", sigSlot: "padre", x: 12.1, y: 30.1, w: 28.0, h: 4.3, isSignature: true, sigLabel: "Firma Padre o Tutor (Autorización)" },
+          { key: "parent2Name", x: 54.5, y: 26.4, w: 28.0, h: 2.3, align: "center" },
+          { key: "_sigMadreTop", sigSlot: "madre", x: 54.5, y: 30.1, w: 28.0, h: 4.3, isSignature: true, sigLabel: "Firma Madre o Tutor (Autorización)" },
           { key: "_mediaConsentYes", x: 17.5, y: 64.5, w: 2.6, h: 2.2, align: "center", isCheck: true, checkSymbol: "X" },
           { key: "_mediaConsentNo", x: 17.5, y: 69.0, w: 2.6, h: 2.2, align: "center", isCheck: true, checkSymbol: "X" },
-          { key: "_userSignature", x: 34.0, y: 76.2, w: 32.0, h: 6.5, isSignature: true }
+          { key: "parent1Name", x: 12.1, y: 73.8, w: 28.0, h: 2.3, align: "center" },
+          { key: "_sigPadreMedia", sigSlot: "padre", mediaSig: true, x: 12.1, y: 77.5, w: 28.0, h: 4.2, isSignature: true, sigLabel: "Firma Padre o Tutor (Medios)" },
+          { key: "parent2Name", x: 54.5, y: 73.8, w: 28.0, h: 2.3, align: "center" },
+          { key: "_sigMadreMedia", sigSlot: "madre", mediaSig: true, x: 54.5, y: 77.5, w: 28.0, h: 4.2, isSignature: true, sigLabel: "Firma Madre o Tutor (Medios)" }
         ]
       }
     ],
@@ -9950,8 +10014,11 @@ const SMART_FORM_TEMPLATES = {
       { key: "eventDates", label: "Fecha(s) en que se llevará a cabo", type: "text", full: true, placeholder: "Escribe aquí las fechas del evento" },
       { key: "scouter", label: "Autorizo en este acto a (Adulto / Scouter acompañante)", type: "text", full: true, bind: "scouter", placeholder: "Escribe aquí el nombre completo del adulto o Scouter acompañante" },
 
-      { type: "section_heading", label: "Consentimiento para medios de comunicación (Página 2 · Las firmas se llenan a mano)" },
-      { key: "mediaConsent", label: "Autorizo al menor a participar con los medios de comunicación del evento", type: "single_checkbox", defaultChecked: true }
+      { type: "section_heading", label: "Consentimiento para medios de comunicación y Firmas (Página 2)" },
+      { key: "mediaConsent", label: "Autorizo al menor a participar con los medios de comunicación del evento", type: "single_checkbox", defaultChecked: true },
+      { key: "parent1Name", label: "Nombre del Padre o Tutor (aparece en Autorización y Medios)", type: "text", placeholder: "Nombre completo quien firma a la izquierda" },
+      { key: "parent2Name", label: "Nombre de la Madre o Tutor (opcional)", type: "text", placeholder: "Nombre completo opcional a la derecha" },
+      { key: "jl304SignMedia", label: "Aplicar firma también en el bloque inferior de Medios de comunicación", type: "single_checkbox", defaultChecked: true }
     ]
   },
 
@@ -10120,7 +10187,7 @@ const SMART_FORM_TEMPLATES = {
           { key: "agreements", x: 5.2, y: 8.6, w: 89.5, h: 45.5, multiline: true },
           { key: "name", x: 5.2, y: 67.3, w: 42.5, h: 3.8 },
           { key: "scouter", x: 51.8, y: 67.3, w: 42.5, h: 3.8 },
-          { key: "_userSignature", x: 5.5, y: 72.2, w: 32.0, h: 5.2, isSignature: true }
+          { key: "_userSignature", sigSlot: "primary", x: 28.5, y: 67.3, w: 19.0, h: 3.7, isSignature: true, sigLabel: "Firma Elaboró" }
         ]
       }
     ],
@@ -10252,7 +10319,7 @@ const SMART_FORM_TEMPLATES = {
           { key: "endDate", x: 78.6, y: 84.8, w: 13.6, h: 1.3 },
           { key: "reviewer", x: 60.2, y: 87.2, w: 17.8, h: 1.3 },
           { key: "deliveryDate", x: 78.6, y: 87.2, w: 13.6, h: 1.3 },
-          { key: "_userSignature", x: 60.2, y: 88.8, w: 17.8, h: 2.3, isSignature: true }
+          { key: "_userSignature", sigSlot: "primary", x: 60.2, y: 88.8, w: 17.8, h: 2.3, isSignature: true, sigLabel: "Firma Revisó" }
         ]
       }
     ],
@@ -10282,6 +10349,10 @@ const SMART_FORM_TEMPLATES = {
     baseDocName: "P8.1_ChampionsForNature.pdf",
     title: "Solicitud Champions for Nature (RECME P8.1)",
     subtitle: "Formato oficial 2026 de Mundo Mejor / Tribu de la Tierra (llenado digital, sin imprimir)",
+    signatureSlots: [
+      { id: "primary", label: "Consejo de Sección" },
+      { id: "secondary", label: "Consejo de Grupo" }
+    ],
     officialPages: [
       {
         src: "img/forms/p8_p1.webp",
@@ -10300,7 +10371,8 @@ const SMART_FORM_TEMPLATES = {
           { key: "driveUrl", x: 43.5, y: 44.8, w: 46.8, h: 2.2 },
           { key: "p8_eje_salud", x: 13.7, y: 66.5, w: 2.9, h: 2.3, isCheck: true },
           { key: "p8_eje_ambiente", x: 28.4, y: 66.3, w: 2.9, h: 2.3, isCheck: true },
-          { key: "_userSignature", x: 11.5, y: 79.5, w: 28.0, h: 4.3, isSignature: true },
+          { key: "_userSignature", sigSlot: "primary", x: 11.5, y: 79.5, w: 28.0, h: 4.3, isSignature: true, sigLabel: "Firma Consejo de Sección" },
+          { key: "_userSignature2", sigSlot: "secondary", x: 61.5, y: 79.5, w: 28.0, h: 4.3, isSignature: true, sigLabel: "Firma Consejo de Grupo" },
           { key: "sectionDate", x: 19.6, y: 86.4, w: 18.0, h: 1.8 },
           { key: "groupDate", x: 71.0, y: 86.1, w: 18.0, h: 1.8 }
         ]
@@ -10341,6 +10413,10 @@ const SMART_FORM_TEMPLATES = {
     baseDocName: "P8.3_MensajerosDeLaPaz.pdf",
     title: "Solicitud Mensajeros de la Paz (RECME P8.3)",
     subtitle: "Formato oficial 2026 de Mundo Mejor / Mensajeros de la Paz con horas de voluntariado",
+    signatureSlots: [
+      { id: "primary", label: "Consejo de Sección" },
+      { id: "secondary", label: "Consejo de Grupo" }
+    ],
     officialPages: [
       {
         src: "img/forms/p8_mop_p1.webp",
@@ -10361,7 +10437,8 @@ const SMART_FORM_TEMPLATES = {
           { key: "p8_eje_habilidades", x: 12.8, y: 65.4, w: 2.9, h: 2.3, isCheck: true },
           { key: "p8_eje_paz", x: 29.0, y: 65.4, w: 2.9, h: 2.3, isCheck: true },
           { key: "p8_eje_salud", x: 21.2, y: 77.2, w: 2.9, h: 2.3, isCheck: true },
-          { key: "_userSignature", x: 11.5, y: 79.8, w: 28.0, h: 4.1, isSignature: true },
+          { key: "_userSignature", sigSlot: "primary", x: 11.5, y: 79.8, w: 28.0, h: 4.1, isSignature: true, sigLabel: "Firma Consejo de Sección" },
+          { key: "_userSignature2", sigSlot: "secondary", x: 61.5, y: 79.8, w: 28.0, h: 4.1, isSignature: true, sigLabel: "Firma Consejo de Grupo" },
           { key: "sectionDate", x: 19.6, y: 86.4, w: 18.0, h: 1.8 },
           { key: "groupDate", x: 71.0, y: 86.1, w: 18.0, h: 1.8 }
         ]
@@ -10404,6 +10481,10 @@ const SMART_FORM_TEMPLATES = {
     baseDocName: "P8.7_ScoutsGoSolar.pdf",
     title: "Solicitud Scouts Go Solar (RECME P8.7)",
     subtitle: "Formato oficial 2026 de Mundo Mejor / Scouts Go Solar (llenado digital, sin imprimir)",
+    signatureSlots: [
+      { id: "primary", label: "Consejo de Sección" },
+      { id: "secondary", label: "Consejo de Grupo" }
+    ],
     officialPages: [
       {
         src: "img/forms/p8_solar_p1.webp",
@@ -10422,7 +10503,8 @@ const SMART_FORM_TEMPLATES = {
           { key: "driveUrl", x: 43.5, y: 44.8, w: 46.8, h: 2.2 },
           { key: "p8_eje_habilidades", x: 13.2, y: 66.1, w: 2.9, h: 2.3, isCheck: true },
           { key: "p8_eje_ambiente", x: 28.3, y: 66.1, w: 2.9, h: 2.3, isCheck: true },
-          { key: "_userSignature", x: 11.5, y: 79.5, w: 28.0, h: 4.3, isSignature: true },
+          { key: "_userSignature", sigSlot: "primary", x: 11.5, y: 79.5, w: 28.0, h: 4.3, isSignature: true, sigLabel: "Firma Consejo de Sección" },
+          { key: "_userSignature2", sigSlot: "secondary", x: 61.5, y: 79.5, w: 28.0, h: 4.3, isSignature: true, sigLabel: "Firma Consejo de Grupo" },
           { key: "sectionDate", x: 19.6, y: 86.4, w: 18.0, h: 1.8 },
           { key: "groupDate", x: 71.0, y: 86.1, w: 18.0, h: 1.8 }
         ]
@@ -10463,6 +10545,10 @@ const SMART_FORM_TEMPLATES = {
     baseDocName: "P9.1_SolicitudInsigniaAlfa.pdf",
     title: "Solicitud Insignia Final Alfa (Manada P9.1 · 2 hojas)",
     subtitle: "Formato oficial PJOS de Manada ante Consejo de Roca y Consejo de Grupo",
+    signatureSlots: [
+      { id: "primary", label: "Scouter de Sección" },
+      { id: "secondary", label: "Jefe de Grupo" }
+    ],
     officialPages: [
       {
         src: "img/forms/p9_alfa_p1.webp",
@@ -10504,7 +10590,8 @@ const SMART_FORM_TEMPLATES = {
           { key: "evento1Eje", x: 76.5, y: 42.8, w: 13.0, h: 1.8 },
           { key: "signName", x: 16.5, y: 85.5, w: 28.0, h: 1.6 },
           { key: "groupScouter", x: 55.8, y: 85.5, w: 28.0, h: 1.6 },
-          { key: "_userSignature", x: 10.5, y: 79.8, w: 32.0, h: 4.5, isSignature: true }
+          { key: "_userSignature", sigSlot: "primary", x: 10.5, y: 79.8, w: 32.0, h: 4.5, isSignature: true, sigLabel: "Firma Scouter de Sección" },
+          { key: "_userSignature2", sigSlot: "secondary", x: 54.5, y: 79.8, w: 32.0, h: 4.5, isSignature: true, sigLabel: "Firma Jefe de Grupo" }
         ]
       }
     ],
@@ -10548,6 +10635,10 @@ const SMART_FORM_TEMPLATES = {
     baseDocName: "P9.2_SolicitudAguilaReal.pdf",
     title: "Solicitud Insignia Final Águila Real (RECME P9.2 · 2 hojas)",
     subtitle: "Formato oficial PJOS de Tropa ante Corte de Honor y Consejo de Grupo",
+    signatureSlots: [
+      { id: "primary", label: "Scouter de Sección" },
+      { id: "secondary", label: "Jefe de Grupo" }
+    ],
     officialPages: [
       {
         src: "img/forms/p9_p1.webp",
@@ -10588,7 +10679,8 @@ const SMART_FORM_TEMPLATES = {
           { key: "evento1Eje", x: 76.5, y: 42.3, w: 13.0, h: 1.8 },
           { key: "signName", x: 16.5, y: 87.9, w: 28.0, h: 1.6 },
           { key: "groupScouter", x: 54.6, y: 87.9, w: 28.0, h: 1.6 },
-          { key: "_userSignature", x: 10.5, y: 82.0, w: 32.0, h: 4.5, isSignature: true }
+          { key: "_userSignature", sigSlot: "primary", x: 10.5, y: 82.0, w: 32.0, h: 4.5, isSignature: true, sigLabel: "Firma Scouter de Sección" },
+          { key: "_userSignature2", sigSlot: "secondary", x: 54.5, y: 82.0, w: 32.0, h: 4.5, isSignature: true, sigLabel: "Firma Jefe de Grupo" }
         ]
       }
     ],
@@ -10631,6 +10723,10 @@ const SMART_FORM_TEMPLATES = {
     baseDocName: "P9.3_SolicitudEverest.pdf",
     title: "Solicitud Insignia Final Everest (Comunidad P9.3 · 2 hojas)",
     subtitle: "Formato oficial PJOS de Comunidad de Caminantes ante Comité y Consejo de Grupo",
+    signatureSlots: [
+      { id: "primary", label: "Scouter de Sección" },
+      { id: "secondary", label: "Jefe de Grupo" }
+    ],
     officialPages: [
       {
         src: "img/forms/p9_everest_p1.webp",
@@ -10671,7 +10767,8 @@ const SMART_FORM_TEMPLATES = {
           { key: "evento1Eje", x: 76.5, y: 40.8, w: 13.0, h: 1.8 },
           { key: "signName", x: 16.5, y: 87.3, w: 28.0, h: 1.6 },
           { key: "groupScouter", x: 58.2, y: 87.3, w: 28.0, h: 1.6 },
-          { key: "_userSignature", x: 10.5, y: 81.5, w: 32.0, h: 4.5, isSignature: true }
+          { key: "_userSignature", sigSlot: "primary", x: 10.5, y: 81.5, w: 32.0, h: 4.5, isSignature: true, sigLabel: "Firma Scouter de Sección" },
+          { key: "_userSignature2", sigSlot: "secondary", x: 54.5, y: 81.5, w: 32.0, h: 4.5, isSignature: true, sigLabel: "Firma Jefe de Grupo" }
         ]
       }
     ],
@@ -10714,6 +10811,10 @@ const SMART_FORM_TEMPLATES = {
     baseDocName: "P9.4_SolicitudBadenPowell.pdf",
     title: "Solicitud Horquilla Baden-Powell (Clan P9.4 · 2 hojas)",
     subtitle: "Formato oficial PJOS de Clan de Rovers ante Parlamento Rover y Consejo de Grupo",
+    signatureSlots: [
+      { id: "primary", label: "Scouter de Sección" },
+      { id: "secondary", label: "Jefe de Grupo" }
+    ],
     officialPages: [
       {
         src: "img/forms/p9_bp_p1.webp",
@@ -10754,7 +10855,8 @@ const SMART_FORM_TEMPLATES = {
           { key: "evento1Eje", x: 76.5, y: 42.8, w: 13.0, h: 1.8 },
           { key: "signName", x: 16.5, y: 89.1, w: 28.0, h: 1.6 },
           { key: "groupScouter", x: 58.2, y: 89.1, w: 28.0, h: 1.6 },
-          { key: "_userSignature", x: 10.5, y: 83.8, w: 32.0, h: 4.5, isSignature: true }
+          { key: "_userSignature", sigSlot: "primary", x: 10.5, y: 83.8, w: 32.0, h: 4.5, isSignature: true, sigLabel: "Firma Scouter de Sección" },
+          { key: "_userSignature2", sigSlot: "secondary", x: 54.5, y: 83.8, w: 32.0, h: 4.5, isSignature: true, sigLabel: "Firma Jefe de Grupo" }
         ]
       }
     ],
@@ -10809,7 +10911,7 @@ const SMART_FORM_TEMPLATES = {
           { key: "valeDate", x: 4.0, y: 40.8, w: 12.5, h: 2.4 },
           { key: "valeAuth", x: 18.5, y: 40.8, w: 13.0, h: 2.4 },
           { key: "valeReceiver", x: 33.5, y: 40.8, w: 12.5, h: 2.4 },
-          { key: "_userSignature", x: 33.5, y: 36.2, w: 12.5, h: 3.8, isSignature: true },
+          { key: "_userSignature", sigSlot: "primary", x: 33.4, y: 40.2, w: 12.8, h: 3.6, isSignature: true, sigLabel: "Firma Recibí" },
           { key: "reciboFolio", x: 76.0, y: 8.5, w: 19.5, h: 2.8 },
           { key: "reciboAmount", x: 56.2, y: 18.2, w: 8.0, h: 2.4 },
           { key: "reciboFrom", x: 54.0, y: 24.0, w: 42.0, h: 2.4 },
@@ -11171,21 +11273,122 @@ function setupSmartFormsEngine(readFormProfileFn) {
   // Imagen caché en memoria para vista previa en vivo instantánea (<canvas> == PDF/PNG final)
   const sfImgCache = new Map();
   const BT_USER_SIGNATURE_KEY = "bt_user_signature_v1";
-  const getSavedSignatureState = () => {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(BT_USER_SIGNATURE_KEY) || "{}");
-      const mode = ["blank", "draw", "upload"].includes(parsed.mode) ? parsed.mode : "blank";
-      return { mode, dataUrl: typeof parsed.dataUrl === "string" ? parsed.dataUrl : "" };
-    } catch (_) {
-      return { mode: "blank", dataUrl: "" };
-    }
+  const BT_USER_SIGNATURE_V2_KEY = "bt_user_signature_v2";
+  const normalizeSigSlotState = (raw) => {
+    const mode = raw && ["blank", "draw", "upload"].includes(raw.mode) ? raw.mode : "blank";
+    return {
+      mode,
+      drawDataUrl: raw && typeof raw.drawDataUrl === "string" ? raw.drawDataUrl : "",
+      rawPadDataUrl: raw && typeof raw.rawPadDataUrl === "string" ? raw.rawPadDataUrl : "",
+      uploadDataUrl: raw && typeof raw.uploadDataUrl === "string" ? raw.uploadDataUrl : ""
+    };
   };
-  const saveSignatureState = (next) => {
+  const getSavedSignatureStore = () => {
     try {
-      localStorage.setItem(BT_USER_SIGNATURE_KEY, JSON.stringify(next || { mode: "blank", dataUrl: "" }));
+      const rawV2 = localStorage.getItem(BT_USER_SIGNATURE_V2_KEY);
+      if (rawV2) {
+        const parsed = JSON.parse(rawV2);
+        if (parsed && typeof parsed === "object" && parsed.slots) {
+          const slots = {};
+          Object.entries(parsed.slots).forEach(([sid, val]) => {
+            slots[sid] = normalizeSigSlotState(val);
+          });
+          return {
+            ink: parsed.ink === "#0f172a" ? "#0f172a" : "#1d4ed8",
+            slots
+          };
+        }
+      }
+      const rawV1 = localStorage.getItem(BT_USER_SIGNATURE_KEY);
+      if (rawV1) {
+        const old = JSON.parse(rawV1);
+        const mode = old && ["blank", "draw", "upload"].includes(old.mode) ? old.mode : "blank";
+        const dataUrl = old && typeof old.dataUrl === "string" ? old.dataUrl : "";
+        return {
+          ink: "#1d4ed8",
+          slots: {
+            primary: {
+              mode,
+              drawDataUrl: mode === "draw" ? dataUrl : "",
+              rawPadDataUrl: mode === "draw" ? dataUrl : "",
+              uploadDataUrl: mode === "upload" ? dataUrl : ""
+            }
+          }
+        };
+      }
+    } catch (_) {}
+    return { ink: "#1d4ed8", slots: {} };
+  };
+  const saveSignatureStore = (store) => {
+    try {
+      localStorage.setItem(BT_USER_SIGNATURE_V2_KEY, JSON.stringify(store || { ink: "#1d4ed8", slots: {} }));
     } catch (_) {}
   };
-  let signatureState = getSavedSignatureState();
+  let signatureStore = getSavedSignatureStore();
+  let activeSigSlot = "primary";
+  let sigUiSyncFn = () => {};
+
+  const getTemplateSigSlots = (tpl) => {
+    if (!tpl) return [];
+    if (Array.isArray(tpl.signatureSlots) && tpl.signatureSlots.length) {
+      return tpl.signatureSlots;
+    }
+    const hasSigBoxes = Array.isArray(tpl.officialPages) && tpl.officialPages.some((p) => (p.boxes || []).some((b) => b.isSignature));
+    return hasSigBoxes ? [{ id: "primary", label: "Firma del documento" }] : [];
+  };
+  const getSigSlotState = (slotId = activeSigSlot) => {
+    const id = slotId || "primary";
+    if (!signatureStore.slots[id]) {
+      signatureStore.slots[id] = normalizeSigSlotState(null);
+    }
+    return signatureStore.slots[id];
+  };
+  const getActiveSlotImageUrl = (slotState) => {
+    if (!slotState) return "";
+    if (slotState.mode === "draw") return slotState.drawDataUrl || "";
+    if (slotState.mode === "upload") return slotState.uploadDataUrl || "";
+    return "";
+  };
+  const cropCanvasInkToDataUrl = (srcCanvas, padPx = 10) => {
+    if (!srcCanvas) return "";
+    const w = srcCanvas.width || 0;
+    const h = srcCanvas.height || 0;
+    if (!w || !h) return "";
+    try {
+      const ctx = srcCanvas.getContext("2d");
+      const data = ctx.getImageData(0, 0, w, h).data;
+      let minX = w;
+      let minY = h;
+      let maxX = -1;
+      let maxY = -1;
+      for (let y = 0; y < h; y++) {
+        const rowOff = y * w * 4;
+        for (let x = 0; x < w; x++) {
+          if (data[rowOff + x * 4 + 3] > 10) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < minX || maxY < minY) return "";
+      const sx = Math.max(0, minX - padPx);
+      const sy = Math.max(0, minY - padPx);
+      const ex = Math.min(w, maxX + 1 + padPx);
+      const ey = Math.min(h, maxY + 1 + padPx);
+      const cw = Math.max(4, ex - sx);
+      const ch = Math.max(4, ey - sy);
+      const out = document.createElement("canvas");
+      out.width = cw;
+      out.height = ch;
+      out.getContext("2d").drawImage(srcCanvas, sx, sy, cw, ch, 0, 0, cw, ch);
+      return out.toDataURL("image/png");
+    } catch (_) {
+      return "";
+    }
+  };
+
   const sfSigImgCache = new Map();
 
   const loadImageCached = (src) => {
@@ -11207,7 +11410,7 @@ function setupSmartFormsEngine(readFormProfileFn) {
   let previewRenderSeq = 0;
   let previewDebounceTimer = null;
 
-  // Renderiza la estructura de contenedores en vivo + áreas interactivas clicables para enfocar o alternar checks
+  // Renderiza la estructura de contenedores en vivo + áreas interactivas clicables para enfocar, firmar o alternar checks
   const renderSheetHtml = (tpl, rawVals) => {
     const vals = computeEffectiveValues(tpl, rawVals);
     if (!Array.isArray(tpl.officialPages) || !tpl.officialPages.length) return "";
@@ -11215,8 +11418,16 @@ function setupSmartFormsEngine(readFormProfileFn) {
     const pagesInner = tpl.officialPages
       .map((pg, idx) => {
         const hitboxes = (pg.boxes || [])
-          .filter((b) => !b.isSignature)
+          .filter((b) => !(b.mediaSig === true && (vals.jl304SignMedia === false || vals.jl304SignMedia === "false")))
           .map((b) => {
+            if (b.isSignature) {
+              const hasName = b.nameField ? Boolean(String(vals[b.nameField] || "").trim()) : true;
+              const yPos = !hasName && b.yNoName !== undefined ? b.yNoName : b.y;
+              const hPos = !hasName && b.hNoName !== undefined ? b.hNoName : b.h;
+              const slotId = b.sigSlot || "primary";
+              const titleText = b.sigLabel ? `Clic para firmar: ${b.sigLabel}` : "Clic para firmar aquí";
+              return `<button type="button" class="bt-sf-hitbox is-sig-box" data-sf-hitbox-sig="${escapeHtml(slotId)}" style="left:${b.x}%;top:${yPos}%;width:${b.w}%;height:${hPos}%;" title="${escapeHtml(titleText)}"></button>`;
+            }
             const k = b.key || "";
             if (b.isCheck) {
               const checked = vals[k] === true || vals[k] === "true" || vals[k] === "X" || vals[k] === "✓";
@@ -11510,8 +11721,15 @@ function setupSmartFormsEngine(readFormProfileFn) {
     document.querySelectorAll("#smartFormTemplateCards [data-template-card]").forEach((card) => {
       card.classList.toggle("is-active-template", card.getAttribute("data-template-card") === tpl.id);
     });
+    const tplSlots = getTemplateSigSlots(tpl);
+    if (tplSlots.length && !tplSlots.some((s) => s.id === activeSigSlot)) {
+      activeSigSlot = tplSlots[0].id;
+    } else if (!tplSlots.length) {
+      activeSigSlot = "primary";
+    }
     currentValues = buildInitialValues(tpl.id);
     renderFields();
+    sigUiSyncFn();
     updatePreviewSheet();
     if (statusEl) statusEl.textContent = "Documento oficial listo para llenar";
     if (scrollWorkspace) {
@@ -11654,6 +11872,31 @@ function setupSmartFormsEngine(readFormProfileFn) {
         if (typeof BtSoundEngine !== "undefined") BtSoundEngine.play("click");
         return;
       }
+      const sigHitBtn = e.target.closest("[data-sf-hitbox-sig]");
+      if (sigHitBtn) {
+        const slotId = sigHitBtn.getAttribute("data-sf-hitbox-sig") || "primary";
+        activeSigSlot = slotId;
+        const slotState = getSigSlotState(slotId);
+        if (slotState.mode === "blank") {
+          slotState.mode = "draw";
+          saveSignatureStore(signatureStore);
+        }
+        sigUiSyncFn();
+        const mobEditTab = document.querySelector('#sfMobileModeTabs [data-sf-mob-pane="edit"]');
+        if (mobEditTab && window.innerWidth <= 960) {
+          mobEditTab.click();
+        }
+        const sigControlEl = document.getElementById("btSignatureControl");
+        if (sigControlEl) {
+          sigControlEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          sigControlEl.classList.remove("is-sig-highlighted");
+          void sigControlEl.offsetWidth;
+          sigControlEl.classList.add("is-sig-highlighted");
+          setTimeout(() => sigControlEl.classList.remove("is-sig-highlighted"), 1200);
+        }
+        if (typeof BtSoundEngine !== "undefined") BtSoundEngine.play("click");
+        return;
+      }
       const focusBtn = e.target.closest("[data-sf-hitbox-focus]");
       if (focusBtn) {
         const key = focusBtn.getAttribute("data-sf-hitbox-focus");
@@ -11729,9 +11972,13 @@ function setupSmartFormsEngine(readFormProfileFn) {
         if (found) {
           currentTemplateId = SMART_FORM_TEMPLATES[found.templateId] ? found.templateId : "salud";
           selectEl.value = currentTemplateId;
+          const tpl = SMART_FORM_TEMPLATES[currentTemplateId] || SMART_FORM_TEMPLATES.salud;
+          const tplSlots = getTemplateSigSlots(tpl);
+          activeSigSlot = tplSlots.length ? tplSlots[0].id : "primary";
           currentValues = { ...(found.values || {}) };
           writeActiveStorage(currentTemplateId, currentValues);
           renderFields();
+          sigUiSyncFn();
           updatePreviewSheet();
           showWebToast(`Borrador cargado: ${found.label}`);
         }
@@ -11783,10 +12030,22 @@ function setupSmartFormsEngine(readFormProfileFn) {
         return { im, pg };
       })
     );
-    const sigImg =
-      signatureState.mode !== "blank" && signatureState.dataUrl
-        ? await loadImageCached(signatureState.dataUrl).catch(() => null)
-        : null;
+    const sigUrlSet = new Set();
+    for (const { pg } of loadedImgs) {
+      for (const b of pg.boxes || []) {
+        if (!b.isSignature) continue;
+        const slotState = getSigSlotState(b.sigSlot || "primary");
+        const u = getActiveSlotImageUrl(slotState);
+        if (u) sigUrlSet.add(u);
+      }
+    }
+    const sigImgMap = new Map();
+    await Promise.all(
+      Array.from(sigUrlSet).map(async (u) => {
+        const loadedSig = await loadImageCached(u).catch(() => null);
+        if (loadedSig) sigImgMap.set(u, loadedSig);
+      })
+    );
 
     const renderedPages = [];
     for (const { im, pg } of loadedImgs) {
@@ -11803,25 +12062,39 @@ function setupSmartFormsEngine(readFormProfileFn) {
       ctx.fillStyle = "#0f172a";
 
       for (const b of pg.boxes || []) {
+        if (b.isSignature) {
+          if (b.mediaSig === true && (vals.jl304SignMedia === false || vals.jl304SignMedia === "false")) {
+            continue;
+          }
+          const slotState = getSigSlotState(b.sigSlot || "primary");
+          const sigUrl = getActiveSlotImageUrl(slotState);
+          const slotSigImg = sigUrl ? sigImgMap.get(sigUrl) : null;
+          if (slotSigImg) {
+            const hasName = b.nameField ? Boolean(String(vals[b.nameField] || "").trim()) : true;
+            const effY = !hasName && b.yNoName !== undefined ? b.yNoName : b.y;
+            const effH = !hasName && b.hNoName !== undefined ? b.hNoName : b.h;
+            const sbx = (b.x / 100) * pw;
+            const sby = (effY / 100) * ph;
+            const sbw = (b.w / 100) * pw;
+            const sbh = (effH / 100) * ph;
+            const padX = 4;
+            const padY = 2;
+            const availW = Math.max(12, sbw - padX * 2);
+            const availH = Math.max(10, sbh - padY * 2);
+            const natW = slotSigImg.naturalWidth || slotSigImg.width || 300;
+            const natH = slotSigImg.naturalHeight || slotSigImg.height || 100;
+            const scale = Math.min(availW / Math.max(1, natW), availH / Math.max(1, natH), 2.0);
+            const dw = natW * scale;
+            const dh = natH * scale;
+            ctx.drawImage(slotSigImg, sbx + (sbw - dw) / 2, sby + Math.max(padY, sbh - dh - padY), dw, dh);
+          }
+          continue;
+        }
+
         const bx = (b.x / 100) * pw;
         const by = (b.y / 100) * ph;
         const bw = (b.w / 100) * pw;
         const bh = (b.h / 100) * ph;
-
-        if (b.isSignature) {
-          if (sigImg) {
-            const pad = 4;
-            const availW = Math.max(12, bw - pad * 2);
-            const availH = Math.max(10, bh - pad * 2);
-            const natW = sigImg.naturalWidth || sigImg.width || 300;
-            const natH = sigImg.naturalHeight || sigImg.height || 100;
-            const scale = Math.min(availW / Math.max(1, natW), availH / Math.max(1, natH));
-            const dw = natW * scale;
-            const dh = natH * scale;
-            ctx.drawImage(sigImg, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
-          }
-          continue;
-        }
 
         if (b.isCheck) {
           const isChecked =
@@ -12028,10 +12301,12 @@ function setupSmartFormsEngine(readFormProfileFn) {
     });
   }
 
-  // Controlador de Firma Digital Opcional (#btSignatureControl)
+  // Controlador de Firma Digital Opcional (#btSignatureControl · Multifirmante + Recorte Automático)
   const sigControl = document.getElementById("btSignatureControl");
   if (sigControl) {
     const modeBtns = Array.from(sigControl.querySelectorAll("[data-sig-mode]"));
+    const inkBtns = Array.from(sigControl.querySelectorAll("[data-sig-ink]"));
+    const slotTabsEl = document.getElementById("btSigSlotTabs");
     const drawWrap = document.getElementById("btSigDrawWrap");
     const uploadWrap = document.getElementById("btSigUploadWrap");
     const padCanvas = document.getElementById("btSigPadCanvas");
@@ -12043,43 +12318,147 @@ function setupSmartFormsEngine(readFormProfileFn) {
     const uploadRemoveBtn = document.getElementById("btSigRemoveUploadBtn");
     const sigStatusEl = document.getElementById("btSigStatusText");
 
+    let padCtx = padCanvas ? padCanvas.getContext("2d") : null;
+    let padRenderSeq = 0;
+
+    const loadSlotPadCanvas = (slotState) => {
+      if (!padCanvas || !padCtx) return;
+      const mySeq = ++padRenderSeq;
+      padCtx.clearRect(0, 0, padCanvas.width, padCanvas.height);
+      const src = slotState ? (slotState.rawPadDataUrl || slotState.drawDataUrl || "") : "";
+      if (!src) return;
+      loadImageCached(src).then((im) => {
+        if (!im || mySeq !== padRenderSeq) return;
+        padCtx.clearRect(0, 0, padCanvas.width, padCanvas.height);
+        if (slotState.rawPadDataUrl) {
+          padCtx.drawImage(im, 0, 0, padCanvas.width, padCanvas.height);
+        } else {
+          const nw = im.naturalWidth || 300;
+          const nh = im.naturalHeight || 100;
+          const s = Math.min((padCanvas.width - 24) / Math.max(1, nw), (padCanvas.height - 20) / Math.max(1, nh), 1.5);
+          const dw = nw * s;
+          const dh = nh * s;
+          padCtx.drawImage(im, (padCanvas.width - dw) / 2, (padCanvas.height - dh) / 2, dw, dh);
+        }
+      }).catch(() => {});
+    };
+
+    const renderSlotTabs = () => {
+      if (!slotTabsEl) return;
+      const tpl = SMART_FORM_TEMPLATES[currentTemplateId] || SMART_FORM_TEMPLATES.salud;
+      const tplSlots = getTemplateSigSlots(tpl);
+      if (tplSlots.length <= 1) {
+        slotTabsEl.classList.add("hidden");
+        slotTabsEl.innerHTML = "";
+        return;
+      }
+      slotTabsEl.classList.remove("hidden");
+      slotTabsEl.innerHTML = tplSlots
+        .map((slotMeta) => {
+          const st = getSigSlotState(slotMeta.id);
+          const isAct = slotMeta.id === activeSigSlot;
+          const hasImg = st.mode !== "blank" && Boolean(getActiveSlotImageUrl(st));
+          return `<button type="button" role="tab" aria-selected="${isAct ? "true" : "false"}" class="bt-sig-slot-btn${isAct ? " is-active" : ""}${hasImg ? " has-sig" : ""}" data-sig-slot="${escapeHtml(slotMeta.id)}"><span class="bt-sig-slot-dot" aria-hidden="true"></span><span>${escapeHtml(slotMeta.label)}</span></button>`;
+        })
+        .join("");
+    };
+
     const syncSigUi = () => {
-      const m = signatureState.mode || "blank";
+      const tpl = SMART_FORM_TEMPLATES[currentTemplateId] || SMART_FORM_TEMPLATES.salud;
+      const tplSlots = getTemplateSigSlots(tpl);
+      if (tplSlots.length && !tplSlots.some((s) => s.id === activeSigSlot)) {
+        activeSigSlot = tplSlots[0].id;
+      } else if (!tplSlots.length) {
+        activeSigSlot = "primary";
+      }
+      renderSlotTabs();
+
+      const slotState = getSigSlotState(activeSigSlot);
+      const m = slotState.mode || "blank";
       modeBtns.forEach((b) => {
         const act = b.getAttribute("data-sig-mode") === m;
         b.classList.toggle("is-active", act);
         b.setAttribute("aria-pressed", String(act));
       });
+      inkBtns.forEach((ib) => {
+        const act = (ib.getAttribute("data-sig-ink") || "#1d4ed8") === (signatureStore.ink || "#1d4ed8");
+        ib.classList.toggle("is-active", act);
+        ib.setAttribute("aria-pressed", String(act));
+      });
       if (drawWrap) drawWrap.classList.toggle("hidden", m !== "draw");
       if (uploadWrap) uploadWrap.classList.toggle("hidden", m !== "upload");
+
+      const activeMeta = tplSlots.find((s) => s.id === activeSigSlot);
+      const slotPrefix = tplSlots.length > 1 && activeMeta ? `${activeMeta.label}: ` : "";
       if (sigStatusEl) {
         const isEn = document.documentElement.dataset.btLang === "en";
-        if (m === "blank") sigStatusEl.textContent = isEn ? "Blank for handwritten signature" : "En blanco para firmar en físico";
-        else if (m === "draw") sigStatusEl.textContent = signatureState.dataUrl ? (isEn ? "Drawn signature active" : "Trazo guardado y activo en PDF") : (isEn ? "Draw below" : "Dibuja tu firma abajo");
-        else sigStatusEl.textContent = signatureState.dataUrl ? (isEn ? "Uploaded signature active" : "Imagen de firma activa en PDF") : (isEn ? "Choose an image" : "Selecciona PNG/JPG/WEBP");
+        if (!tplSlots.length) {
+          sigStatusEl.textContent = isEn
+            ? "Signature stays saved locally (this template has no signature box)"
+            : "Tu firma se guarda en el dispositivo (esta plantilla no tiene recuadro de firma)";
+        } else if (m === "blank") {
+          sigStatusEl.textContent = isEn
+            ? `${slotPrefix}Blank for handwritten signature`
+            : `${slotPrefix}En blanco para firmar en físico`;
+        } else if (m === "draw") {
+          sigStatusEl.textContent = slotState.drawDataUrl
+            ? (isEn ? `${slotPrefix}Drawn signature active in PDF` : `${slotPrefix}Trazo guardado y activo en PDF`)
+            : (isEn ? `${slotPrefix}Draw below and tap Apply` : `${slotPrefix}Dibuja tu firma abajo`);
+        } else {
+          sigStatusEl.textContent = slotState.uploadDataUrl
+            ? (isEn ? `${slotPrefix}Uploaded image active in PDF` : `${slotPrefix}Imagen de firma activa en PDF`)
+            : (isEn ? `${slotPrefix}Choose PNG/JPG/WEBP` : `${slotPrefix}Selecciona PNG/JPG/WEBP`);
+        }
       }
       if (uploadPreviewWrap && uploadPreviewImg) {
-        const hasUp = m === "upload" && Boolean(signatureState.dataUrl);
+        const hasUp = m === "upload" && Boolean(slotState.uploadDataUrl);
         uploadPreviewWrap.classList.toggle("hidden", !hasUp);
-        if (hasUp) uploadPreviewImg.src = signatureState.dataUrl;
+        if (hasUp) uploadPreviewImg.src = slotState.uploadDataUrl;
+      }
+      if (m === "draw") {
+        loadSlotPadCanvas(slotState);
       }
     };
+    sigUiSyncFn = syncSigUi;
+    window.__btSyncSigUi = syncSigUi;
+
+    if (slotTabsEl) {
+      slotTabsEl.addEventListener("click", (e) => {
+        const tabBtn = e.target.closest("[data-sig-slot]");
+        if (!tabBtn) return;
+        const nextSlot = tabBtn.getAttribute("data-sig-slot") || "primary";
+        if (nextSlot === activeSigSlot) return;
+        activeSigSlot = nextSlot;
+        syncSigUi();
+        if (typeof BtSoundEngine !== "undefined") BtSoundEngine.play("click");
+      });
+    }
+
+    inkBtns.forEach((ib) => {
+      ib.addEventListener("click", () => {
+        const nextInk = ib.getAttribute("data-sig-ink") || "#1d4ed8";
+        signatureStore.ink = nextInk === "#0f172a" ? "#0f172a" : "#1d4ed8";
+        saveSignatureStore(signatureStore);
+        syncSigUi();
+        if (typeof BtSoundEngine !== "undefined") BtSoundEngine.play("click");
+      });
+    });
 
     modeBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const m = btn.getAttribute("data-sig-mode") || "blank";
-        signatureState = { mode: m, dataUrl: signatureState.dataUrl || "" };
-        saveSignatureState(signatureState);
+        const slotState = getSigSlotState(activeSigSlot);
+        slotState.mode = m;
+        saveSignatureStore(signatureStore);
         syncSigUi();
         updatePreviewSheet();
         if (typeof BtSoundEngine !== "undefined") BtSoundEngine.play("click");
       });
     });
 
-    if (padCanvas) {
-      const pCtx = padCanvas.getContext("2d");
+    if (padCanvas && padCtx) {
       let drawing = false;
-      let hasStroke = false;
+      let lastPt = null;
       const getPos = (e) => {
         const rect = padCanvas.getBoundingClientRect();
         return {
@@ -12088,31 +12467,59 @@ function setupSmartFormsEngine(readFormProfileFn) {
         };
       };
       padCanvas.addEventListener("pointerdown", (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+        padRenderSeq++;
         drawing = true;
-        hasStroke = true;
         try { padCanvas.setPointerCapture(e.pointerId); } catch (_) {}
         const pos = getPos(e);
-        pCtx.strokeStyle = "#0f172a";
-        pCtx.lineWidth = 2.8;
-        pCtx.lineCap = "round";
-        pCtx.lineJoin = "round";
-        pCtx.beginPath();
-        pCtx.moveTo(pos.x, pos.y);
+        lastPt = pos;
+        const inkColor = signatureStore.ink || "#1d4ed8";
+        padCtx.fillStyle = inkColor;
+        padCtx.strokeStyle = inkColor;
+        padCtx.lineWidth = 3.2;
+        padCtx.lineCap = "round";
+        padCtx.lineJoin = "round";
+        padCtx.beginPath();
+        padCtx.arc(pos.x, pos.y, 1.7, 0, Math.PI * 2);
+        padCtx.fill();
+        padCtx.beginPath();
+        padCtx.moveTo(pos.x, pos.y);
       });
       padCanvas.addEventListener("pointermove", (e) => {
-        if (!drawing) return;
+        if (!drawing || !lastPt) return;
         const pos = getPos(e);
-        pCtx.lineTo(pos.x, pos.y);
-        pCtx.stroke();
+        const midX = (lastPt.x + pos.x) / 2;
+        const midY = (lastPt.y + pos.y) / 2;
+        padCtx.quadraticCurveTo(lastPt.x, lastPt.y, midX, midY);
+        padCtx.stroke();
+        padCtx.beginPath();
+        padCtx.moveTo(midX, midY);
+        lastPt = pos;
       });
       const finishStroke = () => {
         if (!drawing) return;
+        if (lastPt) {
+          padCtx.lineTo(lastPt.x, lastPt.y);
+          padCtx.stroke();
+        }
         drawing = false;
-        if (hasStroke) {
-          const png = padCanvas.toDataURL("image/png");
-          signatureState = { mode: "draw", dataUrl: png };
-          saveSignatureState(signatureState);
-          syncSigUi();
+        lastPt = null;
+        const cropped = cropCanvasInkToDataUrl(padCanvas, 10);
+        if (cropped) {
+          const slotState = getSigSlotState(activeSigSlot);
+          slotState.mode = "draw";
+          slotState.drawDataUrl = cropped;
+          slotState.rawPadDataUrl = padCanvas.toDataURL("image/png");
+          saveSignatureStore(signatureStore);
+          renderSlotTabs();
+          if (sigStatusEl) {
+            const isEn = document.documentElement.dataset.btLang === "en";
+            const tpl = SMART_FORM_TEMPLATES[currentTemplateId] || SMART_FORM_TEMPLATES.salud;
+            const tplSlots = getTemplateSigSlots(tpl);
+            const activeMeta = tplSlots.find((s) => s.id === activeSigSlot);
+            const slotPrefix = tplSlots.length > 1 && activeMeta ? `${activeMeta.label}: ` : "";
+            sigStatusEl.textContent = isEn ? `${slotPrefix}Drawn signature active in PDF` : `${slotPrefix}Trazo guardado y activo en PDF`;
+          }
           updatePreviewSheet();
         }
       };
@@ -12121,28 +12528,35 @@ function setupSmartFormsEngine(readFormProfileFn) {
 
       if (padClearBtn) {
         padClearBtn.addEventListener("click", () => {
-          pCtx.clearRect(0, 0, padCanvas.width, padCanvas.height);
-          hasStroke = false;
-          signatureState = { mode: "draw", dataUrl: "" };
-          saveSignatureState(signatureState);
+          padRenderSeq++;
+          padCtx.clearRect(0, 0, padCanvas.width, padCanvas.height);
+          const slotState = getSigSlotState(activeSigSlot);
+          slotState.mode = "draw";
+          slotState.drawDataUrl = "";
+          slotState.rawPadDataUrl = "";
+          saveSignatureStore(signatureStore);
           syncSigUi();
           updatePreviewSheet();
         });
       }
       if (padSaveBtn) {
         padSaveBtn.addEventListener("click", () => {
-          const png = hasStroke ? padCanvas.toDataURL("image/png") : signatureState.dataUrl;
-          signatureState = { mode: "draw", dataUrl: png || "" };
-          saveSignatureState(signatureState);
+          const cropped = cropCanvasInkToDataUrl(padCanvas, 10);
+          const slotState = getSigSlotState(activeSigSlot);
+          if (!cropped && !slotState.drawDataUrl) {
+            showWebToast("Dibuja primero tu firma en el recuadro blanco.");
+            return;
+          }
+          if (cropped) {
+            slotState.drawDataUrl = cropped;
+            slotState.rawPadDataUrl = padCanvas.toDataURL("image/png");
+          }
+          slotState.mode = "draw";
+          saveSignatureStore(signatureStore);
           syncSigUi();
           updatePreviewSheet();
-          showWebToast("Firma digital aplicada a las hojas con espacio de firma.");
+          showWebToast("Firma digital aplicada en la hoja oficial.");
         });
-      }
-      if (signatureState.mode === "draw" && signatureState.dataUrl) {
-        loadImageCached(signatureState.dataUrl).then((im) => {
-          if (im) pCtx.drawImage(im, 0, 0, padCanvas.width, padCanvas.height);
-        }).catch(() => {});
       }
     }
 
@@ -12154,7 +12568,7 @@ function setupSmartFormsEngine(readFormProfileFn) {
         reader.onload = () => {
           const tmpImg = new Image();
           tmpImg.onload = () => {
-            const maxW = 540;
+            const maxW = 640;
             const scale = Math.min(1, maxW / Math.max(1, tmpImg.naturalWidth));
             const cw = Math.max(10, Math.round(tmpImg.naturalWidth * scale));
             const ch = Math.max(10, Math.round(tmpImg.naturalHeight * scale));
@@ -12171,9 +12585,11 @@ function setupSmartFormsEngine(readFormProfileFn) {
               else if (lum > 185) d[i + 3] = Math.round(((225 - lum) / 40) * d[i + 3]);
             }
             octx.putImageData(imgData, 0, 0);
-            const cleanPng = oc.toDataURL("image/png");
-            signatureState = { mode: "upload", dataUrl: cleanPng };
-            saveSignatureState(signatureState);
+            const cleanPng = cropCanvasInkToDataUrl(oc, 8) || oc.toDataURL("image/png");
+            const slotState = getSigSlotState(activeSigSlot);
+            slotState.mode = "upload";
+            slotState.uploadDataUrl = cleanPng;
+            saveSignatureStore(signatureStore);
             syncSigUi();
             updatePreviewSheet();
             showWebToast("Firma cargada con fondo transparente.");
@@ -12186,8 +12602,10 @@ function setupSmartFormsEngine(readFormProfileFn) {
 
     if (uploadRemoveBtn) {
       uploadRemoveBtn.addEventListener("click", () => {
-        signatureState = { mode: "blank", dataUrl: "" };
-        saveSignatureState(signatureState);
+        const slotState = getSigSlotState(activeSigSlot);
+        slotState.mode = "blank";
+        slotState.uploadDataUrl = "";
+        saveSignatureStore(signatureStore);
         if (uploadInput) uploadInput.value = "";
         syncSigUi();
         updatePreviewSheet();
@@ -13985,6 +14403,9 @@ const BT_UI_I18N = {
     progReset: "Reiniciar sección",
     sigTitle: "Firma opcional en documento",
     sigModes: ["Dejar en blanco", "Dibujar firma", "Subir imagen"],
+    sigInkLabel: "Tinta:",
+    sigInks: ["Azul oficial", "Negro"],
+    sigUploadHint: "Selecciona PNG, JPG o WEBP (se vuelve transparente el fondo claro):",
     sigClear: "Limpiar trazo",
     sigApply: "Aplicar firma",
     sfApplyProfile: "Rellenar con mi Perfil Local",
@@ -14054,6 +14475,9 @@ const BT_UI_I18N = {
     progReset: "Reset section",
     sigTitle: "Optional document signature",
     sigModes: ["Leave blank", "Draw signature", "Upload image"],
+    sigInkLabel: "Ink:",
+    sigInks: ["Official blue", "Black"],
+    sigUploadHint: "Choose PNG, JPG or WEBP (light background becomes transparent):",
     sigClear: "Clear stroke",
     sigApply: "Apply signature",
     sfApplyProfile: "Fill with Local Profile",
@@ -14160,8 +14584,14 @@ function applyUiLanguage(lang = "es", persist = true) {
   document.querySelectorAll("[data-sig-mode]").forEach((sb, idx) => {
     if (dict.sigModes[idx]) sb.textContent = dict.sigModes[idx];
   });
+  setText("#btSigInkLabel", dict.sigInkLabel);
+  document.querySelectorAll("[data-sig-ink] span:last-child").forEach((sp, idx) => {
+    if (dict.sigInks && dict.sigInks[idx]) sp.textContent = dict.sigInks[idx];
+  });
+  setText("#btSigUploadHint", dict.sigUploadHint);
   setText("#btSigClearBtn", dict.sigClear);
   setText("#btSigSavePadBtn", dict.sigApply);
+  if (typeof window.__btSyncSigUi === "function") window.__btSyncSigUi();
   setText("#btnSfApplyProfile span", dict.sfApplyProfile);
   setText("#btnSfSaveNamedDraft span", dict.sfSaveDraft);
   setText("#btnSfResetForm", dict.sfReset);
@@ -18479,6 +18909,32 @@ function setupAutofillQrSharing() {
 }
 
 const BT_RELEASE_NOTES = [
+  {
+    version: "Web v10.5.0 / APK v4.5.0",
+    date: "29/11/2026",
+    sections: {
+      added: [
+        "Motor de firmas multifirmante en Editor de archivos: Ficha de Salud ya incluye recuadros reales para Tutor y Titular (más Observaciones y nombres opcionales), Permiso JL304/JL306 firma arriba en Autorización y abajo en Medios para Padre y Madre, y P8/P9 aceptan doble firma (Sección y Grupo).",
+        "Selector de tinta Azul oficial (#1d4ed8) o Negro al dibujar, recorte automático del trazo sin encogerlo y clic directo sobre el recuadro de firma en la vista previa del documento.",
+        "Nuevas respuestas verificadas a partir de reportes reales: Abandono Voluntario (JL308 y JL310 con reglas de 2 testigos y tinta azul), Progresiones en Manada (Cazaderos PJOS), Carnets de Aventuras de las 4 secciones y Especialidad FES libre en P5.1."
+      ],
+      improved: [
+        "Ajuste exacto de coordenadas de firma en Ficha de Salud (Hoja 2), Permiso JL304/JL306 (Hoja 2), Vales NO 3 (RECIBÍ) y Acta P6.4 (Elaboró), además de trazos suaves con punto inicial al tocar y separación limpia entre firma dibujada e imagen subida.",
+        "Resúmenes ejecutivos limpios para Abandono Voluntario (JL310/JL308) y tolerancia tipográfica en búsquedas como «con trabajo las progresiones en manada»."
+      ],
+      changed: [
+        "La sección de aportes (#aportar) dejó de contarse en los eventos de scroll de telemetría para mantener reportes más limpios."
+      ],
+      removed: [
+        "Se retiraron respuestas truncadas de Abandono Voluntario en el banco de preguntas para mostrar el texto completo y sus reglas vigentes."
+      ]
+    },
+    items: [
+      "Firmas digitales ya visibles y alineadas sobre Ficha de Salud (Tutor y Titular), Permiso de Actividad JL304/JL306 (Padre y Madre), Vales NO 3 y Acta P6.4.",
+      "Tinta azul oficial, recorte automático de firma, carga de imagen transparente y clic directo sobre la hoja para firmar.",
+      "Respuestas ampliadas para Abandono Voluntario (JL308/JL310), Progresiones en Manada PJOS y Especialidades FES."
+    ]
+  },
   {
     version: "Web v10.4.0 / APK v4.4.0",
     date: "28/11/2026",

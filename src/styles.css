@@ -16090,8 +16090,9 @@ html[data-camp-mode="true"] .bt-sf-draft-chip {
 }
 
 .bt-sf-mob-tab {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 38px;
+  padding: 0.35rem 0.6rem;
   border-radius: 10px;
   border: 1px solid var(--line-strong, #cbd5e1);
   background: transparent;
@@ -16100,6 +16101,13 @@ html[data-camp-mode="true"] .bt-sf-draft-chip {
   font-size: 0.8rem;
   font-weight: 800;
   cursor: pointer;
+}
+
+@media (max-width: 440px) {
+  .bt-sf-mob-tab {
+    font-size: 0.73rem;
+    padding: 0.34rem 0.46rem;
+  }
 }
 
 .bt-sf-mob-tab.active {
@@ -20344,6 +20352,17 @@ html[data-camp-mode="true"] .bt-wiz-action:not(.is-primary) {
   border-color: #10b981;
 }
 
+.bt-sf-hitbox.is-sig-box {
+  border: 1px dashed rgba(37, 99, 235, 0.28);
+  background: rgba(59, 130, 246, 0.03);
+}
+
+.bt-sf-hitbox.is-sig-box:hover,
+.bt-sf-hitbox.is-sig-box:focus-visible {
+  background: rgba(37, 99, 235, 0.14);
+  border: 1.5px solid #2563eb;
+}
+
 .bt-sf-group-label {
   display: block;
   font-size: 0.8rem;
@@ -20392,6 +20411,12 @@ html[data-camp-mode="true"] .bt-wiz-action:not(.is-primary) {
   border-radius: 14px;
   padding: 0.85rem 0.95rem;
   margin-bottom: 0.9rem;
+  transition: box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.bt-sig-control.is-sig-highlighted {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
 }
 
 .bt-sig-head {
@@ -20410,6 +20435,50 @@ html[data-camp-mode="true"] .bt-wiz-action:not(.is-primary) {
   display: block;
   font-size: 0.75rem;
   color: var(--ink-muted, #475569);
+}
+
+.bt-sig-slot-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-bottom: 0.55rem;
+}
+
+.bt-sig-slot-tabs.hidden {
+  display: none !important;
+}
+
+.bt-sig-slot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: var(--bg-soft, #f8fafc);
+  color: var(--ink-main, #0f172a);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bt-sig-slot-btn.is-active {
+  background: rgba(109, 40, 217, 0.12);
+  border-color: #6d28d9;
+  color: #4c1d95;
+}
+
+.bt-sig-slot-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex-shrink: 0;
+}
+
+.bt-sig-slot-btn.has-sig .bt-sig-slot-dot {
+  background: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
 }
 
 .bt-sig-mode-row {
@@ -20441,15 +20510,67 @@ html[data-camp-mode="true"] .bt-wiz-action:not(.is-primary) {
   margin-top: 0.7rem;
 }
 
+.bt-sig-ink-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.bt-sig-ink-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted, #475569);
+}
+
+.bt-sig-ink-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.42);
+  background: var(--bg-soft, #f8fafc);
+  color: var(--ink-main, #0f172a);
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bt-sig-ink-btn.is-active {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.1);
+  color: #1e3a8a;
+}
+
+.bt-sig-ink-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(15, 23, 42, 0.22);
+}
+
+.bt-sig-ink-dot.is-blue {
+  background: #1d4ed8;
+}
+
+.bt-sig-ink-dot.is-black {
+  background: #0f172a;
+}
+
 .bt-sig-canvas {
   display: block;
   width: 100%;
-  max-width: 360px;
-  height: 110px;
+  max-width: 420px;
+  height: 126px;
   background: #ffffff;
   border: 1.5px dashed #94a3b8;
   border-radius: 10px;
   touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
   cursor: crosshair;
 }
 
@@ -20717,6 +20838,8 @@ html[data-camp-mode="true"] .bt-sig-control {
 html[data-camp-mode="true"] .bt-prog-item,
 html[data-camp-mode="true"] .bt-prog-sec-btn,
 html[data-camp-mode="true"] .bt-sig-mode-btn,
+html[data-camp-mode="true"] .bt-sig-slot-btn,
+html[data-camp-mode="true"] .bt-sig-ink-btn,
 html[data-camp-mode="true"] .bt-sf-check-chip,
 html[data-camp-mode="true"] .bt-qr-url-input,
 html[data-camp-mode="true"] .bt-sf-immuno-inputs input,
@@ -20725,6 +20848,22 @@ html[data-camp-mode="true"] .bt-sf-ant-esp-input {
   background: rgba(30, 41, 59, 0.85);
   color: #f1f5f9;
   border-color: rgba(148, 163, 184, 0.35);
+}
+
+html[data-camp-mode="true"] .bt-sig-slot-btn.is-active {
+  background: rgba(124, 58, 237, 0.28);
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+html[data-camp-mode="true"] .bt-sig-ink-btn.is-active {
+  background: rgba(37, 99, 235, 0.28);
+  border-color: #60a5fa;
+  color: #e0f2fe;
+}
+
+html[data-camp-mode="true"] .bt-sig-ink-label {
+  color: #cbd5e1;
 }
 
 html[data-camp-mode="true"] .bt-prog-sec-btn.active,
