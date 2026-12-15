@@ -3,7 +3,7 @@
 **Proyecto sin fines de lucro · Creador:** Liam Durán · Comunidad de Caminantes · Provincia Tláhuac-Xochimilco  
 **Contacto:** `rdc.tlxh@gmail.com`  
 **Fuentes documentales:** Documentos oficiales de la Asociación de Scouts de México, A.C. (ASMAC) y World Scouting (WOSM)  
-**Base de datos:** 15/12/2026 • **Versión:** `11.1.0` (Web) • `5.1.0` Mobile  
+**Base de datos:** 15/12/2026 • **Versión:** `11.2.0` (Web) • `5.2.0` Mobile  
 **Sitio web público:** https://ey-liam.github.io/bibliotech-scouts/  
 **App Android oficial (APK):** https://github.com/ey-liam/bibliotech-scouts-app/releases
 
@@ -15,8 +15,8 @@
 
 - **No requiere descarga obligatoria:** Todas las herramientas de búsqueda (`21,316` preguntas y respuestas verificadas con enlaces cruzados entre documentos), el catálogo oficial (`883` documentos oficiales visibles, `1,035` entradas indexadas y `664` con nomenclatura oficial ASMAC/WOSM), los 8 espacios principales independientes (**Inicio**, **Guía**, **Biblioteca**, **Ejes Temáticos**, **Skills**, **Editor de archivos**, **Agentes de Cambio** y **La Fogata**), el modo oscuro, el visor PDF por página con streaming inteligente para archivos pesados (`50 MB` a `300+ MB`), y el Editor de archivos (16 plantillas oficiales conectadas directo desde el visor con `Llenar en Editor`, firma digital multifirmante y tinta azul oficial) funcionan directamente desde cualquier navegador de escritorio, tablet o celular.
 - **Uso sin conexión (Offline):**
-  - En **iPhone / iPad (iOS Safari):** se instala gratis como Web App desde *Compartir → Agregar a inicio* con ícono compatible con iOS (`img/apple-touch-icon.png`) y caché PWA (`sw.js` `v68`).
-  - En **Android (APK oficial `v5.1.0`):** la app nativa empaca las `21,316` preguntas e interfaz para abrirlas sin internet y añade gestor de descargas offline de los `883` documentos oficiales.
+  - En **iPhone / iPad (iOS Safari):** se instala gratis como Web App desde *Compartir → Agregar a inicio* con ícono compatible con iOS (`img/apple-touch-icon.png`) y caché PWA (`sw.js` `v69`).
+  - En **Android (APK oficial `v5.2.0`):** la app nativa empaca las `21,316` preguntas e interfaz para abrirlas sin internet y añade gestor de descargas offline de los `883` documentos oficiales.
 
 ---
 
@@ -133,7 +133,7 @@ bibliotech-scouts/
 ├── index.html                  # Estructura semántica principal (12 apartados ordenados)
 ├── src/                        # Fuente editable: styles.css y app.js
 ├── styles.css / app.js         # Salida depurada y minificada generada con npm run build
-├── sw.js                       # Service Worker PWA (bibliotech-scout-v68)
+├── sw.js                       # Service Worker PWA (bibliotech-scout-v69)
 ├── manifest.webmanifest        # Manifiesto Web App / PWA (iconos maskable y shortcuts)
 ├── data/                       # catalog.json (883 docs), questions_bank.json, faq_v3.json, faq_v4.json (21,293 preg), kb, chunks
 ├── covers/                     # Carátulas optimizadas en JPG (883 documentos oficiales)

@@ -550,15 +550,15 @@ def run_e2e(test_webkit: bool = False):
             wn_ctx = browser.new_context(viewport={"width": 1440, "height": 900})
             wn_page = wn_ctx.new_page()
             wn_page.add_init_script(
-                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '11.0.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
+                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '11.1.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
             )
             wn_page.goto("http://127.0.0.1:18775/", wait_until="networkidle")
             wn_page.wait_for_selector("#whatsNewModal:not(.hidden)", timeout=4000)
             wn_txt = wn_page.locator("#whatsNewModal").inner_text()
-            assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper() and "CAMBIADO" in wn_txt.upper() and "ELIMINADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
+            assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
             wn_page.click("#whatsNewAcceptBtn")
             wn_page.locator("#whatsNewModal").wait_for(state="hidden", timeout=3000)
-            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "11.1.0", "No guardó versión vista tras cerrar #whatsNewModal"
+            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "11.2.0", "No guardó versión vista tras cerrar #whatsNewModal"
             wn_ctx.close()
 
             page.click('.desktop-quick-nav [data-bt-go-view="inicio"]')
@@ -606,6 +606,71 @@ def run_e2e(test_webkit: bool = False):
             page.wait_for_selector("#answerContainer:not(.hidden)", timeout=5000)
             ans_p201 = page.locator("#answerBody").inner_text()
             assert "todas las secciones" in ans_p201.lower() and "Manada" in ans_p201 and "Tropa" in ans_p201, f"P2.0.1 siguió restringida a una sola sección: {ans_p201[:260]}"
+
+            def ask_and_verify(query, min_sources, expected_tokens, forbidden_tokens=None):
+                page.fill("#askInput", query)
+                page.click("#askSubmitBtn")
+                page.wait_for_selector("#answerContainer:not(.hidden)", timeout=8000)
+                page.wait_for_function(
+                    "() => { const b = document.querySelector('#answerBody'); return b && !b.innerText.includes('Consultando los documentos oficiales') && b.innerText.trim().length > 20; }",
+                    timeout=8000,
+                )
+                ans_txt = page.locator("#answerBody").inner_text()
+                src_count = page.locator("#answerSourcesGrid .source-bottom-pill").count()
+                assert src_count >= min_sources, f"Pocas fuentes ({src_count} < {min_sources}) para '{query}': {ans_txt[:220]}"
+                for tok in expected_tokens:
+                    assert tok.lower() in ans_txt.lower(), f"Falta '{tok}' en respuesta a '{query}': {ans_txt[:280]}"
+                for bad in (forbidden_tokens or []):
+                    assert bad.lower() not in ans_txt.lower(), f"Texto no deseado '{bad}' en respuesta a '{query}': {ans_txt[:280]}"
+                return ans_txt
+
+            ask_and_verify(
+                "¿Qué Especialidades Scouts (FES) oficiales existen para Manada de Lobatos y Lobeznas y en qué ejes temáticos se dividen?",
+                2,
+                ["Reducción de Residuos", "Guardian de la moneda"],
+                ["Información no disponible"],
+            )
+            ask_and_verify(
+                "lista completa especialidades FES Manada de Lobatos ejes temáticos ODS",
+                2,
+                ["fichas oficiales", "P5.1"],
+            )
+            ask_and_verify(
+                "Cómo sacar la especialidad en radioaficionado caminante",
+                3,
+                ["P5.1", "Radioaficionados"],
+            )
+            ask_and_verify(
+                "Pañoleta conmemorativa",
+                2,
+                ["Art. 28", "durante el tiempo que dure el evento"],
+                ["Información no disponible"],
+            )
+            ask_and_verify(
+                "Cuando se usa la pañoleta nacional",
+                2,
+                ["Art. 27", "Dirigentes"],
+            )
+            ask_and_verify(
+                "Se puede retrasar el pase de un elemento",
+                3,
+                ["25.051", "protocolo de enlace"],
+            )
+            ask_and_verify(
+                "Grupos de comunicación",
+                3,
+                ["A Salvo del Peligro", "JL304"],
+            )
+            ask_and_verify(
+                "Champions for nature",
+                3,
+                ["P8.1", "P8.2"],
+            )
+            ask_and_verify(
+                "formatos de clan",
+                3,
+                ["P9.4", "P7.4"],
+            )
 
             # Sincronización del menú desplegable (#navegacion-principal) con la vista activa
             page.click('.desktop-quick-nav [data-bt-go-view="skills"]')

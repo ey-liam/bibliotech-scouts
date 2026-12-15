@@ -3672,6 +3672,224 @@ function detectMissingFesOrMembershipQuery(query) {
     return { query, answer_markdown: md, sources };
   }
 
+  // C) Especialidad FES en Radioaficionado (no existe ficha FES prellenada, pero sí convocatorias ASMAC/FMRE + ruta P5.1)
+  if (/\b(radioaficionado|radioaficionados|radioaficion)\b/.test(qNorm)) {
+    const pickIds = ["doc-0421", "doc-0511", "doc-0512", "doc-0695", "doc-0746"];
+    const sources = pickIds
+      .map((id) => STATE.docsById[id])
+      .filter(Boolean)
+      .map((d) => ({
+        doc_id: d.id, title: d.title, filename: d.filename, ext: d.ext, year: d.year, page_start: 1
+      }));
+    const secLabel = /\b(caminante|comunidad)\b/.test(qNorm)
+      ? "Comunidad de Caminantes"
+      : /\b(tropa|tropero)\b/.test(qNorm)
+        ? "Tropa de Scouts"
+        : /\b(clan|rover)\b/.test(qNorm)
+          ? "Clan de Rovers"
+          : /\b(manada|lobato)\b/.test(qNorm)
+            ? "Manada de Lobatos"
+            : "tu sección";
+    const md = [
+      "### Especialidad de «Radioaficionado» en el catálogo oficial FES y cómo acreditarla",
+      "",
+      "Entre las **81 fichas FES prellenadas de RECME** no existe actualmente una ficha específica ya redactada con el título «Radioaficionado», pero en la ASMAC **sí existe formación oficial activa de Radioaficionados Scouts** y puedes tramitarla legalmente como **Especialidad personalizada (`P5.1`)**:",
+      "",
+      "1. **Base oficial ASMAC y FMRE:** revisa la convocatoria nacional **«Formación de Nuevos Radioaficionados Scouts» (`ASMAC/JSN/24.016`, `doc-0421`)**, la **Base de datos de Radioaficionados Scouts (`ASMAC/DINT/CINT/21.01`, `doc-0511`)** y la **Invitación de la Federación Mexicana de Radioexperimentadores (`doc-0512`)** para orientación técnica y contacto JOTA-JOTI.",
+      `2. **Llenado en plantilla \`P5.1\` (\`doc-0695\`):** abre la **Plantilla P5.1 — Ficha de Especialidad Scout (FES Editable v1.1)** (disponible en el **Editor de archivos**), escribe «Radioaficionado» como especialidad elegida para **${secLabel}** y define tus metas en los tres momentos: **Conozco** (reglas de operación, indicativos, bandas, código Q y seguridad eléctrica), **Aplico** (prácticas de transmisión/recepción, JOTA-JOTI o simulacro de emergencia) y **Comparto** (taller con tu patrulla, equipo o grupo).`,
+      "3. **Sinodal y validación:** acuerda las actividades con un **sinodal/asesor** (preferentemente radioaficionado con certificado vigente o integrante de la red nacional) y preséntalo al Consejo de Sección / Scouters.",
+      "4. **Registro final:** conserva evidencias firmadas y solicita a tu Scouter validar la especialidad en **CarpetApp / SISAS**."
+    ].join("\n");
+    return { query, answer_markdown: md, sources };
+  }
+
+  // D) Listado completo de Especialidades FES oficiales por sección (Manada, Tropa, Comunidad, Clan)
+  const asksFesCatalogBySec =
+    /\b(especialidad|especialidades|fes)\b/.test(qNorm) &&
+    /\b(lista|listado|catalogo|cuales|cuales son|existen|hay|todas|oficiales|sacar|saco|ejes)\b/.test(qNorm) &&
+    !/\b(matematicas|matematica|numeros|calculo|cocina|teatro|taekwondo|triatlon|buceo|natacion|radioaficionado|oratoria|aguas grises|senderos|tesoros|detective|residuos|cuidado personal|meteorologo|ingles|folclore|guardian|primer respondiente|promotor|debate|cortometraje|encuadernacion|idiomas|textileria|gestiono|dueno|organizo|explorador|arbolado|observacion|salvo|amiga)\b/.test(qNorm);
+  if (asksFesCatalogBySec) {
+    const secKey = /\b(manada|lobato|lobatos|lobezna|lobeznas)\b/.test(qNorm)
+      ? { titleKey: "Manada", label: "Manada de Lobatos y Lobeznas", extra: "doc-0408" }
+      : /\b(tropa|tropero|troperos)\b/.test(qNorm)
+        ? { titleKey: "Tropa", label: "Tropa de Scouts", extra: "doc-0409" }
+        : /\b(comunidad|caminante|caminantes)\b/.test(qNorm)
+          ? { titleKey: "Comunidad", label: "Comunidad de Caminantes", extra: "doc-0405" }
+          : /\b(clan|rover|rovers)\b/.test(qNorm)
+            ? { titleKey: "Clan", label: "Clan de Rovers", extra: "doc-0406" }
+            : null;
+    if (secKey) {
+      const prefix = `especialidad scout (${secKey.titleKey.toLowerCase()}):`;
+      const matchingFes = (STATE.documents || [])
+        .filter((d) => normalizeStr(d.title || "").startsWith(prefix))
+        .sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "es"));
+      if (matchingFes.length) {
+        const names = matchingFes.map((d) => String(d.title || "").replace(/^Especialidad Scout \([^)]+\):\s*/i, "").trim());
+        const pickIds = ["doc-0695", "doc-0746", secKey.extra, ...matchingFes.slice(0, 3).map((d) => d.id)];
+        const seen = new Set();
+        const sources = pickIds
+          .filter((id) => id && !seen.has(id) && seen.add(id))
+          .map((id) => STATE.docsById[id])
+          .filter(Boolean)
+          .slice(0, 6)
+          .map((d) => ({
+            doc_id: d.id, title: d.title, filename: d.filename, ext: d.ext, year: d.year, page_start: 1
+          }));
+        const md = [
+          `### Especialidades Scouts (FES) oficiales para **${secKey.label}** (${names.length} fichas publicadas)`,
+          "",
+          `En BiblioTech Scout están disponibles las **${names.length} fichas oficiales** de \`Especialidades Scouts (FES)\` para **${secKey.label}**, organizadas en los **4 Ejes Temáticos del PJOS** (*Salud y Bienestar*, *Habilidades para la Vida*, *Medio Ambiente y Sustentabilidad* y *Paz y Participación Comunitaria*):`,
+          "",
+          ...names.map((n) => `- **${n}**`),
+          "",
+          "**¿Cómo cursar una de estas o proponer otra especialidad distinta?**",
+          "- Si el tema está en esta lista, busca su nombre exacto para ver los retos de **Conozco, Aplico y Comparto**.",
+          "- Si quieres acreditar cualquier otro tema afín a tus intereses, utiliza la **Plantilla oficial `P5.1 — Ficha de Especialidad Scout (FES Editable v1.1)`** (`doc-0695`, también disponible en **Editor de archivos**) junto con tu sinodal y Consejo de Sección."
+        ].join("\n");
+        return { query, answer_markdown: md, sources };
+      }
+    }
+  }
+
+  // E) Pañoleta conmemorativa, Pañoleta Nacional y del Centenario (Manual del Uniforme 2026 Art. 26–28)
+  if (
+    /\bpanoleta\b/.test(qNorm) &&
+    /\b(conmemorativa|conmemorativas|centenario|nacional|evento|eventos|cuando|usa|uso|portar|porta|reglas|medidas|manual)\b/.test(qNorm)
+  ) {
+    const extraPanoleta = (STATE.documents || []).find((d) => normalizeStr(d.title || "").includes("retratos con panoleta"));
+    const pickIds = ["doc-0128", "doc-0166", extraPanoleta ? extraPanoleta.id : null, "doc-0431"].filter(Boolean);
+    const sources = pickIds
+      .map((id) => STATE.docsById[id])
+      .filter(Boolean)
+      .map((d) => ({
+        doc_id: d.id, title: d.title, filename: d.filename, ext: d.ext, year: d.year, page_start: 1
+      }));
+    const md = [
+      "### Uso oficial de la Pañoleta Nacional, de Eventos (Conmemorativa) y del Centenario (`Manual del Uniforme 2026`)",
+      "",
+      "De acuerdo con el **Manual del Uniforme Actualizado Junio 2026 (`ASMAC/DEN/NM200/26.002`, `doc-0128`, Art. 26–28)**:",
+      "",
+      "1. **Pañoleta de Eventos / Conmemorativa (Art. 28):** se elaboran diseños especiales para **eventos oficiales** (Nacionales, de Provincia o de Grupo). Con las mismas características de confección que la pañoleta de Grupo (~80 cm por cateto), **solamente debe portarse durante el tiempo que dure el evento**, sin sustituir de manera permanente a la pañoleta de Grupo ni a la Nacional.",
+      "2. **Pañoleta Nacional (Art. 27):** triangular de **`1.60 × 0.71 m`** en popelina negra con cintilla tricolor, 32 símbolos estatales, grecas originarias, Piedra del Sol interior, cabeza de Quetzalcóatl e imagotipo **SCOUTS MÉXICO**. **Cuándo se usa:**",
+      "   - **Opcional** para cualquier miembro de la ASMAC y para jóvenes integrantes de Comités Nacionales o Provinciales.",
+      "   - **Obligatoria** para **Dirigentes del nivel Nacional y de Provincia**, así como para **asistentes oficiales a eventos regionales o mundiales**.",
+      "3. **Al cambiar de Sección o de Grupo (Art. 14):** conservas tu Insignia de Compromiso y pañoleta correspondiente hasta adoptar formalmente la nueva pañoleta de Grupo en caso de cambio.",
+      "4. **Centenario Scout en México (1926–2026):** los lineamientos gráficos oficiales de emblemas conmemorativos se consultan en el **Manual de Identidad del Centenario (`doc-0166`)**."
+    ].join("\n");
+    return { query, answer_markdown: md, sources };
+  }
+
+  // F) Retrasar o adelantar el pase de sección, edades reglamentarias y protocolo de enlace
+  const asksSectionTransition =
+    (/\b(retrasar|retraso|adelantar|adelanto|prorroga|postergar|posponer|pase|paso)\b/.test(qNorm) &&
+      /\b(pase|paso|seccion|elemento|muchacho|joven|lobato|scout|caminante|edad|edades|enlace)\b/.test(qNorm) &&
+      !/\bgrupo\b/.test(qNorm)) ||
+    /\bpase\s+a\s+otra\s+seccion\b/.test(qNorm);
+  if (asksSectionTransition) {
+    const pickIds = ["doc-0237", "doc-0431", "doc-0429", "doc-0128", "doc-0670"];
+    const sources = pickIds
+      .map((id) => STATE.docsById[id])
+      .filter(Boolean)
+      .map((d) => ({
+        doc_id: d.id, title: d.title, filename: d.filename, ext: d.ext, year: d.year, page_start: 1
+      }));
+    const md = [
+      "### Pase de sección, edades reglamentarias y si se puede retrasar (`Reglamento 2023` y `JSN 25.051`)",
+      "",
+      "De acuerdo con el **Reglamento de la ASMAC (`doc-0431`, Art. 2, 73–75)** y el comunicado **`ASMAC/JSN/25.051` (`doc-0237`)**:",
+      "",
+      "1. **¿Se puede retrasar el pase de un elemento?** **No de forma discrecional:** desde el **1 de julio de 2025** concluyó definitivamente el período de transición y flexibilidad en **SISAS**, por lo que las edades máximas y mínimas de cada sección se aplican de forma estricta en el sistema:",
+      "   - **Manada de Lobatos y Lobeznas:** `6` y hasta antes de cumplir `10` años.",
+      "   - **Tropa de Scouts:** `10` y hasta antes de cumplir `14` años.",
+      "   - **Comunidad de Caminantes:** `14` y hasta antes de cumplir `18` años.",
+      "   - **Clan de Rovers:** `18` y hasta antes de cumplir `22` años.",
+      "2. **¿Cómo debe realizarse el pase a otra sección (Protocolo de Enlace)?** Se prepara con anticipación dentro de los últimos meses previos al cumpleaños de transición (por ejemplo, en Comunidad el Reglamento señala iniciar el protocolo de enlace a partir de los **17 años y medio**), aplicando al ingresar el **Diagnóstico Inicial (`P1.0.1`, `doc-0670`)** junto al Scouter receptor.",
+      "3. **Excepciones excepcionales y uniforme:** cualquier situación extraordinaria de integración educativa solo puede revisarse mediante solicitud formal ante Consejo de Grupo/Provincia conforme a los Ordenamientos. Al pasar de sección conservas tu **Insignia de Compromiso y pañoleta (`doc-0128` Art. 14)** y cambias cinta/mota e insignia de etapa."
+    ].join("\n");
+    return { query, answer_markdown: md, sources };
+  }
+
+  // G) Grupos de comunicación, WhatsApp, redes sociales y protección digital (A Salvo del Peligro y Vocería)
+  if (
+    /\b(grupos?\s+de\s+comunicacion|grupo\s+de\s+whatsapp|whatsapp|telegram|redes\s+sociales|medios\s+digitales|comunicacion\s+digital|entornos?\s+en\s+linea)\b/.test(
+      qNorm
+    )
+  ) {
+    const pickIds = ["doc-0594", "doc-0397", "doc-0226", "doc-0366", "doc-0199", "doc-0487"];
+    const sources = pickIds
+      .map((id) => STATE.docsById[id])
+      .filter(Boolean)
+      .map((d) => ({
+        doc_id: d.id, title: d.title, filename: d.filename, ext: d.ext, year: d.year, page_start: 1
+      }));
+    const md = [
+      "### Grupos de comunicación, WhatsApp y redes sociales en el Movimiento Scout (`A Salvo del Peligro` y `Vocería`)",
+      "",
+      "La **Política Nacional A Salvo del Peligro (`ASMAC/DNGDI/CNAR/IF402`, `doc-0594`, p. 16)** y el **Código de Conducta de Adultos (`doc-0397` / `doc-0226`)** establecen criterios obligatorios para entornos digitales y mensajería:",
+      "",
+      "1. **Entornos seguros en línea y mensajería:** los Scouters y dirigentes deben asegurar que los canales de comunicación bajo su control sean espacios seguros y transparentes, con presencia visible de más de un adulto responsable e involucramiento de madres, padres o tutores en actividades de menores de edad (**Manada** y **Tropa** directamente con tutores).",
+      "2. **Cero chats privados uno a uno con NNAJ:** evitar conversaciones privadas aisladas adulto–menor en WhatsApp o redes sociales; toda comunicación operativa se realiza por canales abiertos del pequeño grupo/sección o con copia a responsables y padres.",
+      "3. **Autorización de imagen (Consentimiento de Medios):** antes de difundir fotografías o videos de actividades en redes de Grupo o Provincia se debe contar con autorización firmada en el formato oficial **`JL304` (`doc-0304`)**.",
+      "4. **Vocería institucional y reportes:** cualquier incidente o conducta inapropiada digital se reporta en el **Canal Oficial CONECTA (`doc-0366`)** (`scouts.org.mx/conecta`). Para comunicados públicos o uso de marca aplica el **Manual de Vocería 2026 (`doc-0199`)** y el **Manual de RP y Protocolo (`doc-0487`)**."
+    ].join("\n");
+    return { query, answer_markdown: md, sources };
+  }
+
+  // H) Champions for Nature (Tribu de la Tierra) cuando se consulta directamente
+  if (
+    /\b(champions?\s+for\s+nature|campeones\s+de\s+la\s+naturaleza)\b/.test(qNorm) &&
+    !/\b(go\s+solar|tide\s+turners)\b/.test(qNorm)
+  ) {
+    const pickIds = ["doc-0471", "doc-0705", "doc-0706", "doc-0012", "doc-0013"];
+    const sources = pickIds
+      .map((id) => STATE.docsById[id])
+      .filter(Boolean)
+      .map((d) => ({
+        doc_id: d.id, title: d.title, filename: d.filename, ext: d.ext, year: d.year, page_start: 1
+      }));
+    const md = [
+      "### Insignia **Champions for Nature** (Tribu de la Tierra — Marco Mundo Mejor)",
+      "",
+      "De acuerdo con la **Guía Champions for Nature México (`ASMAC/DNME/CNPJ/NM200/22/CHAMPIONS`, `doc-0471`)**, forma parte del Eje **Medio Ambiente y Sustentabilidad** (`Tribu de la Tierra`) y cuenta con **dos rutas oficiales**:",
+      "",
+      "1. **Rama 1 — Mejores Decisiones (*Better Choices*):** enfocada en hábitos sustentables, consumo responsable y estilo de vida amigable con el ambiente. Se solicita con el **Formato `P8.1` (`doc-0705`, editable en BiblioTech)**.",
+      "2. **Rama 2 — Naturaleza y Biodiversidad:** enfocada en conocimiento, restauración y protección de ecosistemas locales y especies. Se solicita con el **Formato `P8.2` (`doc-0706`)**.",
+      "",
+      "**Pasos generales para obtenerla (Manada, Tropa, Comunidad y Clan):**",
+      "- Explora las metas según tu edad (retos adaptados desde Lobatos hasta Rovers), ejecuta una **acción educativa o proyecto de impacto ambiental**, documenta tus evidencias en `sdgs.scout.org` / RECME y presenta tu solicitud **`P8.1` o `P8.2`** a tu Scouter y Consejo de Grupo."
+    ].join("\n");
+    return { query, answer_markdown: md, sources };
+  }
+
+  // I) Formatos y plantillas oficiales de Clan de Rovers (P1.0.1, P5.1, P6.2, P7.4, P8, P9.4, JL304)
+  if (
+    /\b(formato|formatos|plantilla|plantillas)\b/.test(qNorm) &&
+    /\b(clan|rover|rovers)\b/.test(qNorm) &&
+    !/\bp\d+\.\d+\b/.test(qNorm)
+  ) {
+    const pickIds = ["doc-0714", "doc-0704", "doc-0695", "doc-0697", "doc-0670", "doc-0117"];
+    const sources = pickIds
+      .map((id) => STATE.docsById[id])
+      .filter(Boolean)
+      .map((d) => ({
+        doc_id: d.id, title: d.title, filename: d.filename, ext: d.ext, year: d.year, page_start: 1
+      }));
+    const md = [
+      "### Formatos y plantillas oficiales para **Clan de Rovers** (PJOS / RECME 2026)",
+      "",
+      "Estos son los documentos oficiales principales que utiliza una o un Rover y su equipo de Scouters en el **Clan (`18 a <22` años)**:",
+      "",
+      "- **Diagnóstico e inicio:** **`P1.0.1` — Diagnóstico Inicial NNAJ (`doc-0670`)** y **Ficha de Salud 2026 (`doc-0117`)** *(más `JL304` si participa algún menor en enlace)*.",
+      "- **Especialidades y proyectos:** **`P5.1` — Ficha de Especialidad Scout (`doc-0695`)** y **`P6.2` — Cédula de Proyecto SMART (`doc-0697`, proyectos Rover / Agentes de Cambio)**.",
+      "- **Seguimiento auxiliar:** **`P7.4` — Registro Auxiliar de Progresión Clan de Rovers (`doc-0704`)** *(4 Rutas: `Kikapú`, `Maya`, `Otomí`, `Wixárika`)*.",
+      "- **Insignias Mundo Mejor:** **`P8.1` (`Champions Mejores Decisiones`)**, **`P8.2` (`Biodiversidad`)**, **`P8.3` (`Mensajeros de la Paz`)**, **`P8.7` (`Scouts Go Solar`)**, entre otras.",
+      "- **Insignia Final / Terminal:** **`P9.4` — Solicitud Insignia Terminal Baden Powell / Horquilla (`doc-0714`, versión Jade u Obsidiana)**.",
+      "",
+      "*La mayoría de estas plantillas se pueden llenar, firmar y descargar directo en el **Editor de archivos** de BiblioTech.*"
+    ].join("\n");
+    return { query, answer_markdown: md, sources };
+  }
+
   return null;
 }
 
@@ -3709,6 +3927,21 @@ function answerLocallyInBrowser(query, _allowTypoRetry = true) {
       });
     }
     appendRelatedSources(qSources, exactQ, 5);
+    if (!qSources.length && exactQ.topic_id === "especialidades_fes") {
+      for (const fallbackId of ["doc-0695", "doc-0746"]) {
+        const fdoc = STATE.docsById[fallbackId];
+        if (fdoc) {
+          qSources.push({
+            doc_id: fdoc.id,
+            title: fdoc.title,
+            filename: fdoc.filename,
+            ext: fdoc.ext,
+            year: fdoc.year,
+            page_start: 1
+          });
+        }
+      }
+    }
     return {
       query,
       answer_markdown: exactQ.ans,
@@ -7414,13 +7647,13 @@ function setupIosExperience() {
   setupGlobalShortcuts();
 }
 
-const APP_WEB_VERSION = "11.1.0";
-const APP_MOBILE_VERSION = "5.1.0";
+const APP_WEB_VERSION = "11.2.0";
+const APP_MOBILE_VERSION = "5.2.0";
 const APP_COOKIE_SCHEMA = "9.7";
 const BT_SEEN_VERSION_KEY = "bt_seen_app_version_v1";
 const BT_COOKIE_SCHEMA_KEY = "bt_cookie_schema_v1";
 const BT_ACK_REMOTE_VER_KEY = "bt_ack_remote_version_v1";
-const WEB_OFFLINE_CACHE = "bibliotech-scout-v68";
+const WEB_OFFLINE_CACHE = "bibliotech-scout-v69";
 const WEB_OFFLINE_META_KEY = "bt_web_offline_meta_v1";
 
 function setupVersionAndUpdateChecker() {
@@ -8578,7 +8811,8 @@ function recordQueryTelemetry(query, data, querySource = "manual") {
   const sources = Array.isArray(data && data.sources) ? data.sources : [];
   const answerFull = summarizeMarkdownPlain(data && data.answer_markdown, 2500);
   const unmatched =
-    !sources.length && /no (?:se )?encontr[eéoó]|informaci[oó]n no disponible|sin resultados|reformul|espec[ií]fica/i.test(answerFull);
+    !sources.length &&
+    /no (?:se )?encontr[eéoó]\s+informaci|informaci[oó]n no disponible|sin resultados|no hay informaci[oó]n/i.test(answerFull);
 
   bumpStatCounter("topQueries", q, 25);
   try {
@@ -18842,6 +19076,26 @@ function setupAutofillQrSharing() {
 }
 
 const BT_RELEASE_NOTES = [
+  {
+    id: "11.2.0",
+    version: "Web v11.2.0 / APK v5.2.0",
+    date: "15/12/2026",
+    sections: {
+      added: [
+        "Nuevas respuestas verificadas en el buscador a partir de consultas y reportes reales: Especialidades FES por sección (Manada, Tropa, Comunidad y Clan), ruta oficial para Especialidad en Radioaficionado (`P5.1` + convocatorias ASMAC/FMRE), Pañoleta conmemorativa/Nacional/Centenario (`Manual del Uniforme 2026` Art. 26–28), pase de sección y edades reglamentarias (`JSN 25.051`), grupos de comunicación/WhatsApp bajo `A Salvo del Peligro`, `Champions for Nature` y paquete de formatos de Clan.",
+        "Respaldo automático de fuentes oficiales (`P5.1` y catálogo FES) cuando las respuestas curadas sobre especialidades no tienen documento único asignado."
+      ],
+      improved: [
+        "Precisión en telemetría para evitar marcar falsas alertas (`sin_coincidencia`) cuando el buscador sí devuelve una respuesta completa de lista o resumen."
+      ],
+      changed: [],
+      removed: []
+    },
+    items: [
+      "Respuestas completas en el buscador para consultas reales de usuarios (Pañoleta conmemorativa/Nacional, Radioaficionado, FES por sección, pase de sección, grupos de comunicación, Champions for Nature y formatos de Clan).",
+      "Fuentes oficiales visibles en respuestas de catálogo FES y ajuste del detector de consultas sin coincidencia."
+    ]
+  },
   {
     id: "11.1.0",
     version: "Web v11.1.0 / APK v5.1.0",

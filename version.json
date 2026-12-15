@@ -1,8 +1,8 @@
 {
-  "version": "11.1.0",
-  "mobileVersion": "5.1.0",
-  "cache": "bibliotech-scout-v68",
+  "version": "11.2.0",
+  "mobileVersion": "5.2.0",
+  "cache": "bibliotech-scout-v69",
   "releasedAt": "2026-12-15",
   "schemaCookieVersion": "9.7",
-  "notes": "Versión 11.1.0 / Mobile 5.1.0: Separación en 8 espacios principales independientes (Inicio, Guía, Biblioteca, Ejes Temáticos, Skills, Editor de archivos, Agentes de Cambio y La Fogata), rediseño arquitectónico neutro en modo claro y oscuro, rieles segmentados, panel de 8 accesos con iconos SVG en Inicio, carga instantánea en Guía sin renders bloqueantes, encabezados y redacción institucional objetiva, y redibujo paso a paso de los 10 nudos y amarres con capas reales de cruce."
+  "notes": "Versión 11.2.0 / Mobile 5.2.0: Corrección de respuestas reales detectadas en reportes y telemetría (Especialidades FES por sección, ruta oficial P5.1 + ASMAC/FMRE para Radioaficionado, Pañoleta Nacional y de Eventos/Conmemorativa del Manual del Uniforme 2026, pase de sección y edades tras JSN 25.051, grupos de comunicación/WhatsApp bajo A Salvo del Peligro, Champions for Nature y formatos de Clan), fuentes de respaldo en catálogo FES y calibración del indicador de consultas sin coincidencia."
 }
