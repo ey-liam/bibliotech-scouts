@@ -6,8 +6,8 @@
   <title>BiblioTech Scout: By Liam</title>
   <meta name="description" content="Biblioteca digital y buscador documental scout: 883 documentos oficiales accesibles ASMAC y WOSM (incluyendo 220 FAES y 82 FES), los 4 Ejes del PJOS, Skills de campo y 21,316 preguntas y respuestas con fuentes." />
   <meta name="author" content="Liam Durán - Provincia TLXH" />
-  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=54" />
+  <link rel="stylesheet" href="styles.css?v=55" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -91,40 +91,43 @@
     </defs>
   </svg>
 
-  <!-- CABECERA PRINCIPAL UNIFICADA (6 ESPACIOS + ACCIONES LIMPIAS) -->
+  <!-- CABECERA PRINCIPAL UNIFICADA (8 APARTADOS INDEPENDIENTES + MENÚ) -->
   <header class="main-header" id="barra-principal">
     <div class="container header-inner">
-      <a href="#inicio" class="brand-logo" data-bt-go-view="inicio" title="Ir al inicio">
+      <a href="#inicio" class="brand-logo" data-bt-go-view="inicio" title="Ir a Inicio">
         <span class="brand-emblem-wrap">
-          <img decoding="async" src="img/logo-flor.png" alt="Flor de Lis Mundial" class="brand-emblem" />
+          <img decoding="async" src="img/logo-flor.png" alt="Flor de Lis Mundial" width="256" height="256" class="brand-emblem" />
         </span>
         <span class="brand-text">
           <span class="brand-title-row">
             <span class="brand-name">BiblioTech</span>
             <span class="brand-badge">Scout</span>
           </span>
-          <span class="brand-author">Liam Durán · TLXH</span>
         </span>
       </a>
 
-      <nav class="desktop-quick-nav" aria-label="Espacios principales">
+      <nav class="desktop-quick-nav" aria-label="Apartados principales">
         <a href="#inicio" class="nav-link active" data-bt-go-view="inicio">Inicio</a>
+        <a href="#secciones" class="nav-link" data-bt-go-view="guia">Guía</a>
         <a href="#biblioteca" class="nav-link" data-bt-go-view="biblioteca">Biblioteca</a>
-        <a href="#secciones" class="nav-link" data-bt-go-view="guia">Guía y Ejes</a>
+        <a href="#ejes-pjos" class="nav-link" data-bt-go-view="ejes">Ejes Temáticos</a>
         <a href="#skills" class="nav-link" data-bt-go-view="skills">Skills</a>
         <a href="#editor-formatos" class="nav-link" data-bt-go-view="formatos">Editor de archivos</a>
-        <a href="#foro" class="nav-link" data-bt-go-view="comunidad">Comunidad</a>
+        <a href="#agentes" class="nav-link" data-bt-go-view="agentes">Agentes de Cambio</a>
+        <a href="#foro" class="nav-link" data-bt-go-view="fogata">La Fogata</a>
       </nav>
 
       <nav class="main-nav" id="navegacion-principal" aria-label="Todos los apartados">
-        <span class="bt-drawer-group-label" aria-hidden="true">Espacios principales</span>
-        <a href="#inicio" class="nav-link active" data-bt-go-view="inicio">Inicio y Buscador</a>
+        <span class="bt-drawer-group-label" aria-hidden="true">Apartados principales</span>
+        <a href="#inicio" class="nav-link active" data-bt-go-view="inicio">Inicio</a>
+        <a href="#secciones" class="nav-link" data-bt-go-view="guia" data-bt-guide-jump="secciones">Guía</a>
         <a href="#biblioteca" class="nav-link" data-bt-go-view="biblioteca" data-bt-lib-jump="shelves">Biblioteca</a>
-        <a href="#secciones" class="nav-link" data-bt-go-view="guia" data-bt-guide-jump="secciones">Guía y Ejes Temáticos</a>
-        <a href="#skills" class="nav-link" data-bt-go-view="skills">Skills de Campo</a>
+        <a href="#ejes-pjos" class="nav-link" data-bt-go-view="ejes">Ejes Temáticos</a>
+        <a href="#skills" class="nav-link" data-bt-go-view="skills">Skills</a>
         <a href="#editor-formatos" class="nav-link" data-bt-go-view="formatos">Editor de archivos</a>
-        <a href="#foro" class="nav-link" data-bt-go-view="comunidad" data-bt-community-jump="fogata">Comunidad</a>
-        <span class="bt-drawer-group-label" aria-hidden="true">Más apartados y soporte</span>
+        <a href="#agentes" class="nav-link" data-bt-go-view="agentes">Agentes de Cambio</a>
+        <a href="#foro" class="nav-link" data-bt-go-view="fogata">La Fogata</a>
+        <span class="bt-drawer-group-label" aria-hidden="true">Soporte y descarga</span>
         <a href="#app" class="nav-link nav-link-app" data-bt-go-view="descarga" data-bt-native-open-offline="1">Descarga</a>
         <a href="#acerca" class="nav-link" data-bt-go-view="acerca">¿Qué es BiblioTech?</a>
         <button type="button" id="openWelcomeMenuBtn" class="nav-link nav-link-btn">Guía de bienvenida y QR</button>
@@ -221,35 +224,35 @@
 
   <main id="contenido-principal" tabindex="-1">
     <!-- ====================================================================== -->
-    <!-- VISTA 1: INICIO (PORTADA EDITORIAL + BUSCADOR PROTAGONISTA + ACCESOS) -->
+    <!-- VISTA 1: INICIO (PORTADA EDITORIAL + BUSCADOR + HUB DE 8 APARTADOS)    -->
     <!-- ====================================================================== -->
     <section id="inicio" class="bt-view-shell bt-home-hero" data-bt-view="inicio">
       <div class="container">
         <div class="bt-home-editorial">
           <div class="bt-home-copy">
             <span class="hero-kicker-pill">
-              <img decoding="async" src="img/logo-flor.png" alt="" class="kicker-icon" />
+              <img decoding="async" src="img/logo-flor.png" alt="" width="256" height="256" class="kicker-icon" />
               <span>ASMAC · World Scouting (WOSM)</span>
             </span>
-            <h1 class="hero-title">Consulta dudas Scout en documentos oficiales</h1>
+            <h1 class="hero-title">Consulta y acervo documental Scout</h1>
             <p class="hero-description">
-              Manuales, 220 fichas FAES, 82 especialidades FES, plantillas RECME, reglamentos y herramientas de campo con su fuente exacta.
+              Manuales, fichas técnicas FAES, especialidades FES, plantillas RECME, reglamentos y herramientas de campo con referencia oficial de ASMAC y World Scouting.
             </p>
             <div class="hero-actions">
               <a href="#buscador" class="bt-btn bt-btn--primary btn-hero-primary">
                 <svg width="18" height="18" aria-hidden="true"><use href="#icon-search"/></svg>
-                <span>Preguntar ahora</span>
+                <span>Buscar</span>
               </a>
               <button type="button" class="bt-btn bt-btn--secondary" data-bt-go-view="biblioteca">
-                Explorar Biblioteca
+                Biblioteca
               </button>
             </div>
           </div>
 
           <figure class="bt-home-media">
-            <div class="hero-photo hero-photo-masked" aria-label="Comunidad de Caminantes reunida en campamento" data-query="¿Qué es la Comunidad de Caminantes?" role="button" tabindex="0" title="Consultar sobre la Comunidad de Caminantes">
-              <img decoding="async" src="img/photos/p01.jpg" alt="Comunidad de Caminantes reunida en campamento" class="hero-photo-img" />
-              <figcaption class="bt-media-caption">Comunidad de Caminantes · Clic para consultar</figcaption>
+            <div class="hero-photo hero-photo-masked" aria-label="Comunidad de Caminantes en campamento" data-query="¿Qué es la Comunidad de Caminantes?" role="button" tabindex="0" title="Consultar documentación de Comunidad de Caminantes">
+              <img decoding="async" fetchpriority="high" src="img/photos/p01.jpg" alt="Comunidad de Caminantes reunida en campamento" width="1100" height="731" class="hero-photo-img" />
+              <figcaption class="bt-media-caption">Comunidad de Caminantes · Referencia documental</figcaption>
             </div>
           </figure>
         </div>
@@ -261,10 +264,9 @@
         <div id="buscador" class="search-hub-card">
           <div class="search-hub-head">
             <div>
-              <span class="search-hub-kicker">BUSCADOR DOCUMENTAL</span>
-              <h2 class="search-hub-title">¿Qué quieres descubrir hoy?</h2>
+              <h2 class="search-hub-title">Buscador documental</h2>
+              <p class="search-hub-note">21,316 respuestas verificadas con cita y fuente documental.</p>
             </div>
-            <p class="search-hub-note">21,316 respuestas verificadas con cita oficial.</p>
           </div>
 
           <form id="askForm" class="ask-form" autocomplete="off">
@@ -274,10 +276,10 @@
                 type="text"
                 id="askInput"
                 class="ask-input"
-                placeholder="Pregunta lo que quieras... ej. Grupo Scout, SISAS, CNRC, P9.2"
-                aria-label="Escribe tu pregunta sobre los Scouts"
+                placeholder="Consulta por palabra clave o código (Grupo Scout, SISAS, CNRC, P9.2)…"
+                aria-label="Consulta en la base documental Scout"
               />
-              <button type="button" id="clearAskBtn" class="clear-input-btn hidden" title="Limpiar pregunta" aria-label="Limpiar pregunta">✕</button>
+              <button type="button" id="clearAskBtn" class="clear-input-btn hidden" title="Limpiar consulta" aria-label="Limpiar consulta">✕</button>
               <button type="submit" id="askSubmitBtn" class="bt-btn bt-btn--primary ask-submit-btn">
                 <span>Consultar</span>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
@@ -417,81 +419,93 @@
       </div>
     </section>
 
-    <!-- HUB DE ACCESOS DIRECTOS EN INICIO (6 TARJETAS EDITORIALES) -->
-    <section id="btWorkspaceHub" class="bt-workspace-hub" data-bt-view="inicio" aria-label="Explorar espacios de BiblioTech Scout">
+    <!-- HUB DE ACCESOS DIRECTOS EN INICIO (8 APARTADOS INDEPENDIENTES) -->
+    <section id="btWorkspaceHub" class="bt-workspace-hub" data-bt-view="inicio" aria-label="Apartados de BiblioTech Scout">
       <div class="container">
         <div class="section-heading-row bt-workspace-hub-head">
-          <div>
-            <span class="section-eyebrow">ESPACIOS PRINCIPALES</span>
-            <h2 class="section-title">¿A dónde quieres ir?</h2>
+          <div class="section-heading-copy">
+            <h2 class="section-title">Apartados</h2>
           </div>
-          <p class="section-subtitle">Entra directo a documentos, guías, herramientas de campo, formatos o comunidad.</p>
         </div>
 
         <div class="bt-workspace-grid">
-          <button type="button" class="bt-workspace-card" data-bt-go-view="biblioteca">
-            <div class="bt-ws-media">
-              <img loading="lazy" decoding="async" src="img/photos/p07.jpg" alt="" />
-            </div>
+          <button type="button" class="bt-workspace-card" data-bt-go-view="guia">
+            <span class="bt-ws-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+            </span>
             <div class="bt-ws-body">
-              <span class="bt-workspace-title">Biblioteca</span>
-              <span class="bt-workspace-desc">883 documentos: manuales, FAES, FES y Colección del Centenario.</span>
-              <span class="bt-workspace-cta">Abrir →</span>
+              <span class="bt-workspace-title">Guía</span>
+              <span class="bt-workspace-desc">Secciones por edad, temas frecuentes, trámites y vigencia documental.</span>
             </div>
           </button>
 
-          <button type="button" class="bt-workspace-card" data-bt-go-view="guia">
-            <div class="bt-ws-media">
-              <img loading="lazy" decoding="async" src="assets/scouts/foto_secciones_nac.png" alt="" />
-            </div>
+          <button type="button" class="bt-workspace-card" data-bt-go-view="biblioteca">
+            <span class="bt-ws-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            </span>
             <div class="bt-ws-body">
-              <span class="bt-workspace-title">Guía y Ejes</span>
-              <span class="bt-workspace-desc">Secciones, Ejes Temáticos PJOS, trámites SISAS y cambios 2026.</span>
-              <span class="bt-workspace-cta">Abrir →</span>
+              <span class="bt-workspace-title">Biblioteca</span>
+              <span class="bt-workspace-desc">883 publicaciones oficiales por colección, sección y formato.</span>
+            </div>
+          </button>
+
+          <button type="button" class="bt-workspace-card" data-bt-go-view="ejes">
+            <span class="bt-ws-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+            </span>
+            <div class="bt-ws-body">
+              <span class="bt-workspace-title">Ejes Temáticos</span>
+              <span class="bt-workspace-desc">Áreas transversales del PJOS y herramientas prácticas locales.</span>
             </div>
           </button>
 
           <button type="button" class="bt-workspace-card" data-bt-go-view="skills">
-            <div class="bt-ws-media">
-              <img loading="lazy" decoding="async" src="img/photos/p08.jpg" alt="" />
-            </div>
+            <span class="bt-ws-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </span>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Skills</span>
-              <span class="bt-workspace-desc">Claves, silbato ASMAC, nudos, tu mochila, pistas, fogatas y botiquín.</span>
-              <span class="bt-workspace-cta">Abrir →</span>
+              <span class="bt-workspace-desc">Claves, silbato, cabuyería, mochila, campismo y primeros auxilios.</span>
             </div>
           </button>
 
           <button type="button" class="bt-workspace-card" data-bt-go-view="formatos">
-            <div class="bt-ws-media">
-              <img loading="lazy" decoding="async" src="img/photos/bandera.jpg" alt="" />
-            </div>
+            <span class="bt-ws-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </span>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Editor de archivos</span>
-              <span class="bt-workspace-desc">Llena y firma Ficha de Salud, JL304, FES y P9 directo a PDF.</span>
-              <span class="bt-workspace-cta">Abrir →</span>
+              <span class="bt-workspace-desc">Llenado, firma digital y exportación PDF sobre 16 formatos oficiales.</span>
             </div>
           </button>
 
-          <button type="button" class="bt-workspace-card" data-bt-go-view="comunidad">
-            <div class="bt-ws-media">
-              <img loading="lazy" decoding="async" src="img/photos/caminantes.jpg" alt="" />
-            </div>
+          <button type="button" class="bt-workspace-card" data-bt-go-view="agentes">
+            <span class="bt-ws-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </span>
             <div class="bt-ws-body">
-              <span class="bt-workspace-title">Comunidad</span>
-              <span class="bt-workspace-desc">Consejos en La Fogata y Red de Caminantes (Agentes de Cambio).</span>
-              <span class="bt-workspace-cta">Abrir →</span>
+              <span class="bt-workspace-title">Agentes de Cambio</span>
+              <span class="bt-workspace-desc">Portal y guía para proyectos comunitarios del CNRC.</span>
+            </div>
+          </button>
+
+          <button type="button" class="bt-workspace-card" data-bt-go-view="fogata">
+            <span class="bt-ws-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            </span>
+            <div class="bt-ws-body">
+              <span class="bt-workspace-title">La Fogata</span>
+              <span class="bt-workspace-desc">Recomendaciones comunitarias sobre campismo y operación.</span>
             </div>
           </button>
 
           <button type="button" class="bt-workspace-card is-accent" data-bt-go-view="descarga" data-bt-web-only="1">
-            <div class="bt-ws-media">
-              <img loading="lazy" decoding="async" src="img/photos/p03.jpg" alt="" />
-            </div>
+            <span class="bt-ws-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </span>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Descarga y Offline</span>
-              <span class="bt-workspace-desc">App Android (.apk) y paquete sin conexión para iPhone o navegador.</span>
-              <span class="bt-workspace-cta">Configurar →</span>
+              <span class="bt-workspace-desc">Aplicación Android (.apk) y paquete de consulta sin conexión.</span>
             </div>
           </button>
         </div>
@@ -508,12 +522,12 @@
             Estantes (883)
           </button>
           <button type="button" class="bt-seg-btn" data-lib-mode="catalog" role="tab" aria-selected="false">
-            Catálogo detallado
+            Catálogo
           </button>
         </div>
         <button type="button" id="btnOpenSavedFromLib" class="bt-btn bt-btn--secondary bt-subview-action-btn" data-action-open-saved="1">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
-          <span>Mis Guardados y Notas</span>
+          <span>Guardados y notas</span>
           <span id="libSavedCount" class="bt-inline-saved-badge hidden">0</span>
         </button>
       </div>
@@ -522,11 +536,10 @@
     <section id="biblioteca" class="library-section bt-view-hidden" data-bt-view="biblioteca" data-bt-lib-panel="shelves">
       <div class="container">
         <div class="section-heading-row library-header-row">
-          <div>
-            <span class="section-eyebrow">ACERVO DOCUMENTAL ASMAC · WOSM</span>
-            <h2 class="section-title">Biblioteca Scout</h2>
+          <div class="section-heading-copy">
+            <h2 class="section-title">Biblioteca</h2>
             <p class="section-subtitle">
-              Explora los 883 documentos oficiales: 220 FAES, 82 FES, 39 del Centenario, plantillas RECME y reglamentos vigentes.
+              883 publicaciones oficiales organizadas por colección, sección y formato.
             </p>
           </div>
 
@@ -535,7 +548,7 @@
               type="text"
               id="libraryFilterInput"
               class="lib-search-input"
-              placeholder="Buscar documento por título, código, eje, ODS..."
+              placeholder="Buscar por título, código, eje u ODS…"
               aria-label="Buscar documentos en la Biblioteca Scout"
             />
           </div>
@@ -629,15 +642,14 @@
     <section id="explorar" class="catalog-section bt-view-hidden" data-bt-view="biblioteca" data-bt-lib-panel="catalog">
       <div class="container">
         <div class="section-heading-row catalog-header-row">
-          <div>
-            <span class="section-eyebrow">ARCHIVO DESCARGABLE (883)</span>
-            <h2 class="section-title">Catálogo Detallado</h2>
-            <p class="section-subtitle">Filtra por categoría, formato, sección u orden de actualización.</p>
+          <div class="section-heading-copy">
+            <h2 class="section-title">Catálogo</h2>
+            <p class="section-subtitle">Índice general con filtros por categoría, tipo de archivo y año.</p>
           </div>
           <div class="catalog-Quick-controls">
             <label class="toggle-latest-label" for="onlyLatestCheckbox">
               <input type="checkbox" id="onlyLatestCheckbox" />
-              <span>Ocultar ediciones antiguas reemplazadas</span>
+              <span>Ocultar ediciones anteriores reemplazadas</span>
             </label>
           </div>
         </div>
@@ -740,15 +752,15 @@
     </section>
 
     <!-- ====================================================================== -->
-    <!-- VISTA 3: GUÍA Y EJES (SECCIONES, GUÍA DE USO, 4 EJES, TRÁMITES, CAMBIOS)-->
+    <!-- VISTA 2B: GUÍA (SECCIONES, TEMAS FRECUENTES, TRÁMITES Y VIGENCIA)      -->
     <!-- ====================================================================== -->
     <div id="btGuideSubnav" class="bt-subview-bar bt-guide-subnav bt-view-hidden" data-bt-view="guia">
       <div class="container bt-subview-bar-inner">
-        <div class="bt-guide-pills bt-tabs" role="tablist" aria-label="Apartados de Guía y Ejes">
-          <button type="button" class="bt-guide-pill active" data-guide-tab="secciones" role="tab" aria-selected="true">Secciones y Guía</button>
-          <button type="button" class="bt-guide-pill" data-guide-tab="ejes" role="tab" aria-selected="false">Ejes Temáticos</button>
-          <button type="button" class="bt-guide-pill" data-guide-tab="servicios" role="tab" aria-selected="false">Trámites y Portales</button>
-          <button type="button" class="bt-guide-pill" data-guide-tab="cambios" role="tab" aria-selected="false">Cambios PJOS</button>
+        <div class="bt-guide-pills bt-tabs" role="tablist" aria-label="Apartados de Guía">
+          <button type="button" class="bt-guide-pill active" data-guide-tab="secciones" role="tab" aria-selected="true">Secciones</button>
+          <button type="button" class="bt-guide-pill" data-guide-tab="temas" role="tab" aria-selected="false">Temas frecuentes</button>
+          <button type="button" class="bt-guide-pill" data-guide-tab="servicios" role="tab" aria-selected="false">Trámites y portales</button>
+          <button type="button" class="bt-guide-pill" data-guide-tab="cambios" role="tab" aria-selected="false">Vigencia documental</button>
         </div>
       </div>
     </div>
@@ -756,17 +768,16 @@
     <section id="secciones" class="sections-showcase bt-view-hidden" data-bt-view="guia" data-bt-guide-panel="secciones">
       <div class="container">
         <div class="section-heading-row">
-          <div>
-            <span class="section-eyebrow">PJOS 2024 – 2026</span>
-            <h2 class="section-title">Secciones Scouts</h2>
+          <div class="section-heading-copy">
+            <h2 class="section-title">Secciones</h2>
+            <p class="section-subtitle">Estructura educativa por rango de edad, progresiones e insignias terminales.</p>
           </div>
-          <p class="section-subtitle">Elige tu sección para abrir directamente su documentación oficial en Biblioteca.</p>
         </div>
 
         <div class="scout-sections-grid">
           <article class="scout-sec-card card-manada" data-sec-jump="manada" role="button" tabindex="0">
             <div class="sec-card-media">
-              <img loading="lazy" decoding="async" src="img/photos/liam-manada.jpg" alt="Manada de Lobatos" />
+              <img loading="lazy" decoding="async" src="img/photos/liam-manada.jpg" width="900" height="900" alt="Manada de Lobatos" />
             </div>
             <div class="sec-card-body">
               <div class="sec-card-top">
@@ -781,7 +792,7 @@
 
           <article class="scout-sec-card card-tropa" data-sec-jump="tropa" role="button" tabindex="0">
             <div class="sec-card-media">
-              <img loading="lazy" decoding="async" src="img/photos/p08.jpg" alt="Tropa de Scouts" />
+              <img loading="lazy" decoding="async" src="img/photos/p08.jpg" width="1100" height="731" alt="Tropa de Scouts" />
             </div>
             <div class="sec-card-body">
               <div class="sec-card-top">
@@ -796,7 +807,7 @@
 
           <article class="scout-sec-card card-comunidad featured-caminantes" data-sec-jump="comunidad" role="button" tabindex="0">
             <div class="sec-card-media">
-              <img loading="lazy" decoding="async" src="img/photos/caminantes.jpg" alt="Comunidad de Caminantes" />
+              <img loading="lazy" decoding="async" src="img/photos/caminantes.jpg" width="799" height="533" alt="Comunidad de Caminantes" />
             </div>
             <div class="sec-card-body">
               <div class="sec-card-top">
@@ -811,7 +822,7 @@
 
           <article class="scout-sec-card card-clan" data-sec-jump="clan" role="button" tabindex="0">
             <div class="sec-card-media">
-              <img loading="lazy" decoding="async" src="img/photos/p05.jpg" alt="Clan de Rovers" />
+              <img loading="lazy" decoding="async" src="img/photos/p05.jpg" width="1100" height="731" alt="Clan de Rovers" />
             </div>
             <div class="sec-card-body">
               <div class="sec-card-top">
@@ -826,7 +837,7 @@
 
           <article class="scout-sec-card card-adultos" data-sec-jump="adultos" role="button" tabindex="0">
             <div class="sec-card-media">
-              <img loading="lazy" decoding="async" src="img/photos/bandera.jpg" alt="Adultos y Dirigentes" />
+              <img loading="lazy" decoding="async" src="img/photos/bandera.jpg" width="1000" height="666" alt="Adultos y Dirigentes" />
             </div>
             <div class="sec-card-body">
               <div class="sec-card-top">
@@ -841,7 +852,7 @@
 
           <article class="scout-sec-card card-wosm" data-sec-jump="internacional" role="button" tabindex="0">
             <div class="sec-card-media">
-              <img loading="lazy" decoding="async" src="img/photos/wosm1.jpg" alt="World Scouting WOSM" />
+              <img loading="lazy" decoding="async" src="img/photos/wosm1.jpg" width="800" height="1200" alt="World Scouting WOSM" />
             </div>
             <div class="sec-card-body">
               <div class="sec-card-top">
@@ -857,14 +868,13 @@
       </div>
     </section>
 
-    <section id="guia-inicio" class="quickstart-section bt-view-hidden" data-bt-view="guia" data-bt-guide-panel="secciones">
+    <section id="guia-inicio" class="quickstart-section bt-view-hidden" data-bt-view="guia" data-bt-guide-panel="temas">
       <div class="container">
         <div class="section-heading-row">
-          <div>
-            <span class="section-eyebrow">GUÍA DE USO Y ACCESOS RÁPIDOS</span>
-            <h2 class="section-title">Accesos directos por tema</h2>
+          <div class="section-heading-copy">
+            <h2 class="section-title">Temas frecuentes</h2>
+            <p class="section-subtitle">Información operativa sobre registro nacional, plataformas digitales, campos escuela y gestión de grupo.</p>
           </div>
-          <p class="section-subtitle">Toca cualquier tema para consultarlo directo en el buscador o contráelo desde su título.</p>
         </div>
 
         <div class="starter-3d-grid bt-accordion-grid">
@@ -1013,49 +1023,50 @@
       </div>
     </section>
 
-    <!-- EJES TEMÁTICOS PJOS + 4 LABORATORIOS CONSOLIDADOS DENTRO DE GUÍA Y EJES -->
-    <section id="ejes-pjos" class="bt-ejes-section bt-view-hidden" data-bt-view="guia" data-bt-guide-panel="ejes" aria-labelledby="ejesPjosTitle">
+    <!-- ====================================================================== -->
+    <!-- VISTA 4: EJES TEMÁTICOS PJOS (SECCIÓN PRINCIPAL INDEPENDIENTE)          -->
+    <!-- ====================================================================== -->
+    <section id="ejes-pjos" class="bt-ejes-section bt-view-hidden" data-bt-view="ejes" aria-labelledby="ejesPjosTitle">
       <div class="container">
         <div class="section-heading-row bt-ejes-hero-head">
-          <div>
-            <span class="section-eyebrow">PJOS ASMAC</span>
+          <div class="section-heading-copy">
             <h2 id="ejesPjosTitle" class="section-title">Ejes Temáticos</h2>
+            <p class="section-subtitle">Áreas transversales del Programa de Jóvenes: Salud y Bienestar, Habilidades para la Vida, Medio Ambiente y Paz.</p>
           </div>
-          <p class="section-subtitle">Selecciona un Eje Temático, descubre fichas recomendadas y abre sus herramientas locales.</p>
         </div>
 
         <div class="bt-axis-selector-grid" id="btAxisSelectorGrid" role="group" aria-label="Seleccionar Eje Temático">
           <button type="button" class="bt-axis-card is-salud is-active" data-axis-pick="salud" aria-pressed="true">
-            <img src="img/adc/salud.png" alt="" class="bt-axis-card-img" loading="lazy" decoding="async" />
+            <img src="img/adc/salud.png" alt="" width="300" height="300" class="bt-axis-card-img" loading="lazy" decoding="async" />
             <div class="bt-axis-card-copy">
-              <span class="bt-axis-kicker">EJE 01 · BIENESTAR INTEGRAL</span>
+              <span class="bt-axis-kicker">Eje 01</span>
               <h3>Salud y Bienestar</h3>
               <p>Salud física, mental, nutricional y Política A Salvo del Peligro.</p>
             </div>
           </button>
 
           <button type="button" class="bt-axis-card is-habilidades" data-axis-pick="habilidades" aria-pressed="false">
-            <img src="img/adc/habilidades.png" alt="" class="bt-axis-card-img" loading="lazy" decoding="async" />
+            <img src="img/adc/habilidades.png" alt="" width="300" height="300" class="bt-axis-card-img" loading="lazy" decoding="async" />
             <div class="bt-axis-card-copy">
-              <span class="bt-axis-kicker">EJE 02 · AUTONOMÍA Y LIDERAZGO</span>
+              <span class="bt-axis-kicker">Eje 02</span>
               <h3>Habilidades para la Vida</h3>
               <p>Campismo, ciencia, tecnología, arte, liderazgo y proyectos SMART.</p>
             </div>
           </button>
 
           <button type="button" class="bt-axis-card is-ambiente" data-axis-pick="ambiente" aria-pressed="false">
-            <img src="img/adc/sustentabilidad.png" alt="" class="bt-axis-card-img" loading="lazy" decoding="async" />
+            <img src="img/adc/sustentabilidad.png" alt="" width="300" height="300" class="bt-axis-card-img" loading="lazy" decoding="async" />
             <div class="bt-axis-card-copy">
-              <span class="bt-axis-kicker">EJE 03 · TRIBU DE LA TIERRA</span>
+              <span class="bt-axis-kicker">Eje 03</span>
               <h3>Medio Ambiente y Sustentabilidad</h3>
               <p>Biodiversidad, energía limpia, huella ecológica y acción climática.</p>
             </div>
           </button>
 
           <button type="button" class="bt-axis-card is-paz" data-axis-pick="paz" aria-pressed="false">
-            <img src="img/adc/paz.png" alt="" class="bt-axis-card-img" loading="lazy" decoding="async" />
+            <img src="img/adc/paz.png" alt="" width="300" height="300" class="bt-axis-card-img" loading="lazy" decoding="async" />
             <div class="bt-axis-card-copy">
-              <span class="bt-axis-kicker">EJE 04 · CULTURA DE PAZ</span>
+              <span class="bt-axis-kicker">Eje 04</span>
               <h3>Paz y Participación Comunitaria</h3>
               <p>Derechos humanos, inclusión, diálogo, servicio y acción humanitaria.</p>
             </div>
@@ -1067,13 +1078,12 @@
         <div class="bt-ejes-tool-card" id="btAxisActivityPicker">
           <div class="bt-ejes-tool-head">
             <div>
-              <span class="bt-wizard-kicker">RECOMENDADOR DE FICHAS OFICIALES</span>
-              <h3>Armador Rápido de Reunión o Reto por Eje</h3>
-              <p>Elige tu sección y un Eje Temático para sugerir 3 fichas FAES o Especialidades FES listas en PDF.</p>
+              <h3>Buscador de fichas por eje y sección</h3>
+              <p>Selección de sección y Eje Temático para consultar 3 fichas FAES o especialidades FES en PDF.</p>
             </div>
             <button type="button" id="btSuggestAxisDocsBtn" class="bt-btn bt-btn--primary bt-sf-btn is-accent">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-              <span>Sugerir 3 fichas al azar</span>
+              <span>Sugerir 3 fichas</span>
             </button>
           </div>
           <div class="bt-axis-picker-controls">
@@ -1110,13 +1120,12 @@
 
         <div class="bt-ejes-labs-stack" aria-label="Herramientas prácticas por Eje Temático">
           <details id="btLabSaludDetails" class="bt-disclosure bt-ejes-lab-details">
-            <summary class="bt-disclosure-summary">Salud · Escudo A Salvo del Peligro y Semáforo de Salida Segura</summary>
+            <summary class="bt-disclosure-summary">A Salvo del Peligro y lista preventiva</summary>
             <div class="bt-disclosure-body">
               <div class="bt-ejes-split-grid">
                 <div class="bt-ejes-tool-card">
-                  <span class="bt-wizard-kicker">POLÍTICA NACIONAL A SALVO DEL PELIGRO</span>
-                  <h3>Escudo de Protección en 4 Pasos</h3>
-                  <p>Toca cada paso oficial para ver cómo actuar ante cualquier riesgo físico, emocional o digital.</p>
+                  <h3>Escudo de Protección en 4 pasos</h3>
+                  <p>Protocolo oficial de actuación ante riesgos físicos, emocionales o digitales.</p>
                   <div class="bt-sfh-steps-row bt-tabs" id="btSfhStepsRow" role="tablist">
                     <button type="button" class="bt-sfh-step-btn is-active" data-sfh-step="reconocer">1. Reconocer</button>
                     <button type="button" class="bt-sfh-step-btn" data-sfh-step="responder">2. Responder</button>
@@ -1132,7 +1141,6 @@
                 <div class="bt-ejes-tool-card">
                   <div class="bt-ejes-tool-head">
                     <div>
-                      <span class="bt-wizard-kicker">LISTA PREVENTIVA LOCAL</span>
                       <h3>Semáforo de Salida Segura</h3>
                     </div>
                     <span id="btSafeTripBadge" class="bt-prog-badge">0 / 8 · 0%</span>
@@ -1140,7 +1148,7 @@
                   <div class="bt-meter-track" aria-hidden="true">
                     <div id="btSafeTripBar" class="bt-meter-fill is-salud" style="width:0%"></div>
                   </div>
-                  <p id="btSafeTripStatusText" class="bt-ejes-helper-note">Marca cada punto de seguridad antes de iniciar el traslado o campamento.</p>
+                  <p id="btSafeTripStatusText" class="bt-ejes-helper-note">Lista preventiva previa al traslado o campamento.</p>
                   <div id="btSafeTripChecklist" class="bt-safe-check-list"></div>
                   <div class="bt-ejes-inline-actions">
                     <button type="button" id="btResetSafeTripBtn" class="bt-btn bt-btn--ghost bt-sf-btn is-subtle">Reiniciar lista</button>
@@ -1151,21 +1159,20 @@
           </details>
 
           <details id="btLabSmartDetails" class="bt-disclosure bt-ejes-lab-details">
-            <summary class="bt-disclosure-summary">Habilidades · Constructor Guiado de Proyectos SMART</summary>
+            <summary class="bt-disclosure-summary">Diseño de proyectos SMART</summary>
             <div class="bt-disclosure-body">
               <div class="bt-ejes-tool-card bt-smart-builder-shell" id="btSmartBuilder">
                 <div class="bt-ejes-tool-head">
                   <div>
-                    <span class="bt-wizard-kicker">DISEÑADOR PASO A PASO · MÉTODO SMART</span>
-                    <h3>Constructor Guiado de Proyectos SMART</h3>
-                    <p>Responde las 5 preguntas clave, elige tu Eje y ODS, y genera o copia tu Objetivo General SMART.</p>
+                    <h3>Constructor de Proyectos SMART</h3>
+                    <p>Redacción guiada de objetivos específicos, medibles, alcanzables, relevantes y con plazo.</p>
                   </div>
                   <span id="btSmartScoreBadge" class="bt-prog-badge">0 / 5 bloques SMART</span>
                 </div>
 
                 <div class="bt-smart-top-meta">
                   <label class="bt-bug-field">
-                    <span>Nombre de tu proyecto</span>
+                    <span>Nombre del proyecto</span>
                     <input type="text" id="btSmartTitle" maxlength="100" placeholder="Ej. Huerto Escolar y Captación Pluvial Patrulla Lobos" />
                   </label>
                   <label class="bt-bug-field">
@@ -1236,8 +1243,8 @@
                 </div>
 
                 <div class="bt-smart-preview-box">
-                  <span class="bt-smart-label">Vista previa redactada de tu Objetivo General SMART:</span>
-                  <p id="btSmartSynthesizedText" class="bt-smart-synth-p">Completa los bloques arriba para generar automáticamente la redacción clara de tu Objetivo General SMART.</p>
+                  <span class="bt-smart-label">Objetivo General SMART redactado:</span>
+                  <p id="btSmartSynthesizedText" class="bt-smart-synth-p">Completa los 5 bloques para generar automáticamente la redacción del Objetivo General SMART.</p>
                 </div>
 
                 <div class="bt-ejes-inline-actions">
@@ -1249,15 +1256,14 @@
           </details>
 
           <details id="btLabAmbienteDetails" class="bt-disclosure bt-ejes-lab-details">
-            <summary class="bt-disclosure-summary">Medio Ambiente · Impacto Cero Papel y Misión Planeta</summary>
+            <summary class="bt-disclosure-summary">Impacto ambiental y retos</summary>
             <div class="bt-disclosure-body">
               <div class="bt-ejes-split-grid">
                 <div class="bt-ejes-tool-card bt-eco-dashboard-card" id="btEcoImpactCard">
                   <div class="bt-ejes-tool-head">
                     <div>
-                      <span class="bt-wizard-kicker">HUELLA POSITIVA EN ESTE DISPOSITIVO</span>
-                      <h3>Tu Impacto Scout Cero Papel</h3>
-                      <p>Cada manual leído y formato digital llenado aquí suma hojas salvadas y sube tu rango ambiental.</p>
+                      <h3>Impacto Cero Papel</h3>
+                      <p>Conteo local de hojas impresas evitadas al consultar manuales y formatos digitales.</p>
                     </div>
                     <span id="btEcoRankBadge" class="bt-eco-rank-pill">Nivel 1 · Semilla Scout</span>
                   </div>
@@ -1285,20 +1291,19 @@
                       </div>
                       <div class="bt-eco-stat-box">
                         <strong id="btEcoNextRankLabel">Siguiente: Brote Verde (15 hojas)</strong>
-                        <span>Avance automático al leer PDFs o usar formatos</span>
+                        <span>Incremento automático en lecturas y formatos</span>
                       </div>
                     </div>
                   </div>
 
                   <div class="bt-ejes-inline-actions">
-                    <button type="button" id="btEcoAddPaperlessSessionBtn" class="bt-btn bt-btn--primary bt-sf-btn is-accent">+ Registrar reunión scout sin papel (+5 hojas)</button>
+                    <button type="button" id="btEcoAddPaperlessSessionBtn" class="bt-btn bt-btn--primary bt-sf-btn is-accent">+ Registrar sesión sin papel (+5 hojas)</button>
                   </div>
                 </div>
 
                 <div class="bt-ejes-tool-card" id="btEcoMissionsBox">
-                  <span class="bt-wizard-kicker">RETOS PRÁCTICOS · TRIBU DE LA TIERRA</span>
-                  <h3>Elige tu Misión Planeta</h3>
-                  <p>Selecciona una ruta oficial de World Scouting y completa sus 4 micro-retos de campo en tu dispositivo.</p>
+                  <h3>Misión Planeta</h3>
+                  <p>Rutas ambientales de World Scouting (Tribu de la Tierra) y lista práctica de verificación.</p>
 
                   <div class="bt-eco-mission-tabs bt-tabs" id="btEcoMissionTabs" role="tablist">
                     <button type="button" class="bt-eco-mission-tab is-active" data-eco-mission="solar">Energía · Scouts Go Solar</button>
@@ -1313,15 +1318,14 @@
           </details>
 
           <details id="btLabPazDetails" class="bt-disclosure bt-ejes-lab-details">
-            <summary class="bt-disclosure-summary">Paz · Bitácora Mensajeros de la Paz y 5 Fases ante Emergencias</summary>
+            <summary class="bt-disclosure-summary">Registro de servicio — Mensajeros de la Paz</summary>
             <div class="bt-disclosure-body">
               <div class="bt-ejes-split-grid">
                 <div class="bt-ejes-tool-card" id="btMopTrackerCard">
                   <div class="bt-ejes-tool-head">
                     <div>
-                      <span class="bt-wizard-kicker">REGISTRO LOCAL · MENSAJEROS DE LA PAZ</span>
-                      <h3>Bitácora de Horas de Servicio Comunitario</h3>
-                      <p>Acumula tus jornadas de servicio y copia el resumen para tu registro o solicitud <code>RECME P8.3</code>.</p>
+                      <h3>Bitácora de Horas de Servicio</h3>
+                      <p>Registro acumulativo local para el trámite de la insignia <code>RECME P8.3</code>.</p>
                     </div>
                     <span id="btMopTotalHoursBadge" class="bt-prog-badge">0 h registradas</span>
                   </div>
@@ -1368,11 +1372,10 @@
     <section id="servicios" class="official-services-section bt-view-hidden" data-bt-view="guia" data-bt-guide-panel="servicios">
       <div class="container">
         <div class="section-heading-row services-header-grid">
-          <div>
-            <span class="section-eyebrow">PORTALES OFICIALES ASMAC Y WOSM</span>
-            <h2 class="section-title">Servicios y Trámites</h2>
+          <div class="section-heading-copy">
+            <h2 class="section-title">Trámites y portales</h2>
+            <p class="section-subtitle">Acceso directo a sistemas nacionales, tienda oficial y plataformas internacionales.</p>
           </div>
-          <p class="section-subtitle">Accesos directos a tiendas, plataformas oficiales y trámites vigentes 2025–2026.</p>
         </div>
 
         <div class="services-cards-grid bt-accordion-grid">
@@ -1506,11 +1509,10 @@
     <section id="cambios" class="evolution-section bt-view-hidden" data-bt-view="guia" data-bt-guide-panel="cambios">
       <div class="container">
         <div class="section-heading-row">
-          <div>
-            <span class="section-eyebrow">COMPARATIVA 2018 – 2026</span>
-            <h2 class="section-title">¿Qué cambió año con año?</h2>
+          <div class="section-heading-copy">
+            <h2 class="section-title">Vigencia documental</h2>
+            <p class="section-subtitle">Relación comparativa entre publicaciones anteriores y documentos vigentes.</p>
           </div>
-          <p class="section-subtitle">Comparativa directa entre ediciones anteriores y los documentos oficiales vigentes 2025–2026.</p>
         </div>
 
         <div class="changes-timeline-grid bt-accordion-grid">
@@ -1678,24 +1680,23 @@
     </section>
 
     <!-- ====================================================================== -->
-    <!-- VISTA 4: SKILLS (5 PESTAÑAS CONSOLIDADAS 100% OFFLINE)                 -->
+    <!-- VISTA 5: SKILLS (5 PESTAÑAS 100% OFFLINE)                              -->
     <!-- ====================================================================== -->
     <section id="skills" class="bt-skills-section bt-view-hidden" data-bt-view="skills" aria-labelledby="skillsSectionTitle">
       <div class="container">
         <div class="section-heading-row bt-skills-head">
-          <div>
-            <span class="section-eyebrow">CAMPO Y TÉCNICA SCOUT</span>
+          <div class="section-heading-copy">
             <h2 id="skillsSectionTitle" class="section-title">Skills</h2>
+            <p class="section-subtitle">Guías técnicas de comunicación, cabuyería, equipo de campamento, orientación y primeros auxilios.</p>
           </div>
-          <p class="section-subtitle">Guías visuales y herramientas prácticas 100% sin conexión.</p>
         </div>
 
         <div id="btSkillsTabs" class="bt-skills-tabs bt-tabs" role="tablist" aria-label="Herramientas de Skills">
-          <button type="button" class="bt-skills-tab active" data-skills-tab="claves" role="tab" aria-selected="true">Claves y Silbato</button>
-          <button type="button" class="bt-skills-tab" data-skills-tab="nudos" role="tab" aria-selected="false">Nudos</button>
-          <button type="button" class="bt-skills-tab" data-skills-tab="mochila" role="tab" aria-selected="false">Tu Mochila</button>
-          <button type="button" class="bt-skills-tab" data-skills-tab="pistas" role="tab" aria-selected="false">Campismo y Pistas</button>
-          <button type="button" class="bt-skills-tab" data-skills-tab="botiquin" role="tab" aria-selected="false">Botiquín y Reto</button>
+          <button type="button" class="bt-skills-tab active" data-skills-tab="claves" role="tab" aria-selected="true">Claves y silbato</button>
+          <button type="button" class="bt-skills-tab" data-skills-tab="nudos" role="tab" aria-selected="false">Nudos y amarres</button>
+          <button type="button" class="bt-skills-tab" data-skills-tab="mochila" role="tab" aria-selected="false">Mochila</button>
+          <button type="button" class="bt-skills-tab" data-skills-tab="pistas" role="tab" aria-selected="false">Orientación y campismo</button>
+          <button type="button" class="bt-skills-tab" data-skills-tab="botiquin" role="tab" aria-selected="false">Botiquín y práctica</button>
         </div>
 
         <!-- PESTAÑA 1: CLAVES + SILBATO ASMAC -->
@@ -1703,9 +1704,8 @@
           <div class="bt-skill-card">
             <div class="bt-skill-card-head">
               <div>
-                <span class="bt-wizard-kicker">EJE · HABILIDADES</span>
-                <h3>Traductor de Claves</h3>
-                <p>Traduce al instante en 20 claves Scout: Semáforo, Morse, Murciélago, Gato, Pigpen, Criptógrafo y más.</p>
+                <h3>Claves y cifrados</h3>
+                <p>Codificación y decodificación en 20 claves tradicionales (Semáforo, Morse, Murciélago, Gato, Pigpen y Criptógrafo).</p>
               </div>
               <div class="bt-ejes-inline-actions" style="margin-top:0;">
                 <button type="button" id="btCipherCopyBtn" class="bt-btn bt-btn--secondary bt-sf-btn bt-skills-no-print">Copiar</button>
@@ -1759,9 +1759,8 @@
               <div class="bt-skill-card">
                 <div class="bt-skill-card-head">
                   <div>
-                    <span class="bt-wizard-kicker">EJE · PAZ Y PARTICIPACIÓN</span>
-                    <h3>Silbato y Formaciones</h3>
-                    <p>Toques oficiales ASMAC en Morse (con fuente de manual) y formaciones de sección.</p>
+                    <h3>Silbato y formaciones</h3>
+                    <p>Toques reglamentarios ASMAC con referencia de manual y formaciones de sección.</p>
                   </div>
                 </div>
                 <div class="bt-skill-split">
@@ -1781,14 +1780,13 @@
           </details>
         </div>
 
-        <!-- PESTAÑA 2: NUDOS -->
+        <!-- PESTAÑA 2: NUDOS Y AMARRES -->
         <div class="bt-skills-pane hidden" data-skills-pane="nudos">
           <div class="bt-skill-card">
             <div class="bt-skill-card-head">
               <div>
-                <span class="bt-wizard-kicker">EJES · HABILIDADES Y AMBIENTE</span>
-                <h3>Nudos y Amarres</h3>
-                <p>Toca Paso 1, Paso 2 o Listo para ver la técnica real de cada trazo.</p>
+                <h3>Nudos y amarres</h3>
+                <p>Secuencia de elaboración paso a paso con representación de cruces sobre y bajo cuerda.</p>
               </div>
             </div>
             <div id="btKnotFilterPills" class="bt-skill-pill-row bt-tabs" role="group" aria-label="Filtrar nudos por uso">
@@ -1802,14 +1800,13 @@
           </div>
         </div>
 
-        <!-- PESTAÑA 3: TU MOCHILA -->
+        <!-- PESTAÑA 3: MOCHILA -->
         <div class="bt-skills-pane hidden" data-skills-pane="mochila">
           <div class="bt-skill-card">
             <div class="bt-skill-card-head">
               <div>
-                <span class="bt-wizard-kicker">EJES · SALUD Y HABILIDADES</span>
-                <h3>Tu Mochila</h3>
-                <p>Elige tu salida y marca lo que ya empacaste (se guarda en tu dispositivo).</p>
+                <h3>Mochila y equipo</h3>
+                <p>Distribución anatómica de carga y lista de verificación por modalidad y clima.</p>
               </div>
               <span id="btPackCountBadge" class="bt-prog-badge">0 / 0</span>
             </div>
@@ -1829,7 +1826,7 @@
 
             <div class="bt-skill-split">
               <div class="bt-skill-subbox">
-                <h4>Cómo acomodar tu mochila</h4>
+                <h4>Distribución por zonas</h4>
                 <div id="btPackDiagramWrap" class="bt-pack-svg-stage"></div>
                 <div id="btPackZonePills" class="bt-skill-pill-row bt-tabs bt-pack-zone-pills" role="group" aria-label="Zonas de acomodo">
                   <button type="button" class="bt-skill-pill" data-pack-zone-btn="cabezal">1. Cabezal</button>
@@ -1839,7 +1836,7 @@
                 </div>
                 <p id="btPackZoneInfo" class="bt-ejes-helper-note"></p>
                 <div class="bt-pack-weight-row">
-                  <label for="btUserWeightKg"><strong>Tu peso (kg):</strong></label>
+                  <label for="btUserWeightKg"><strong>Peso corporal de referencia (kg):</strong></label>
                   <input type="number" id="btUserWeightKg" min="15" max="150" value="55" />
                   <span id="btPackMaxWeightLabel">Carga ideal: 8.3 – 11.0 kg</span>
                 </div>
@@ -1860,14 +1857,13 @@
           </div>
         </div>
 
-        <!-- PESTAÑA 4: CAMPISMO Y PISTAS (BRÚJULA + SEÑALES DE PISTA + FOGATAS + LNT) -->
+        <!-- PESTAÑA 4: ORIENTACIÓN Y CAMPISMO -->
         <div class="bt-skills-pane hidden" data-skills-pane="pistas">
           <div class="bt-skill-card">
             <div class="bt-skill-card-head">
               <div>
-                <span class="bt-wizard-kicker">EJES · HABILIDADES Y AMBIENTE</span>
-                <h3>Pistas y Brújula</h3>
-                <p>Señales de pista sin dañar plantas y cálculo rápido de rumbo y regreso.</p>
+                <h3>Brújula y pistas</h3>
+                <p>Cálculo de contra-azimut y trazado de señales de pista de bajo impacto.</p>
               </div>
             </div>
             <div class="bt-skill-split">
@@ -1901,9 +1897,8 @@
               <div class="bt-skill-card">
                 <div class="bt-skill-card-head">
                   <div>
-                    <span class="bt-wizard-kicker">EJE · MEDIO AMBIENTE</span>
                     <h3>Fogatas y No Dejar Rastro</h3>
-                    <p>Elige la fogata adecuada, cuida el entorno y apaga al 100%.</p>
+                    <p>Tipos de fogón y los 7 principios de mínimo impacto ambiental.</p>
                   </div>
                 </div>
                 <div id="btFiresGrid" class="bt-skill-grid-cards"></div>
@@ -1916,14 +1911,13 @@
           </details>
         </div>
 
-        <!-- PESTAÑA 5: BOTIQUÍN Y RETO SCOUT -->
+        <!-- PESTAÑA 5: BOTIQUÍN Y PRÁCTICA -->
         <div class="bt-skills-pane hidden" data-skills-pane="botiquin">
           <div class="bt-skill-card">
             <div class="bt-skill-card-head">
               <div>
-                <span class="bt-wizard-kicker">EJE · SALUD</span>
-                <h3>Botiquín y Primeros Auxilios</h3>
-                <p>Revisa qué llevar y consulta pasos rápidos ante emergencias leves.</p>
+                <h3>Botiquín y primeros auxilios</h3>
+                <p>Equipamiento recomendado y protocolo rápido ante incidencias leves.</p>
               </div>
             </div>
             <div class="bt-skill-split">
@@ -1942,14 +1936,13 @@
           </div>
 
           <details id="btQuizDisclosure" class="bt-disclosure bt-skill-merged-details" open>
-            <summary class="bt-disclosure-summary">Reto Scout (5 preguntas rápidas antes de salir a campo)</summary>
+            <summary class="bt-disclosure-summary">Práctica rápida (5 preguntas técnicas)</summary>
             <div class="bt-disclosure-body">
               <div class="bt-skill-card">
                 <div class="bt-skill-card-head">
                   <div>
-                    <span class="bt-wizard-kicker">PRÁCTICA RÁPIDA</span>
-                    <h3>Reto Scout</h3>
-                    <p>5 preguntas aleatorias para repasar antes de salir a campo.</p>
+                    <h3>Cuestionario de campo</h3>
+                    <p>Evaluación aleatoria de conocimientos prácticos antes de actividad.</p>
                   </div>
                   <div class="bt-quiz-head-actions">
                     <span id="btQuizScoreBadge" class="bt-prog-badge">0 / 5</span>
@@ -1965,37 +1958,35 @@
     </section>
 
     <!-- ====================================================================== -->
-    <!-- VISTA 5: EDITOR DE ARCHIVOS OFICIALES (ESTACIÓN DIRECTA + CAJONES)     -->
+    <!-- VISTA 6: EDITOR DE ARCHIVOS OFICIALES                                  -->
     <!-- ====================================================================== -->
     <section id="editor-formatos" class="editor-coming-section bt-view-hidden" data-bt-view="formatos" aria-labelledby="editorFormatosTitle">
       <div class="container">
         <div class="section-heading-row editor-coming-head">
-          <div>
-            <span class="section-eyebrow">100% LOCAL Y OFFLINE · FIRMA DIGITAL</span>
-            <h2 id="editorFormatosTitle" class="section-title">Editor de Archivos</h2>
+          <div class="section-heading-copy">
+            <h2 id="editorFormatosTitle" class="section-title">Editor de archivos</h2>
+            <p class="section-subtitle">
+              Llenado, firma digital y exportación en PDF o imagen sobre 16 formatos oficiales.
+            </p>
           </div>
-          <p class="section-subtitle">
-            Elige cualquiera de los 16 archivos oficiales editables, llena y firma directo sobre el documento base y exporta en PDF, PNG o impresión.
-          </p>
         </div>
 
         <div class="bt-editor-drawers-row" aria-label="Herramientas auxiliares del Editor">
           <details id="btWizardDetails" class="bt-disclosure">
-            <summary class="bt-disclosure-summary">Asistente de trámites en 3 pasos</summary>
+            <summary class="bt-disclosure-summary">Asistente de trámites</summary>
             <div class="bt-disclosure-body">
               <section id="btProcedureWizard" class="bt-wizard-card" aria-label="Asistente de trámites y requisitos en 3 pasos">
                 <div class="bt-wizard-head">
                   <div>
-                    <span class="bt-wizard-kicker">ASISTENTE EN 3 PASOS</span>
-                    <h3 id="btWizardTitle">¿Qué trámite o insignia vas a gestionar?</h3>
-                    <p id="btWizardSub" class="bt-ejes-helper-note">Elige tu sección y lo que vas a tramitar para ver el paquete oficial.</p>
+                    <h3 id="btWizardTitle">Solicitud de trámite o insignia</h3>
+                    <p id="btWizardSub" class="bt-ejes-helper-note">Selección de sección y trámite para consultar el paquete oficial.</p>
                   </div>
                   <button type="button" id="btWizardResetBtn" class="bt-btn bt-btn--ghost bt-wizard-reset hidden">Reiniciar pasos</button>
                 </div>
 
                 <div class="bt-wizard-steps-row">
                   <div class="bt-wizard-step">
-                    <span class="bt-wizard-step-label">1. Elige sección o área</span>
+                    <span class="bt-wizard-step-label">1. Sección o área</span>
                     <div class="bt-wizard-pills bt-tabs" id="btWizardSecPills" role="group" aria-label="Paso 1: Sección">
                       <button type="button" class="bt-wiz-pill" data-wiz-sec="manada">Manada</button>
                       <button type="button" class="bt-wiz-pill" data-wiz-sec="tropa">Tropa</button>
@@ -2025,14 +2016,13 @@
           </details>
 
           <details id="btProgDetails" class="bt-disclosure">
-            <summary class="bt-disclosure-summary">Checklist de Progresión PJOS e Insignia Final (P9.1 a P9.4)</summary>
+            <summary class="bt-disclosure-summary">Progresión por sección</summary>
             <div class="bt-disclosure-body">
               <section id="btProgressionChecker" class="bt-prog-checker" aria-label="Checklist de progresión personal e insignia terminal">
                 <div class="bt-prog-head">
                   <div>
-                    <span class="bt-prog-kicker">CONTROL DE PROGRESIÓN PJOS</span>
-                    <h3 id="btProgTitle">Checklist de Progresión e Insignia Final por Sección</h3>
-                    <p id="btProgSubtitle">Marca tus avances, registra fechas reales y pásalos en 1 clic a tu solicitud oficial P9.1 a P9.4.</p>
+                    <h3 id="btProgTitle">Checklist de progresión e insignia final</h3>
+                    <p id="btProgSubtitle">Registro local de avances por etapa con traspaso directo a solicitud P9.1 a P9.4.</p>
                   </div>
                   <span id="btProgProgressBadge" class="bt-prog-badge">0 / 4 · 0%</span>
                 </div>
@@ -2053,19 +2043,18 @@
           </details>
 
           <details id="btAutofillVaultDetails" class="bt-disclosure">
-            <summary class="bt-disclosure-summary">Mi Perfil Local de Autollenado y QR Offline</summary>
+            <summary class="bt-disclosure-summary">Datos de autollenado y QR</summary>
             <div class="bt-disclosure-body">
               <div class="autofill-vault-card">
                 <div class="autofill-vault-head">
                   <div>
-                    <span class="bt-consent-kicker">Bóveda local en tu dispositivo · Autollenado en 1 clic</span>
-                    <h3>Mi Perfil Local de Autollenado Scout</h3>
+                    <h3>Datos locales de autollenado</h3>
                   </div>
                   <span id="autofillStatusBadge" class="autofill-status-badge">Sin datos guardados</span>
                 </div>
 
                 <p class="autofill-vault-desc">
-                  Estos datos se guardan <strong>únicamente en este dispositivo</strong> (nunca se envían por sí solos). Rellenan tus formatos en 1 clic y autocompletan tu registro en La Fogata.
+                  Almacenamiento exclusivo en este dispositivo para agilizar el llenado de formatos y el registro comunitario.
                 </p>
 
                 <form id="autofillProfileForm" class="autofill-profile-form" novalidate>
@@ -2413,28 +2402,14 @@
     </section>
 
     <!-- ====================================================================== -->
-    <!-- VISTA 6: COMUNIDAD (LA FOGATA + AGENTES DE CAMBIO.MX)                  -->
+    <!-- VISTA 7: LA FOGATA (SECCIÓN PRINCIPAL INDEPENDIENTE)                   -->
     <!-- ====================================================================== -->
-    <div id="btCommunityTabs" class="bt-subview-bar bt-view-hidden" data-bt-view="comunidad">
-      <div class="container bt-subview-bar-inner">
-        <div class="bt-segmented-control bt-tabs" role="tablist" aria-label="Apartados de Comunidad Scout">
-          <button type="button" class="bt-seg-btn active" data-community-tab="fogata" role="tab" aria-selected="true">
-            La Fogata
-          </button>
-          <button type="button" class="bt-seg-btn" data-community-tab="agentes" role="tab" aria-selected="false">
-            Agentes de Cambio.MX
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <section id="foro" class="forum-section bt-view-hidden" data-bt-view="comunidad" data-bt-community-panel="fogata" aria-labelledby="forumSectionTitle">
+    <section id="foro" class="forum-section bt-view-hidden" data-bt-view="fogata" aria-labelledby="forumSectionTitle">
       <div class="container">
         <div class="section-heading-row forum-header-row">
-          <div>
-            <span class="section-eyebrow">COMUNIDAD SCOUT</span>
+          <div class="section-heading-copy">
             <h2 id="forumSectionTitle" class="section-title">La Fogata</h2>
-            <p class="section-subtitle">Comparte qué llevar a campamento, consejos de sección o experiencias entre Scouters.</p>
+            <p class="section-subtitle">Recomendaciones comunitarias sobre campismo, actividades y operación de sección.</p>
             <div id="forumStatsStrip" class="forum-stats-strip" aria-live="polite">
               <span class="forum-stat-chip">Cargando comunidad...</span>
             </div>
@@ -2518,17 +2493,20 @@
       </div>
     </section>
 
-    <section id="agentes" class="agentes-cambio-section bt-view-hidden" data-bt-view="comunidad" data-bt-community-panel="agentes">
+    <!-- ====================================================================== -->
+    <!-- VISTA 8: AGENTES DE CAMBIO (SECCIÓN PRINCIPAL INDEPENDIENTE)           -->
+    <!-- ====================================================================== -->
+    <section id="agentes" class="agentes-cambio-section bt-view-hidden" data-bt-view="agentes">
       <div class="container">
         <div class="adc-editorial-hero">
           <div class="adc-editorial-copy">
             <div class="adc-header-branding">
-              <img src="img/adc/logo.png" alt="Agentes de Cambio.MX" class="adc-main-logo-glow" loading="lazy" decoding="async" />
+              <img src="img/adc/logo.png" alt="Agentes de Cambio.MX" width="700" height="175" class="adc-main-logo-glow" loading="lazy" decoding="async" />
               <span class="section-eyebrow">Comité Nacional de la Red de Caminantes (CNRC)</span>
             </div>
-            <h2 class="section-title">Agentes de Cambio.MX</h2>
+            <h2 class="section-title">Agentes de Cambio</h2>
             <p class="adc-lead-p">
-              Plataforma nacional para diseñar, registrar y compartir proyectos de impacto en los 4 Ejes Temáticos del Programa de Jóvenes.
+              Plataforma nacional de registro y seguimiento de proyectos comunitarios en los 4 Ejes Temáticos del Programa de Jóvenes.
             </p>
             <div class="adc-motto-box">
               <span class="adc-motto-pre">Es momento de</span>
@@ -2551,39 +2529,39 @@
           </div>
 
           <div class="adc-editorial-media">
-            <img loading="lazy" decoding="async" src="img/photos/caminantes.jpg" alt="Red de Caminantes en actividad nacional" class="adc-hero-photo" />
+            <img loading="lazy" decoding="async" src="img/photos/caminantes.jpg" width="799" height="533" alt="Red de Caminantes en actividad nacional" class="adc-hero-photo" />
           </div>
         </div>
 
-        <div class="adc-quick-topics" aria-label="Preguntas sugeridas sobre Agentes de Cambio">
-          <button type="button" class="bt-btn bt-btn--secondary adc-topic-chip" data-query="¿En dónde puedo subir mis proyectos como Caminante (Agentes de Cambio.MX), cómo se hace un proyecto y qué formatos se necesitan?">¿Dónde subo mi proyecto y qué formatos ocupo?</button>
-          <button type="button" class="bt-btn bt-btn--secondary adc-topic-chip" data-query="¿Qué especialidades, reconocimientos e insignias puedo obtener con mis proyectos de Caminante y cómo sé a qué Eje Temático pertenecen?">¿Qué especialidades e insignias obtengo?</button>
-          <button type="button" class="bt-btn bt-btn--secondary adc-topic-chip" data-query="¿Qué es el CPRC y qué es el CNRC (Comité Nacional de la Red de Caminantes) y quiénes son sus integrantes actuales?">¿Qué son CPRC y CNRC?</button>
+        <div class="adc-quick-topics" aria-label="Consultas rápidas sobre Agentes de Cambio">
+          <button type="button" class="bt-btn bt-btn--secondary adc-topic-chip" data-query="¿En dónde puedo subir mis proyectos como Caminante (Agentes de Cambio.MX), cómo se hace un proyecto y qué formatos se necesitan?">Registro de proyectos y formatos</button>
+          <button type="button" class="bt-btn bt-btn--secondary adc-topic-chip" data-query="¿Qué especialidades, reconocimientos e insignias puedo obtener con mis proyectos de Caminante y cómo sé a qué Eje Temático pertenecen?">Especialidades e insignias vinculadas</button>
+          <button type="button" class="bt-btn bt-btn--secondary adc-topic-chip" data-query="¿Qué es el CPRC y qué es el CNRC (Comité Nacional de la Red de Caminantes) y quiénes son sus integrantes actuales?">Estructura del CPRC y CNRC</button>
           <button type="button" class="bt-btn bt-btn--secondary adc-topic-chip" data-query="¿Qué es el Asesor de la Red o Comité de Caminantes, cómo se elige, qué funciones y requisitos tiene y cómo se evalúa?">Asesor de la Red y evaluación</button>
         </div>
 
         <div class="adc-ejes-section-card">
           <div class="adc-ejes-header-box">
-            <h3 class="adc-ejes-title">Los 4 Ejes Temáticos en tus proyectos</h3>
+            <h3 class="adc-ejes-title">Los 4 Ejes Temáticos en proyectos</h3>
             <p class="adc-ejes-desc">
-              Aplican los valores del Escultismo a través de los cuatro pilares educativos: <strong>aprender a ser, saber, hacer y convivir</strong>. Toca cualquier eje para consultar su definición en el buscador:
+              Articulan los pilares educativos del Escultismo (<strong>aprender a ser, saber, hacer y convivir</strong>). Selecciona un eje para consultar su enfoque oficial:
             </p>
           </div>
           <div class="adc-ejes-cards-grid">
             <div class="adc-eje-item eje-salud" data-query="¿En qué consiste el eje temático de Salud y Bienestar en Agentes de Cambio?" role="button" tabindex="0">
-              <div class="adc-eje-orb"><img src="img/adc/salud.png" alt="Salud y Bienestar" loading="lazy" decoding="async" /></div>
+              <div class="adc-eje-orb"><img src="img/adc/salud.png" alt="Salud y Bienestar" width="300" height="300" loading="lazy" decoding="async" /></div>
               <span class="adc-eje-label">Salud y Bienestar</span>
             </div>
             <div class="adc-eje-item eje-habilidades" data-query="¿En qué consiste el eje temático de Habilidades para la Vida en Agentes de Cambio?" role="button" tabindex="0">
-              <div class="adc-eje-orb"><img src="img/adc/habilidades.png" alt="Habilidades para la Vida" loading="lazy" decoding="async" /></div>
+              <div class="adc-eje-orb"><img src="img/adc/habilidades.png" alt="Habilidades para la Vida" width="300" height="300" loading="lazy" decoding="async" /></div>
               <span class="adc-eje-label">Habilidades para la Vida</span>
             </div>
             <div class="adc-eje-item eje-sustentabilidad" data-query="¿En qué consiste el eje temático de Medio Ambiente y Sustentabilidad en Agentes de Cambio?" role="button" tabindex="0">
-              <div class="adc-eje-orb"><img src="img/adc/sustentabilidad.png" alt="Medio Ambiente y Sustentabilidad" loading="lazy" decoding="async" /></div>
+              <div class="adc-eje-orb"><img src="img/adc/sustentabilidad.png" alt="Medio Ambiente y Sustentabilidad" width="300" height="300" loading="lazy" decoding="async" /></div>
               <span class="adc-eje-label">Medio Ambiente y Sustentabilidad</span>
             </div>
             <div class="adc-eje-item eje-paz" data-query="¿En qué consiste el eje temático de Paz y Participación Comunitaria en Agentes de Cambio?" role="button" tabindex="0">
-              <div class="adc-eje-orb"><img src="img/adc/paz.png" alt="Paz y Participación Comunitaria" loading="lazy" decoding="async" /></div>
+              <div class="adc-eje-orb"><img src="img/adc/paz.png" alt="Paz y Participación Comunitaria" width="300" height="300" loading="lazy" decoding="async" /></div>
               <span class="adc-eje-label">Paz y Participación Comunitaria</span>
             </div>
           </div>
@@ -2592,16 +2570,16 @@
         <div class="adc-info-split">
           <div class="adc-info-card">
             <span class="adc-badge-official">Convocatoria · Red de Caminantes</span>
-            <h3>¡Un proyecto Scout cobra vida cuando se comparte!</h3>
-            <p>Ya sea concluido o en marcha, al difundir tu iniciativa conectas con otras provincias e impulsas nuevas ideas para la Red de Caminantes.</p>
+            <h3>Difusión de proyectos comunitarios</h3>
+            <p>Las iniciativas en marcha o concluidas pueden registrarse para compartir evidencia con otras provincias e impulsar la Red Nacional de Caminantes.</p>
             <a href="https://sites.google.com/scouts.org.mx/agentes-de-cambio-mx/Bienvenida?authuser=0" target="_blank" rel="noopener noreferrer" class="bt-btn bt-btn--primary">Registrar proyecto →</a>
           </div>
           <div class="adc-info-card">
-            <span class="adc-badge-official">Organización Nacional</span>
+            <span class="adc-badge-official">Organización nacional</span>
             <h3>Comité y Red Nacional de Caminantes</h3>
-            <p>Conoce la estructura del Comité Nacional (CNRC), cómo se eligen representantes en Foro Nacional y los recursos de la Red.</p>
+            <p>Consulta la integración del Comité Nacional (CNRC), procesos de representación en Foro Nacional y materiales de la Red.</p>
             <div class="adc-network-actions">
-              <a href="https://sites.google.com/scouts.org.mx/agentes-de-cambio-mx/Bienvenida/Conoce?authuser=0" target="_blank" rel="noopener noreferrer" class="bt-btn bt-btn--secondary">Conoce a tu comité</a>
+              <a href="https://sites.google.com/scouts.org.mx/agentes-de-cambio-mx/Bienvenida/Conoce?authuser=0" target="_blank" rel="noopener noreferrer" class="bt-btn bt-btn--secondary">Conoce al comité</a>
               <a href="https://sites.google.com/scouts.org.mx/agentes-de-cambio-mx/Bienvenida/Red?authuser=0" target="_blank" rel="noopener noreferrer" class="bt-btn bt-btn--secondary">Red de Caminantes</a>
             </div>
           </div>
@@ -2616,10 +2594,10 @@
       <div class="container">
         <div class="app-download-shell">
           <div class="app-download-copy">
-            <span class="app-download-eyebrow">App Android · Web App iOS · 5.0.0 Mobile · Web 11.0.0</span>
-            <h2 class="app-download-title">Lleva BiblioTech Scout contigo</h2>
+            <span class="app-download-eyebrow">Android (.apk) · Web App iOS · 5.1.0 Mobile · Web 11.1.0</span>
+            <h2 class="app-download-title">Descarga y uso sin conexión</h2>
             <p class="app-download-subtitle">
-              <strong>No es necesario descargar nada:</strong> todas las funciones operan desde el navegador. Si necesitas consultar archivos y preguntas <strong>sin conexión</strong> en campamento, elige tu dispositivo:
+              <strong>No requiere instalación obligatoria:</strong> todas las herramientas operan en el navegador. Para consultar archivos y banco de preguntas sin señal en campo, selecciona una plataforma:
             </p>
             <p id="appDetectedOsBadge" class="app-detected-os-pill hidden" aria-live="polite"></p>
 
@@ -2758,25 +2736,24 @@
           <div class="about-photo-col">
             <div class="liam-depth-stage" title="Liam Durán — Creador de BiblioTech Scout">
               <div class="liam-static-bg-box">
-                <img src="assets/LiamFondo.jpg" alt="Fondo de campo" class="liam-static-bg-img" />
+                <img src="assets/LiamFondo.jpg" alt="Fondo de campo" width="900" height="900" loading="lazy" decoding="async" class="liam-static-bg-img" />
               </div>
               <picture class="liam-picture-wrapper">
-                <source srcset="assets/Liam.webp" type="image/webp" />
-                <img src="assets/Liam.png" alt="Liam Durán" class="liam-animated-popout-apng" />
+                <img src="assets/Liam.webp" alt="Liam Durán" width="379" height="420" loading="lazy" decoding="async" class="liam-animated-popout-apng" />
               </picture>
             </div>
           </div>
           <div class="about-text-col">
             <span class="section-eyebrow">Proyecto sin fines de lucro</span>
-            <h2>¿Qué es BiblioTech Scout y para qué sirve?</h2>
+            <h2>Acerca de BiblioTech Scout</h2>
             <p>
-              <strong>BiblioTech Scout</strong> es una plataforma educativa, gratuita y de código abierto creada para acercar de forma rápida, clara y ordenada la documentación oficial vigente de la <strong>ASMAC</strong> y de <strong>World Scouting (WOSM)</strong> a scouts de todas las secciones, familias y dirigentes.
+              <strong>BiblioTech Scout</strong> es una plataforma educativa, gratuita y de código abierto dedicada a centralizar y ordenar la documentación oficial vigente de la <strong>ASMAC</strong> y de <strong>World Scouting (WOSM)</strong> para integrantes de todas las secciones, familias y dirigentes.
             </p>
             <ul class="about-features-list">
-              <li><strong>Buscador con 21,316 respuestas verificadas:</strong> responde apoyándose literalmente en los documentos oficiales indicando libro, ficha, circular o página exacta.</li>
-              <li><strong>Biblioteca y Guía oficial (883 archivos):</strong> lee y descarga manuales, 220 fichas FAES, 82 Especialidades FES, Colección del Centenario, tablas Excel y guías HTML con notas locales.</li>
-              <li><strong>Guía y Ejes Temáticos PJOS + Skills de campo:</strong> explora secciones, trámites SISAS, 4 Ejes con herramientas locales, 20 Claves, Silbato ASMAC, Nudos, Tu Mochila y Botiquín sin conexión.</li>
-              <li><strong>Editor de archivos y Comunidad:</strong> llena y firma 16 formatos oficiales directo en PDF/PNG y comparte recomendaciones en La Fogata.</li>
+              <li><strong>Buscador documental (21,316 respuestas):</strong> consultas con cita literal de libro, ficha, circular o página oficial.</li>
+              <li><strong>Biblioteca y Guía (883 archivos):</strong> manuales, 220 fichas FAES, 82 especialidades FES, Colección del Centenario, tablas Excel y guías HTML con notas locales.</li>
+              <li><strong>Ejes Temáticos PJOS y Skills:</strong> herramientas prácticas locales, 20 claves, toques de silbato ASMAC, cabuyería, equipo de mochila y botiquín sin conexión.</li>
+              <li><strong>Editor de archivos y Comunidad:</strong> llenado con firma digital sobre 16 formatos oficiales en PDF/PNG, portal de Agentes de Cambio y recomendaciones en La Fogata.</li>
             </ul>
             <div class="about-signature-box">
               <p class="signature-main">Creador: <strong>Liam Durán</strong></p>
@@ -2992,7 +2969,7 @@
 
       <div class="footer-legal-disclaimer">
         <p class="footer-db-cutoff">
-          Base de datos: 14/12/2026 (883 documentos · 21,316 preguntas) · v11.0.0 Web - 5.0.0 Mobile (14/12/2026) ·
+          Base de datos: 15/12/2026 (883 documentos · 21,316 preguntas) · v11.1.0 Web - 5.1.0 Mobile (15/12/2026) ·
           <button type="button" id="openConsentModalBtn" class="footer-privacy-btn">Privacidad y cookies</button> ·
           <button type="button" id="openSettingsFooterBtn" class="footer-privacy-btn" data-action-open-settings="1">Ajustes y versión</button>
         </p>
@@ -3256,7 +3233,7 @@
 
       <div class="bt-welcome-page hidden" data-welcome-page="2">
         <p class="bt-welcome-lead">
-          6 espacios principales arriba (y Descarga / Acerca de dentro del Menú) para moverte sin enredos:
+          8 apartados principales independientes (y Descarga / Acerca de dentro del Menú):
         </p>
 
         <div class="bt-welcome-grid">
@@ -3266,7 +3243,7 @@
             </span>
             <div>
               <strong>Inicio y Buscador</strong>
-              <p>Pregunta con tus palabras o por código oficial (P6.2, JL304, FES, SISAS) y escucha o imprime la respuesta.</p>
+              <p>Consultas por tema o código oficial (P6.2, JL304, FES, SISAS) con lectura en voz alta e impresión.</p>
             </div>
           </div>
 
@@ -3275,8 +3252,8 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             </span>
             <div>
-              <strong>Biblioteca y Guía y Ejes</strong>
-              <p>Filtra los 883 archivos por sección o Eje en Biblioteca, y consulta Secciones, 4 Ejes PJOS y Trámites en Guía y Ejes.</p>
+              <strong>Guía, Biblioteca y Ejes Temáticos</strong>
+              <p>883 archivos en Biblioteca, Secciones y Trámites en Guía, y herramientas del PJOS en Ejes Temáticos.</p>
             </div>
           </div>
 
@@ -3285,18 +3262,18 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
             </span>
             <div>
-              <strong>Skills (5 áreas en 1 clic)</strong>
-              <p>Claves y Silbato, Nudos paso a paso, Tu Mochila con peso real, Campismo y Pistas, y Botiquín con Reto Scout.</p>
+              <strong>Skills y Editor de archivos</strong>
+              <p>Claves, Silbato ASMAC, Nudos y amarres, Mochila y botiquín sin señal; llenado con firma digital sobre 16 formatos.</p>
             </div>
           </div>
 
           <div class="bt-welcome-item">
             <span class="bt-welcome-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
             </span>
             <div>
-              <strong>Editor de archivos y Comunidad</strong>
-              <p>Autollena y firma 16 plantillas en PDF, y alterna entre La Fogata y Agentes de Cambio dentro de Comunidad.</p>
+              <strong>Agentes de Cambio y La Fogata</strong>
+              <p>Apartados independientes para proyectos nacionales del CNRC y recomendaciones comunitarias.</p>
             </div>
           </div>
         </div>
@@ -3377,8 +3354,8 @@
       </div>
 
       <div class="bt-whatsnew-meta-row">
-        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v11.0.0</span>
-        <span id="whatsNewDateLabel" class="bt-changelog-item-date">14/12/2026</span>
+        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v11.1.0</span>
+        <span id="whatsNewDateLabel" class="bt-changelog-item-date">15/12/2026</span>
       </div>
 
       <div id="whatsNewBody" class="bt-whatsnew-body"></div>
@@ -3789,6 +3766,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=54"></script>
+  <script src="app.js?v=55"></script>
 </body>
 </html>

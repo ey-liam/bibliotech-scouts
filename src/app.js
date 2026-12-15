@@ -598,19 +598,19 @@ async function initApp() {
       }
     }
 
-    // Si arrancamos directo en biblioteca o guía, renderizar ya; si estamos en Inicio, diferir a tiempo ocioso
+    // Si arrancamos directo en biblioteca o ejes, renderizar sus piezas necesarias; si estamos en Inicio, diferir a tiempo ocioso
     if (STATE.activeWorkspaceView === "biblioteca") {
       btEnsureLibraryRendered();
       btEnsureCatalogRendered();
-    } else if (STATE.activeWorkspaceView === "guia") {
-      btEnsureVersionChainsRendered();
+    } else if (STATE.activeWorkspaceView === "ejes") {
       if (typeof window.__btRefreshPjosPicker === "function") window.__btRefreshPjosPicker();
+    } else if (STATE.activeWorkspaceView === "guia" && STATE.activeGuideTab === "cambios") {
+      btEnsureVersionChainsRendered();
     } else {
       const scheduleIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 180));
       scheduleIdle(() => {
         btEnsureLibraryRendered();
         btEnsureCatalogRendered();
-        btEnsureVersionChainsRendered();
       });
     }
 
@@ -775,12 +775,12 @@ const BT_SECTION_VIEW_MAP = {
   btWorkspaceHub: { view: "inicio" },
   biblioteca: { view: "biblioteca", libMode: "shelves" },
   explorar: { view: "biblioteca", libMode: "catalog" },
-  "guia-inicio": { view: "guia", guideTab: "secciones" },
+  "guia-inicio": { view: "guia", guideTab: "temas" },
   secciones: { view: "guia", guideTab: "secciones" },
-  "ejes-pjos": { view: "guia", guideTab: "ejes" },
-  ejes: { view: "guia", guideTab: "ejes" },
   servicios: { view: "guia", guideTab: "servicios" },
   cambios: { view: "guia", guideTab: "cambios" },
+  "ejes-pjos": { view: "ejes" },
+  ejes: { view: "ejes" },
   skills: { view: "skills" },
   claves: { view: "skills", skillsTab: "claves" },
   silbato: { view: "skills", skillsTab: "silbato" },
@@ -791,10 +791,10 @@ const BT_SECTION_VIEW_MAP = {
   botiquin: { view: "skills", skillsTab: "botiquin" },
   "editor-formatos": { view: "formatos" },
   formatos: { view: "formatos" },
-  comunidad: { view: "comunidad", communityTab: "fogata" },
-  foro: { view: "comunidad", communityTab: "fogata" },
-  fogata: { view: "comunidad", communityTab: "fogata" },
-  agentes: { view: "comunidad", communityTab: "agentes" },
+  agentes: { view: "agentes" },
+  fogata: { view: "fogata" },
+  foro: { view: "fogata" },
+  comunidad: { view: "fogata" },
   app: { view: "descarga" },
   descarga: { view: "descarga" },
   acerca: { view: "acerca" }
@@ -803,7 +803,6 @@ const BT_SECTION_VIEW_MAP = {
 STATE.activeWorkspaceView = "inicio";
 STATE.activeLibraryMode = "shelves";
 STATE.activeGuideTab = "secciones";
-STATE.activeCommunityTab = "fogata";
 
 function btSetLibraryMode(mode = "shelves") {
   const safeMode = mode === "catalog" ? "catalog" : "shelves";
@@ -819,37 +818,17 @@ function btSetLibraryMode(mode = "shelves") {
   });
 }
 
-function btSetCommunityTab(tab = "fogata") {
-  const safeTab = tab === "agentes" ? "agentes" : "fogata";
-  STATE.activeCommunityTab = safeTab;
-  let activePill = null;
-  document.querySelectorAll("#btCommunityTabs [data-community-tab]").forEach((btn) => {
-    const isAct = btn.getAttribute("data-community-tab") === safeTab;
-    btn.classList.toggle("active", isAct);
-    btn.setAttribute("aria-selected", String(isAct));
-    if (isAct) activePill = btn;
-  });
-  if (activePill) btCenterTabInBar(activePill);
-  document.querySelectorAll("[data-bt-community-panel]").forEach((sec) => {
-    const pName = sec.getAttribute("data-bt-community-panel");
-    const visible = pName === safeTab;
-    sec.classList.toggle("bt-subpanel-hidden", !visible);
-    if (visible) {
-      sec.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.add("revealed"));
-    }
-  });
-  btSyncNavigationMenus();
-}
-
 function btCenterTabInBar(tabEl) {
   if (!tabEl || typeof tabEl.closest !== "function") return;
-  const bar = tabEl.parentElement;
-  if (!bar || bar.scrollWidth <= bar.clientWidth + 4) return;
-  try {
-    const targetLeft = Math.max(0, tabEl.offsetLeft - (bar.clientWidth - tabEl.offsetWidth) / 2);
-    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    bar.scrollTo({ left: targetLeft, behavior: reduced ? "instant" : "smooth" });
-  } catch (_) {}
+  window.requestAnimationFrame(() => {
+    const bar = tabEl.parentElement;
+    if (!bar || bar.scrollWidth <= bar.clientWidth + 4) return;
+    try {
+      const targetLeft = Math.max(0, tabEl.offsetLeft - (bar.clientWidth - tabEl.offsetWidth) / 2);
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      bar.scrollTo({ left: targetLeft, behavior: reduced ? "instant" : "smooth" });
+    } catch (_) {}
+  });
 }
 
 function btSyncNavigationMenus() {
@@ -878,8 +857,8 @@ function btSyncNavigationMenus() {
 }
 
 function btSetGuideTab(tab = "secciones") {
-  const normalized = tab === "guia-inicio" || !tab ? "secciones" : tab;
-  const safeTab = ["secciones", "ejes", "servicios", "cambios", "all"].includes(normalized) ? normalized : "secciones";
+  const normalized = tab === "guia-inicio" ? "temas" : (!tab ? "secciones" : tab);
+  const safeTab = ["secciones", "temas", "servicios", "cambios", "all"].includes(normalized) ? normalized : "secciones";
   STATE.activeGuideTab = safeTab;
   let activePill = null;
   document.querySelectorAll("#btGuideSubnav [data-guide-tab]").forEach((btn) => {
@@ -889,6 +868,9 @@ function btSetGuideTab(tab = "secciones") {
     if (isAct) activePill = btn;
   });
   if (activePill) btCenterTabInBar(activePill);
+  if ((safeTab === "cambios" || safeTab === "all") && typeof btEnsureVersionChainsRendered === "function") {
+    btEnsureVersionChainsRendered();
+  }
   document.querySelectorAll("[data-bt-guide-panel]").forEach((sec) => {
     const pName = sec.getAttribute("data-bt-guide-panel");
     const visible = safeTab === "all" || pName === safeTab;
@@ -897,32 +879,32 @@ function btSetGuideTab(tab = "secciones") {
       sec.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.add("revealed"));
     }
   });
-  if ((safeTab === "ejes" || safeTab === "all") && typeof window.__btRefreshPjosPicker === "function") {
-    window.__btRefreshPjosPicker();
-  }
   btSyncNavigationMenus();
 }
 
 function btSwitchView(viewName, options = {}) {
   let resolvedView = viewName;
   let resolvedGuideTab = options.guideTab;
-  let resolvedCommunityTab = options.communityTab;
 
-  if (resolvedView === "ejes") {
-    resolvedView = "guia";
-    if (!resolvedGuideTab) resolvedGuideTab = "ejes";
-  } else if (resolvedView === "fogata" || resolvedView === "foro") {
-    resolvedView = "comunidad";
-    if (!resolvedCommunityTab) resolvedCommunityTab = "fogata";
-  } else if (resolvedView === "agentes") {
-    resolvedView = "comunidad";
-    if (!resolvedCommunityTab) resolvedCommunityTab = "agentes";
+  if (resolvedView === "foro" || resolvedView === "comunidad") {
+    resolvedView = "fogata";
   } else if (resolvedView === "app" || resolvedGuideTab === "app") {
     resolvedView = "descarga";
     resolvedGuideTab = undefined;
   }
 
-  const validViews = new Set(["inicio", "biblioteca", "guia", "skills", "formatos", "comunidad", "descarga", "acerca"]);
+  const validViews = new Set([
+    "inicio",
+    "guia",
+    "biblioteca",
+    "ejes",
+    "skills",
+    "formatos",
+    "agentes",
+    "fogata",
+    "descarga",
+    "acerca"
+  ]);
   const nextView = validViews.has(resolvedView) ? resolvedView : "inicio";
   STATE.activeWorkspaceView = nextView;
 
@@ -944,6 +926,12 @@ function btSwitchView(viewName, options = {}) {
     if (typeof btEnsureCatalogRendered === "function") btEnsureCatalogRendered();
     btSetLibraryMode(options.libMode || STATE.activeLibraryMode || "shelves");
   }
+  if (nextView === "ejes") {
+    if (typeof window.__btRefreshPjosPicker === "function") window.__btRefreshPjosPicker();
+    if (options.ejesTab && typeof window.__btSelectEjesTab === "function") {
+      window.__btSelectEjesTab(options.ejesTab);
+    }
+  }
   if (nextView === "skills") {
     if (options.skillsTab) STATE.activeSkillsTab = options.skillsTab;
     const targetSkillTab = options.skillsTab || STATE.activeSkillsTab || "claves";
@@ -952,15 +940,7 @@ function btSwitchView(viewName, options = {}) {
     }
   }
   if (nextView === "guia") {
-    if (typeof btEnsureVersionChainsRendered === "function") btEnsureVersionChainsRendered();
-    if (typeof window.__btRefreshPjosPicker === "function") window.__btRefreshPjosPicker();
     btSetGuideTab(resolvedGuideTab !== undefined ? resolvedGuideTab : (STATE.activeGuideTab || "secciones"));
-    if (options.ejesTab && typeof window.__btSelectEjesTab === "function") {
-      window.__btSelectEjesTab(options.ejesTab);
-    }
-  }
-  if (nextView === "comunidad") {
-    btSetCommunityTab(resolvedCommunityTab || STATE.activeCommunityTab || "fogata");
   }
 
   btSyncNavigationMenus();
@@ -1008,8 +988,8 @@ function btNavigateToSection(sectionId, options = {}) {
     btSwitchView(mapping.view, {
       libMode: options.libMode || mapping.libMode,
       guideTab: options.guideTab !== undefined ? options.guideTab : mapping.guideTab,
-      communityTab: options.communityTab !== undefined ? options.communityTab : mapping.communityTab,
       skillsTab: options.skillsTab || mapping.skillsTab,
+      ejesTab: options.ejesTab,
       scrollToId: cleanId === "inicio" ? "" : cleanId,
       scrollTop: cleanId === "inicio",
       instant: Boolean(options.instant)
@@ -1050,16 +1030,16 @@ function setupWorkspaceViews() {
       const targetView = viewTrigger.getAttribute("data-bt-go-view");
       const libJump = viewTrigger.getAttribute("data-bt-lib-jump");
       const guideJump = viewTrigger.getAttribute("data-bt-guide-jump");
-      const commJump = viewTrigger.getAttribute("data-bt-community-tab") || viewTrigger.getAttribute("data-bt-community-jump");
       const skillsJump = viewTrigger.getAttribute("data-bt-skills-tab");
+      const ejesJump = viewTrigger.getAttribute("data-bt-ejes-tab");
       const href = viewTrigger.getAttribute("href") || "";
       const hashId = href.startsWith("#") ? href.slice(1) : "";
 
       const opts = {
         libMode: libJump || undefined,
         guideTab: guideJump !== null ? guideJump : undefined,
-        communityTab: commJump || undefined,
         skillsTab: skillsJump || undefined,
+        ejesTab: ejesJump || undefined,
         scrollToId: hashId === "buscador" ? "buscador" : ""
       };
       if ((targetView === "descarga" || guideJump === "app") && window.Capacitor && window.__btNativeBridge && typeof window.__btNativeBridge.openModal === "function") {
@@ -1092,18 +1072,10 @@ function setupWorkspaceViews() {
     });
   });
 
-  // Sub-pestañas en vista Guía y Ejes Temáticos
+  // Sub-pestañas en vista Guía
   document.querySelectorAll("#btGuideSubnav [data-guide-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       btSetGuideTab(btn.getAttribute("data-guide-tab"));
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  });
-
-  // Sub-pestañas en vista Comunidad (La Fogata + Agentes de Cambio.MX)
-  document.querySelectorAll("#btCommunityTabs [data-community-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      btSetCommunityTab(btn.getAttribute("data-community-tab"));
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
@@ -6409,6 +6381,7 @@ const BiblioFeel = {
   applyDarkTheme(isDark) {
     this.campMode = Boolean(isDark);
     document.documentElement.setAttribute("data-camp-mode", String(this.campMode));
+    document.documentElement.style.colorScheme = this.campMode ? "dark" : "light";
     const btn = document.getElementById("btnToggleCampMode");
     if (btn) {
       btn.setAttribute("aria-pressed", String(this.campMode));
@@ -6418,11 +6391,6 @@ const BiblioFeel = {
       btn.innerHTML = this.campMode
         ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>'
         : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
-    }
-    const dockNight = document.getElementById("dockBtnNight");
-    if (dockNight) {
-      dockNight.setAttribute("aria-pressed", String(this.campMode));
-      dockNight.classList.toggle("is-active", this.campMode);
     }
     const settingsDarkChk = document.getElementById("settingsCampModeToggle");
     if (settingsDarkChk) {
@@ -6488,153 +6456,17 @@ const BiblioFeel = {
     return this.campMode;
   },
 
-  _tiltBound: false,
-  _ambientCtrl: null,
-
   setVisualMode(mode, persist = true) {
     const safeMode = mode === "full" ? "full" : "lite";
     const root = document.documentElement;
     root.dataset.btVisual = safeMode;
-    if (safeMode === "full") {
-      root.dataset.btPerf = "standard";
-    } else {
-      root.dataset.btPerf = "lite";
-    }
+    root.dataset.btPerf = safeMode === "full" ? "standard" : "lite";
     if (persist) {
       try {
         localStorage.setItem("bt_visual_mode_v1", safeMode);
       } catch (_) {}
     }
-    if (this._ambientCtrl) {
-      if (safeMode === "full") this._ambientCtrl.start();
-      else this._ambientCtrl.stop();
-    }
     return safeMode;
-  },
-
-  init3DTilt() {
-    if (this._tiltBound) return;
-    this._tiltBound = true;
-    const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fullSelector = ".book-card, .doc-card, .section-card, .adc-pillar-card, .bts-card-polygon, .hero-photo-masked, .liam-depth-stage";
-
-    if (!coarse && !reduced) {
-      document.addEventListener("pointermove", (e) => {
-        const isFull = document.documentElement.dataset.btVisual === "full";
-        const selector = isFull ? fullSelector : ".liam-depth-stage";
-        const card = e.target.closest(selector);
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const nx = (e.clientX - rect.left) / rect.width;
-        const ny = (e.clientY - rect.top) / rect.height;
-        const ampX = isFull ? 5.2 : 3.5;
-        const ampY = isFull ? 6.0 : 4.0;
-        card.style.setProperty("--rx", `${((0.5 - ny) * ampX).toFixed(2)}deg`);
-        card.style.setProperty("--ry", `${((nx - 0.5) * ampY).toFixed(2)}deg`);
-        card.classList.add("is-tilting");
-      }, { passive: true });
-
-      document.addEventListener("pointerout", (e) => {
-        const card = e.target.closest(fullSelector);
-        if (!card || (e.relatedTarget && card.contains(e.relatedTarget))) return;
-        card.style.setProperty("--rx", "0deg");
-        card.style.setProperty("--ry", "0deg");
-        card.classList.remove("is-tilting");
-      }, { passive: true });
-    }
-  },
-
-  initAmbientCanvas() {
-    const reducedMql = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMql && reducedMql.matches) return;
-    let canvas = document.getElementById("btAmbientCanvas");
-    if (!canvas) {
-      canvas = document.createElement("canvas");
-      canvas.id = "btAmbientCanvas";
-      canvas.setAttribute("aria-hidden", "true");
-      document.body.prepend(canvas);
-    }
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    let w = (canvas.width = window.innerWidth);
-    let h = (canvas.height = window.innerHeight);
-    window.addEventListener(
-      "resize",
-      debounce(() => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      }, 180),
-      { passive: true }
-    );
-
-    const count = window.innerWidth < 768 ? 22 : 40;
-    const lightPalette = ["109, 40, 217", "2, 132, 199", "219, 39, 119"];
-    const darkPalette = ["56, 189, 248", "167, 139, 250", "250, 204, 21"];
-    const particles = Array.from({ length: count }, (_, i) => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 1.5 + Math.random() * 2.3,
-      vx: (Math.random() - 0.5) * 0.36,
-      vy: -0.22 - Math.random() * 0.48,
-      phase: Math.random() * Math.PI * 2,
-      toneIdx: i % 3
-    }));
-
-    let rafId = null;
-    const render = () => {
-      rafId = null;
-      if (document.hidden || document.documentElement.dataset.btVisual !== "full") {
-        ctx.clearRect(0, 0, w, h);
-        return;
-      }
-      ctx.clearRect(0, 0, w, h);
-      const isDark = !!this.campMode;
-      const palette = isDark ? darkPalette : lightPalette;
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.phase += 0.03;
-        if (p.y < -10) p.y = h + 10;
-        if (p.x < -10) p.x = w + 10;
-        if (p.x > w + 10) p.x = -10;
-        const glow = (isDark ? 0.42 : 0.32) + Math.sin(p.phase) * (isDark ? 0.28 : 0.18);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${palette[p.toneIdx]}, ${Math.max(0.12, glow).toFixed(2)})`;
-        ctx.fill();
-      }
-      rafId = requestAnimationFrame(render);
-    };
-
-    const start = () => {
-      if (reducedMql && reducedMql.matches) return;
-      if (document.documentElement.dataset.btVisual !== "full") return;
-      if (rafId === null && !document.hidden) {
-        rafId = requestAnimationFrame(render);
-      }
-    };
-    const stop = () => {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      ctx.clearRect(0, 0, w, h);
-    };
-    this._ambientCtrl = { start, stop };
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && document.documentElement.dataset.btVisual === "full") {
-        start();
-      } else {
-        stop();
-      }
-    });
-
-    if (document.documentElement.dataset.btVisual === "full") {
-      start();
-    }
   }
 };
 
@@ -6927,7 +6759,7 @@ function openSavedPanel() {
 
     const draftsHtml = drafts.length
       ? `
-        <div class="saved-drafts-divider">Borradores del Editor de Archivos (${drafts.length})</div>
+        <div class="saved-drafts-divider">Borradores del Editor de archivos (${drafts.length})</div>
         ${drafts.map((dr) => `
           <article class="saved-card">
             <div class="saved-card-main">
@@ -7118,7 +6950,7 @@ function setupReaderQoLHandlers(doc, fullText) {
   }
 
   // Botón Guardar en este navegador
-  const pinBtn = document.getElementById("btnPinDoc") || document.getElementById("btnPinBackpack");
+  const pinBtn = document.getElementById("btnPinDoc");
   if (pinBtn) {
     const pins = getSavedPins();
     const isSaved = pins.includes(doc.id);
@@ -7394,24 +7226,24 @@ function setupAdcEjesInteractivity() {
       tray.classList.remove("hidden");
 
       tray.innerHTML = `
-        <div class="adc-eje-detail-card" style="margin-top:1.25rem;background:rgba(15,23,42,0.85);backdrop-filter:blur(18px);border:1.5px solid rgba(56,189,248,0.35);border-radius:18px;padding:1.5rem;box-shadow:0 12px 35px rgba(0,0,0,0.6);">
+        <div class="adc-eje-detail-card" style="margin-top:1.1rem;border-radius:14px;padding:1.25rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap;gap:8px;">
-            <h4 style="margin:0;font-size:1.15rem;font-weight:800;color:#38bdf8;">Eje: ${escapeHtml(data.title)}</h4>
-            <span style="font-size:0.75rem;font-weight:700;background:rgba(56,189,248,0.18);color:#7dd3fc;padding:3px 10px;border-radius:999px;border:1px solid rgba(56,189,248,0.3);text-transform:uppercase;">Pilar: ${escapeHtml(data.pilar)}</span>
+            <h4 style="margin:0;font-size:1.1rem;font-weight:800;">Eje: ${escapeHtml(data.title)}</h4>
+            <span class="bt-knot-cat-badge" style="padding:3px 10px;">Pilar: ${escapeHtml(data.pilar)}</span>
           </div>
-          <p style="margin:0 0 1rem 0;font-size:0.88rem;color:#cbd5e1;line-height:1.5;">${escapeHtml(data.desc)}</p>
-          <div style="margin-bottom:1.25rem;">
-            <strong style="display:block;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.06em;color:#facc15;margin-bottom:0.4rem;">Ideas de proyectos para la Red de Caminantes:</strong>
-            <ul style="margin:0;padding-left:1.2rem;font-size:0.85rem;color:#e2e8f0;line-height:1.6;">
+          <p style="margin:0 0 0.9rem 0;font-size:0.9rem;line-height:1.55;">${escapeHtml(data.desc)}</p>
+          <div style="margin-bottom:1.1rem;">
+            <strong style="display:block;font-size:0.84rem;color:var(--ink-1);margin-bottom:0.4rem;">Ideas de proyectos para la Red de Caminantes:</strong>
+            <ul style="margin:0;padding-left:1.2rem;font-size:0.86rem;line-height:1.6;">
               ${data.ideas.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}
             </ul>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn-adc-shelf-jump" style="background:#2563eb;color:#ffffff;border:none;border-radius:999px;padding:8px 16px;font-size:0.82rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+            <button type="button" class="bt-btn bt-btn--primary btn-adc-shelf-jump">
               <span>Ver manuales en Biblioteca</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
-            <button type="button" class="btn-adc-query-jump" style="background:rgba(255,255,255,0.08);color:#f8fafc;border:1px solid rgba(255,255,255,0.2);border-radius:999px;padding:8px 16px;font-size:0.82rem;font-weight:600;cursor:pointer;">
+            <button type="button" class="bt-btn bt-btn--secondary btn-adc-query-jump">
               Consultar en el Buscador
             </button>
           </div>
@@ -7470,15 +7302,6 @@ function setupUnifiedDock() {
         return;
       }
 
-      if (action === "night") {
-        e.preventDefault();
-        BiblioFeel.toggleCampMode();
-        const isNight = document.documentElement.getAttribute("data-camp-mode") === "true";
-        item.setAttribute("aria-pressed", isNight ? "true" : "false");
-        item.classList.toggle("is-active", isNight);
-        return;
-      }
-
       if (viewName) {
         e.preventDefault();
         btSwitchView(viewName);
@@ -7510,7 +7333,7 @@ function setupUnifiedDock() {
 }
 
 function syncThemeColorMetas(isDark) {
-  const color = isDark ? "#0a0616" : "#f8fafc";
+  const color = isDark ? "#0d1017" : "#f6f7f9";
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
     m.setAttribute("content", color);
   });
@@ -7591,13 +7414,13 @@ function setupIosExperience() {
   setupGlobalShortcuts();
 }
 
-const APP_WEB_VERSION = "11.0.0";
-const APP_MOBILE_VERSION = "5.0.0";
+const APP_WEB_VERSION = "11.1.0";
+const APP_MOBILE_VERSION = "5.1.0";
 const APP_COOKIE_SCHEMA = "9.7";
 const BT_SEEN_VERSION_KEY = "bt_seen_app_version_v1";
 const BT_COOKIE_SCHEMA_KEY = "bt_cookie_schema_v1";
 const BT_ACK_REMOTE_VER_KEY = "bt_ack_remote_version_v1";
-const WEB_OFFLINE_CACHE = "bibliotech-scout-v67";
+const WEB_OFFLINE_CACHE = "bibliotech-scout-v68";
 const WEB_OFFLINE_META_KEY = "bt_web_offline_meta_v1";
 
 function setupVersionAndUpdateChecker() {
@@ -9147,7 +8970,7 @@ function setupFullActivityObservers() {
         return;
       }
 
-      if (target.closest("#btnToggleCampMode, #dockBtnNight")) {
+      if (target.closest("#btnToggleCampMode")) {
         enqueueAnonTelemetry({ t: "filtro_usado", filtro: "tema_visual", valor: "alternar_modo_noche" }, false);
         return;
       }
@@ -14390,25 +14213,24 @@ function applyHighContrast(enabled, persist = true) {
 const BT_UI_I18N = {
   es: {
     navHome: "Inicio",
+    navGuide: "Guía",
     navLibrary: "Biblioteca",
     navAxes: "Ejes Temáticos",
     navSkills: "Skills",
-    navGuide: "Guía y Ejes",
-    navCommunity: "Comunidad",
+    navEditor: "Editor de archivos",
     navAgents: "Agentes de Cambio",
     navForum: "La Fogata",
-    navEditor: "Editor de archivos",
     navAbout: "¿Qué es BiblioTech?",
     navApp: "Descarga",
     dockLabels: ["Inicio", "Biblioteca", "Guía", "Archivos", "Guardados"],
-    heroTitle: "Consulta dudas Scout en documentos oficiales",
+    heroTitle: "Consulta y acervo documental Scout",
     heroDesc:
-      "Manuales, 220 fichas FAES, 82 especialidades FES, plantillas RECME, reglamentos y convocatorias vigentes con su fuente exacta. Pensado para todas las secciones y adultos.",
-    heroCta: "Preguntar ahora",
-    searchKicker: "BUSCADOR",
-    searchTitle: "¿Qué quieres descubrir hoy?",
-    searchNote: "Escribe tu duda o toca una pregunta para ver respuesta y fuente oficial.",
-    searchPlaceholder: "Pregunta lo que quieras... ej. Grupo Scout, SISAS, CNRC",
+      "Manuales, 220 fichas FAES, 82 especialidades FES, plantillas RECME, reglamentos y avisos vigentes con su fuente exacta para todas las secciones y adultos.",
+    heroCta: "Buscar",
+    searchKicker: "Buscador",
+    searchTitle: "Consulta documentos y dudas Scout",
+    searchNote: "Busca por tema, clave o pregunta frecuente para obtener respuesta y fuente oficial.",
+    searchPlaceholder: "Buscar por tema, clave o trámite... ej. Grupo Scout, SISAS, CNRC",
     searchBtn: "Consultar",
     randomBtn: "Preguntas al azar",
     settingsKicker: "Preferencias locales y actualizaciones",
@@ -14418,7 +14240,7 @@ const BT_UI_I18N = {
     modeLiteTitle: "Modo Lite",
     modeFullTitle: "Modo Estándar",
     soundLabel: "Efectos de sonido interactivos",
-    soundSub: "Sonidos suaves al pulsar botones, cambiar página en PDF o recibir respuestas (Web Audio local).",
+    soundSub: "Sonidos discretos al pulsar botones, cambiar página en PDF o recibir respuestas.",
     testSoundBtn: "Probar",
     contrastLabel: "Modo de Alto Contraste",
     contrastSub: "Refuerza bordes, textos y enlaces para lectura con vista reducida o bajo sol directo.",
@@ -14434,11 +14256,11 @@ const BT_UI_I18N = {
     ansSpeak: "Escuchar",
     ansShare: "Compartir enlace",
     ansPrint: "Imprimir / PDF",
-    wizTitle: "Asistente Rápido de Trámites (En 3 clics)",
-    wizSub: "Elige tu sección y lo que quieres tramitar; te damos la lista exacta de documentos y el enlace directo para llenar.",
+    wizTitle: "Asistente de trámites",
+    wizSub: "Selecciona una sección y el trámite requerido para ver los documentos oficiales correspondientes.",
     wizReset: "Limpiar selección",
-    progTitle: "Checklist de Progresión e Insignia Final por Sección",
-    progSub: "Marca tus avances, registra fechas reales y pásalos en 1 clic a tu solicitud oficial de Insignia Terminal (P9.1 a P9.4).",
+    progTitle: "Progresión por sección",
+    progSub: "Registro local de metas y fechas para preparar la solicitud de insignia final.",
     progReset: "Reiniciar sección",
     sigTitle: "Firma opcional en documento",
     sigModes: ["Dejar en blanco", "Dibujar firma", "Subir imagen"],
@@ -14447,51 +14269,50 @@ const BT_UI_I18N = {
     sigUploadHint: "Selecciona PNG, JPG o WEBP (se vuelve transparente el fondo claro):",
     sigClear: "Limpiar trazo",
     sigApply: "Aplicar firma",
-    sfApplyProfile: "Rellenar con mi Perfil Local",
+    sfApplyProfile: "Rellenar con datos guardados",
     sfSaveDraft: "Guardar borrador",
     sfReset: "Limpiar campos",
     sfDownloadPdf: "Descargar PDF Oficial (.pdf)",
     sfDownloadPng: "Descargar Imagen (.png)",
     sfPrint: "Imprimir",
-    sfPreviewBar: "Documento oficial de base con tus datos",
+    sfPreviewBar: "Vista previa del documento oficial",
     btnQrProfile: "Compartir con QR",
-    btnSettingsQr: "QR de perfil",
-    qrModalKicker: "Transferencia 100% offline",
-    qrModalTitle: "Código QR de tu Perfil Local",
-    qrModalDesc: "Escanea este código con la cámara de otro dispositivo para importar tu nombre, CUM, Grupo, Provincia, emergencia y Scouter sin internet.",
+    btnSettingsQr: "QR de datos",
+    qrModalKicker: "Transferencia sin conexión",
+    qrModalTitle: "Código QR de datos guardados",
+    qrModalDesc: "Escanea este código con la cámara de otro dispositivo para importar nombre, CUM, Grupo, Provincia, emergencia y Scouter sin internet.",
     qrCopyBtn: "Copiar enlace"
   },
   en: {
     navHome: "Home",
+    navGuide: "Guide",
     navLibrary: "Library",
     navAxes: "Thematic Axes",
     navSkills: "Skills",
-    navGuide: "Guide & Axes",
-    navCommunity: "Community",
+    navEditor: "File editor",
     navAgents: "Change Agents",
-    navForum: "Campfire",
-    navEditor: "File Editor",
+    navForum: "The Campfire",
     navAbout: "What is BiblioTech?",
     navApp: "Download",
     dockLabels: ["Home", "Library", "Guide", "Files", "Saved"],
-    heroTitle: "Search Scout questions in official documents",
+    heroTitle: "Official Scout documentation in one place",
     heroDesc:
-      "Manuals, 220 FAES cards, 82 FES specialties, RECME templates, bylaws and active national bulletins with exact citations for every Scout section and adults.",
-    heroCta: "Ask now",
-    searchKicker: "SEARCH",
-    searchTitle: "What do you want to discover today?",
-    searchNote: "Type your question or tap a chip to see the answer and official source.",
-    searchPlaceholder: "Ask anything... e.g. Grupo Scout, SISAS, CNRC, P9.2",
+      "Manuals, 220 FAES cards, 82 FES specialties, RECME templates, bylaws and active bulletins with exact citations across all sections and adults.",
+    heroCta: "Search",
+    searchKicker: "Search",
+    searchTitle: "Search Scout documents and topics",
+    searchNote: "Search by topic, code or frequent question to view the answer and official source.",
+    searchPlaceholder: "Search by topic, code or form... e.g. Grupo Scout, SISAS, CNRC, P9.2",
     searchBtn: "Search",
     randomBtn: "Random questions",
     settingsKicker: "Local preferences and updates",
     settingsTitle: "BiblioTech Scout Settings",
-    settingsTabs: ["Appearance & Sound", "App & Offline Mode", "My Data & Saved", "Updates & Changelog"],
+    settingsTabs: ["Appearance & Sound", "App & Offline Mode", "Saved Data", "Updates & Changelog"],
     visualHeading: "Visual Mode",
     modeLiteTitle: "Lite Mode",
     modeFullTitle: "Standard Mode",
     soundLabel: "Interactive sound effects",
-    soundSub: "Soft tactile chimes when tapping controls, flipping PDF pages or getting search answers (local Web Audio).",
+    soundSub: "Subtle tactile chimes when tapping controls, flipping PDF pages or receiving answers.",
     testSoundBtn: "Test",
     contrastLabel: "High Contrast Mode",
     contrastSub: "Stronger borders, high-visibility links and sharper text for low vision or outdoor sunlight.",
@@ -14507,11 +14328,11 @@ const BT_UI_I18N = {
     ansSpeak: "Listen",
     ansShare: "Share link",
     ansPrint: "Print / PDF",
-    wizTitle: "Quick Procedure Wizard (3 Clicks)",
-    wizSub: "Pick your Scout section and procedure goal to get the exact official files and one-click editable templates.",
+    wizTitle: "Procedure assistant",
+    wizSub: "Select a section and required procedure to view the matching official files.",
     wizReset: "Reset selection",
-    progTitle: "Section Progression & Terminal Badge Checklist",
-    progSub: "Track your milestones, log dates and send them in 1 click to the official P9.1–P9.4 application form.",
+    progTitle: "Progression by section",
+    progSub: "Local log of milestones and dates to prepare the terminal badge application.",
     progReset: "Reset section",
     sigTitle: "Optional document signature",
     sigModes: ["Leave blank", "Draw signature", "Upload image"],
@@ -14520,18 +14341,18 @@ const BT_UI_I18N = {
     sigUploadHint: "Choose PNG, JPG or WEBP (light background becomes transparent):",
     sigClear: "Clear stroke",
     sigApply: "Apply signature",
-    sfApplyProfile: "Fill with Local Profile",
+    sfApplyProfile: "Fill with saved data",
     sfSaveDraft: "Save draft",
     sfReset: "Clear fields",
     sfDownloadPdf: "Download Official PDF (.pdf)",
     sfDownloadPng: "Download Image (.png)",
     sfPrint: "Print",
-    sfPreviewBar: "Official base document filled with your data",
+    sfPreviewBar: "Official base document preview",
     btnQrProfile: "Share via QR",
-    btnSettingsQr: "Profile QR",
-    qrModalKicker: "100% offline transfer",
-    qrModalTitle: "Your Local Profile QR Code",
-    qrModalDesc: "Scan with another device's camera to import your name, CUM, Group, Province, emergency contact and Scouter completely offline.",
+    btnSettingsQr: "Data QR",
+    qrModalKicker: "Offline transfer",
+    qrModalTitle: "Saved Data QR Code",
+    qrModalDesc: "Scan with another device's camera to import name, CUM, Group, Province, emergency contact and Scouter completely offline.",
     qrCopyBtn: "Copy link"
   }
 };
@@ -14553,11 +14374,13 @@ function applyUiLanguage(lang = "es", persist = true) {
   };
 
   setText('.desktop-quick-nav [data-bt-go-view="inicio"]', dict.navHome);
-  setText('.desktop-quick-nav [data-bt-go-view="biblioteca"]', dict.navLibrary);
   setText('.desktop-quick-nav [data-bt-go-view="guia"]', dict.navGuide);
+  setText('.desktop-quick-nav [data-bt-go-view="biblioteca"]', dict.navLibrary);
+  setText('.desktop-quick-nav [data-bt-go-view="ejes"]', dict.navAxes);
   setText('.desktop-quick-nav [data-bt-go-view="skills"]', dict.navSkills);
   setText('.desktop-quick-nav [data-bt-go-view="formatos"]', dict.navEditor);
-  setText('.desktop-quick-nav [data-bt-go-view="comunidad"]', dict.navCommunity);
+  setText('.desktop-quick-nav [data-bt-go-view="agentes"]', dict.navAgents);
+  setText('.desktop-quick-nav [data-bt-go-view="fogata"]', dict.navForum);
   setText('#navegacion-principal [data-bt-go-view="descarga"]', dict.navApp);
   setText('#navegacion-principal [data-bt-go-view="acerca"]', dict.navAbout);
 
@@ -15434,7 +15257,7 @@ function setupPjosAxesHub() {
   const PJOS_AXES_DATA = {
     salud: {
       title: "Salud y Bienestar",
-      kicker: "EJE TEMÁTICO 01 · SALUD FÍSICA, EMOCIONAL Y ENTORNOS SEGUROS",
+      kicker: "Eje 01 · Salud física, emocional y entornos seguros",
       img: "img/adc/salud.png",
       colorClass: "is-salud",
       libFilter: "salud",
@@ -15463,7 +15286,7 @@ function setupPjosAxesHub() {
     },
     habilidades: {
       title: "Habilidades para la Vida",
-      kicker: "EJE TEMÁTICO 02 · AUTONOMÍA, TÉCNICA SCOUT Y PROYECTOS SMART",
+      kicker: "Eje 02 · Autonomía, técnica Scout y proyectos SMART",
       img: "img/adc/habilidades.png",
       colorClass: "is-habilidades",
       libFilter: "habilidades",
@@ -15492,7 +15315,7 @@ function setupPjosAxesHub() {
     },
     ambiente: {
       title: "Medio Ambiente y Sustentabilidad",
-      kicker: "EJE TEMÁTICO 03 · ACCIÓN CLIMÁTICA Y TRIBU DE LA TIERRA",
+      kicker: "Eje 03 · Acción climática y Tribu de la Tierra",
       img: "img/adc/sustentabilidad.png",
       colorClass: "is-ambiente",
       libFilter: "ambiente",
@@ -15521,7 +15344,7 @@ function setupPjosAxesHub() {
     },
     paz: {
       title: "Paz y Participación Comunitaria",
-      kicker: "EJE TEMÁTICO 04 · CULTURA DE PAZ, INCLUSIÓN Y SERVICIO",
+      kicker: "Eje 04 · Cultura de paz, inclusión y servicio",
       img: "img/adc/paz.png",
       colorClass: "is-paz",
       libFilter: "paz",
@@ -15588,7 +15411,7 @@ function setupPjosAxesHub() {
     axisDetailEl.innerHTML = `
       <div class="bt-axis-detail-top">
         <div class="bt-axis-detail-head">
-          <img src="${escapeHtml(info.img)}" alt="" class="bt-axis-detail-logo" loading="lazy" decoding="async" />
+          <img src="${escapeHtml(info.img)}" alt="" width="52" height="52" class="bt-axis-detail-logo" loading="lazy" decoding="async" />
           <div>
             <span class="bt-wizard-kicker">${escapeHtml(info.kicker)}</span>
             <h3>${escapeHtml(info.title)}</h3>
@@ -17417,26 +17240,29 @@ function setupScoutSkillsHub() {
   renderCipher();
 
   // --------------------------------------------------------------------------
-  // 2. NUDOS Y AMARRES SVG 3D FIELES A LA CABUYERÍA SCOUT (viewBox 280x150)
+  // 2. NUDOS Y AMARRES SVG CON CAPAS DE CRUCE REALES (viewBox 280x150)
   // --------------------------------------------------------------------------
-  const rope = (d, col, w = 8) =>
-    `<path d="${d}" stroke="var(--bt-stage-bg, #ffffff)" stroke-width="${w + 5.2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="${d}" stroke="rgba(255,255,255,0.32)" stroke-width="${Math.max(1.8, w - 5)}" stroke-dasharray="2.2 6" fill="none" stroke-linecap="round"/>`;
+  const ROPE_A = "#8b5cf6";
+  const ROPE_B = "#f59e0b";
 
-  const arrowPath = (d, col = "#38bdf8") =>
+  const strand = (d, col, w = 8.2) =>
+    `<path d="${d}" stroke="var(--bt-stage-bg, #eef2f7)" stroke-width="${w + 5.6}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="${d}" stroke="rgba(15,23,42,0.52)" stroke-width="${w + 1.8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="${d}" stroke="rgba(255,255,255,0.34)" stroke-width="${Math.max(1.6, w - 5.2)}" stroke-dasharray="2.5 5.5" fill="none" stroke-linecap="round"/>`;
+
+  const over = (d, col, w = 8.2) => strand(d, col, w);
+
+  const arrowPath = (d, col = "#0ea5e9") =>
     `<path d="${d}" stroke="${col}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#btKnotArrow)"/>`;
 
   const timber = (x1, y1, x2, y2, w = 20) =>
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6c2e0c" stroke-width="${w}" stroke-linecap="round"/>` +
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#a1551c" stroke-width="${w - 4}" stroke-linecap="round"/>` +
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c27834" stroke-opacity="0.45" stroke-width="${Math.max(2, w - 11)}" stroke-linecap="round"/>`;
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#451a03" stroke-width="${w + 2.2}" stroke-linecap="round"/>` +
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9a4e1a" stroke-width="${w - 2}" stroke-linecap="round"/>` +
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d98a43" stroke-opacity="0.45" stroke-width="${Math.max(2, w - 10)}" stroke-linecap="round"/>`;
 
   const labelTag = (x, y, txt) =>
-    `<text x="${x}" y="${y}" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor" opacity="0.82">${txt}</text>`;
-
-  const ROPE_A = "#7c3aed";
-  const ROPE_B = "#f59e0b";
+    `<text x="${x}" y="${y}" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" opacity="0.82">${txt}</text>`;
 
   const KNOTS_DATA = [
     {
@@ -17444,34 +17270,36 @@ function setupScoutSkillsHub() {
       name: "Nudo Rizo (Llano)",
       cat: "unir",
       catLabel: "Unir",
-      use: "Unir dos cabos del mismo grosor y material; queda plano y se desata fácil.",
+      use: "Unir dos cabos del mismo grosor; queda plano y es fácil de desatar.",
       steps: [
         {
-          tip: "Cruza el cabo derecho (dorado) por encima del izquierdo (morado) y mételo por debajo para el primer medio nudo.",
+          tip: "Cruza el cabo derecho (dorado) por encima del izquierdo (morado) y mételo por debajo.",
           svg:
-            rope("M26 50 C76 50 96 100 132 100 C166 100 184 52 246 52", ROPE_A) +
-            rope("M254 100 C200 100 182 52 134 52 C98 52 80 100 32 100", ROPE_B) +
-            arrowPath("M188 36 C168 24 146 24 128 38", ROPE_B) +
-            labelTag(46, 36, "Izq.") +
-            labelTag(234, 118, "Der.")
+            strand("M 30 106 C 84 106, 114 82, 142 70 C 176 56, 208 42, 246 42", ROPE_A) +
+            strand("M 250 106 C 202 106, 182 80, 158 60 C 142 46, 118 52, 122 76 C 126 98, 92 42, 42 42", ROPE_B) +
+            over("M 96 88 C 112 80, 126 74, 138 69", ROPE_A) +
+            arrowPath("M 176 46 C 154 28, 132 32, 116 52") +
+            labelTag(44, 28, "Der. arriba") +
+            labelTag(236, 124, "Der. firme")
         },
         {
-          tip: "Ahora cruza el chicote izquierdo (dorado arriba) por encima del derecho y pásalo hacia arriba por el bucle.",
+          tip: "Ahora cruza el chicote izquierdo (dorado arriba) por encima del derecho y pásalo por el bucle.",
           svg:
-            rope("M26 102 C78 102 98 52 136 52 C172 52 190 98 250 98", ROPE_B) +
-            rope("M250 48 C196 48 176 96 136 96 C100 96 76 48 26 48", ROPE_A) +
-            rope("M108 42 C132 62 150 62 172 42", ROPE_B, 7.5) +
-            arrowPath("M140 24 C140 34 140 52 140 66", "#38bdf8")
+            strand("M 30 106 C 84 106, 108 88, 132 82 C 156 76, 184 96, 206 58", ROPE_A) +
+            strand("M 250 106 C 198 106, 174 88, 148 82 C 122 76, 98 94, 76 58", ROPE_B) +
+            strand("M 206 58 C 186 34, 132 36, 118 62", ROPE_A) +
+            over("M 76 58 C 96 34, 152 36, 168 62", ROPE_B) +
+            arrowPath("M 164 68 C 152 82, 136 82, 126 68")
         },
         {
-          tip: "Jala parejo: cada seno abraza al otro en espejo y las puntas salen paralelas a su propio firme.",
+          tip: "Tensa parejo: ambos senos quedan planos en espejo y cada punta sale paralela a su firme.",
           svg:
-            rope("M256 64 H150", ROPE_B) +
-            rope("M150 86 H256", ROPE_B) +
-            rope("M24 46 H154 C188 46 188 104 154 104 H24", ROPE_A) +
-            rope("M152 64 C132 64 134 34 114 34 C94 34 94 116 114 116 C134 116 132 86 152 86", ROPE_B) +
-            labelTag(56, 32, "Firme + punta") +
-            labelTag(224, 32, "Firme + punta")
+            strand("M 24 54 H 146 C 178 54, 178 96, 146 96 H 24", ROPE_A) +
+            strand("M 256 54 H 134 C 102 54, 102 96, 134 96 H 256", ROPE_B) +
+            over("M 92 54 H 132", ROPE_A) +
+            over("M 92 96 H 132", ROPE_A) +
+            labelTag(56, 36, "Firme + punta") +
+            labelTag(224, 36, "Firme + punta")
         }
       ]
     },
@@ -17480,36 +17308,36 @@ function setupScoutSkillsHub() {
       name: "Vuelta de Escota",
       cat: "unir",
       catLabel: "Unir",
-      use: "Unir dos cuerdas de diferente grosor o cuerdas húmedas que van a soportar tensión.",
+      use: "Unir dos cabos de diferente grosor o cuerdas húmedas que trabajan bajo tensión.",
       steps: [
         {
-          tip: "Haz un seno en U con la cuerda más gruesa (morada) y sube la punta delgada (dorada) desde abajo por dentro del seno.",
+          tip: "Forma un seno en U con la cuerda gruesa (morada) y sube la punta delgada por dentro del ojo.",
           svg:
-            rope("M150 132 C150 112 150 88 150 72", ROPE_B, 6) +
-            rope("M26 46 H154 C194 46 194 104 154 104 H26", ROPE_A, 10) +
-            arrowPath("M150 66 L132 34", ROPE_B) +
-            labelTag(72, 32, "Cabo grueso") +
-            labelTag(196, 134, "Cabo delgado")
+            strand("M 258 118 C 206 118, 166 106, 152 96 C 148 84, 148 76, 148 68", ROPE_B, 6.2) +
+            strand("M 22 50 H 152 C 188 50, 188 100, 152 100 H 74", ROPE_A, 10.5) +
+            over("M 148 92 V 68", ROPE_B, 6.2) +
+            arrowPath("M 148 62 C 146 42, 130 32, 114 38") +
+            labelTag(70, 32, "Cabo grueso") +
+            labelTag(212, 134, "Cabo delgado")
         },
         {
-          tip: "Rodea por completo las dos ramas de la U (por arriba y por detrás hacia abajo).",
+          tip: "Cruza sobre la rama superior, rodea por detrás ambas patas de la U y vuelve por debajo.",
           svg:
-            rope("M148 134 V74", ROPE_B, 6) +
-            rope("M110 38 C98 58 98 94 112 114", ROPE_B, 6) +
-            rope("M26 46 H154 C194 46 194 104 154 104 H26", ROPE_A, 10) +
-            rope("M148 74 C144 40 122 26 110 38", ROPE_B, 6) +
-            arrowPath("M114 118 L156 96", ROPE_B)
+            strand("M 258 118 C 206 118, 166 106, 154 96", ROPE_B, 6.2) +
+            strand("M 122 44 C 102 44, 102 108, 122 114", ROPE_B, 6.2) +
+            strand("M 22 50 H 152 C 188 50, 188 100, 152 100 H 74", ROPE_A, 10.5) +
+            over("M 154 96 C 148 72, 138 44, 122 44", ROPE_B, 6.2) +
+            arrowPath("M 126 116 C 146 112, 150 92, 134 78")
         },
         {
-          tip: "Mete el chicote delgado por debajo de su propio cuerpo frente a la U y tensa ambos firmes.",
+          tip: "Pasa la punta delgada por debajo de su propio cuerpo dentro de la U y tensa en sentidos opuestos.",
           svg:
-            rope("M148 136 V74", ROPE_B, 6) +
-            rope("M110 38 C96 58 96 92 110 114", ROPE_B, 6) +
-            rope("M24 46 H154 C196 46 196 104 154 104 H24", ROPE_A, 10) +
-            rope("M148 74 C144 40 122 26 110 38", ROPE_B, 6) +
-            rope("M110 114 C122 122 138 112 140 88", ROPE_B, 6) +
-            rope("M148 74 V136", ROPE_B, 6) +
-            rope("M140 88 C134 74 96 74 58 75", ROPE_B, 6)
+            strand("M 256 112 C 204 112, 166 104, 154 96", ROPE_B, 6.2) +
+            strand("M 122 44 C 102 44, 102 108, 122 112", ROPE_B, 6.2) +
+            strand("M 22 50 H 152 C 188 50, 188 100, 152 100 H 74", ROPE_A, 10.5) +
+            over("M 122 112 C 136 112, 142 96, 146 78 C 132 76, 98 76, 72 76", ROPE_B, 6.2) +
+            over("M 154 96 C 148 72, 138 44, 122 44", ROPE_B, 6.2) +
+            labelTag(56, 32, "Traba bajo su cuerpo")
         }
       ]
     },
@@ -17518,31 +17346,37 @@ function setupScoutSkillsHub() {
       name: "Nudo Pescador",
       cat: "unir",
       catLabel: "Unir",
-      use: "Unir cabos resbaladizos o delgados con dos nudos simples corredizos que chocan entre sí.",
+      use: "Unir líneas resbaladizas o sintéticas mediante dos nudos simples corredizos.",
       steps: [
         {
-          tip: "Superpone ambas puntas en sentidos opuestos paralelas entre sí.",
+          tip: "Coloca ambos extremos paralelos apuntando en direcciones contrarias.",
           svg:
-            rope("M22 54 H216", ROPE_A) +
-            rope("M64 96 H258", ROPE_B) +
-            arrowPath("M82 114 L58 74", ROPE_B) +
-            arrowPath("M198 36 L222 76", ROPE_A)
+            strand("M 20 56 H 208", ROPE_A) +
+            strand("M 260 94 H 72", ROPE_B) +
+            arrowPath("M 206 56 C 216 96, 178 112, 174 72") +
+            arrowPath("M 74 94 C 64 54, 102 38, 106 78")
         },
         {
-          tip: "Con cada punta ata un nudo simple (medio nudo) abrazando el cuerpo largo de la otra cuerda.",
+          tip: "Con cada chicote haz un nudo simple alrededor del cuerpo largo de la otra cuerda.",
           svg:
-            rope("M20 56 H224", ROPE_A) +
-            rope("M56 94 H260", ROPE_B) +
-            rope("M100 38 C80 38 76 112 96 112 C110 112 114 48 96 42", ROPE_B, 6.5) +
-            rope("M184 112 C204 112 208 38 188 38 C174 38 170 102 188 108", ROPE_A, 6.5)
+            strand("M 90 38 C 76 38, 76 92, 92 92", ROPE_B, 6.8) +
+            strand("M 190 112 C 204 112, 204 58, 188 58", ROPE_A, 6.8) +
+            strand("M 18 64 H 214", ROPE_A, 7.6) +
+            strand("M 262 86 H 112", ROPE_B, 7.6) +
+            strand("M 92 92 C 102 92, 106 72, 68 78", ROPE_B, 6.8) +
+            over("M 114 86 C 104 86, 104 42, 90 38", ROPE_B, 6.8) +
+            strand("M 188 58 C 178 58, 174 78, 212 72", ROPE_A, 6.8) +
+            over("M 166 64 C 176 64, 176 108, 190 112", ROPE_A, 6.8)
         },
         {
-          tip: "Jala ambos firmes hacia los lados hasta que los dos nudos simples queden juntos y bloqueados en el centro.",
+          tip: "Jala ambos firmes hacia afuera hasta que los dos topes se junten y queden bloqueados.",
           svg:
-            rope("M18 75 H150", ROPE_A) +
-            rope("M130 75 H262", ROPE_B) +
-            rope("M126 44 C108 44 106 106 124 106 C138 106 138 56 120 48", ROPE_B, 7) +
-            rope("M154 106 C172 106 174 44 156 44 C142 44 142 94 160 102", ROPE_A, 7) +
+            strand("M 122 46 C 110 46, 110 104, 124 104", ROPE_B, 7) +
+            strand("M 158 46 C 170 46, 170 104, 156 104", ROPE_A, 7) +
+            strand("M 18 75 H 164", ROPE_A, 7.6) +
+            strand("M 116 75 H 262", ROPE_B, 7.6) +
+            over("M 134 46 C 122 46, 120 104, 130 104", ROPE_B, 7) +
+            over("M 146 46 C 158 46, 160 104, 150 104", ROPE_A, 7) +
             labelTag(140, 26, "Se juntan al tensar")
         }
       ]
@@ -17552,37 +17386,33 @@ function setupScoutSkillsHub() {
       name: "Ballestrinque",
       cat: "anclar",
       catLabel: "Anclar",
-      use: "Anclar rápidamente a un bordón o tronco y para iniciar y cerrar casi todos los amarres.",
+      use: "Anclar una cuerda a un poste o bordón e iniciar y cerrar amarres.",
       steps: [
         {
-          tip: "Da una vuelta al poste con el firme abajo, subiendo por detrás y cruzando en diagonal por encima hacia la derecha.",
+          tip: "Rodea el tronco con la primera vuelta y cruza en diagonal por encima hacia la derecha.",
           svg:
-            rope("M116 54 V98", ROPE_A) +
-            timber(26, 76, 254, 76, 24) +
-            rope("M82 132 L116 98", ROPE_A) +
-            rope("M104 98 L174 52", ROPE_A) +
-            arrowPath("M176 48 C194 60 194 94 176 106", "#38bdf8")
+            timber(22, 75, 258, 75, 26) +
+            strand("M 68 132 C 88 112, 102 96, 108 61", ROPE_A) +
+            over("M 122 88 L 166 61", ROPE_A) +
+            arrowPath("M 168 56 C 186 64, 186 90, 168 100")
         },
         {
-          tip: "Rodea el tronco por detrás con la segunda vuelta paralela y pasa el chicote por el frente rumbo al puente diagonal.",
+          tip: "Da la segunda vuelta por detrás del tronco hasta salir por abajo hacia el cruce central.",
           svg:
-            rope("M112 52 V98", ROPE_A) +
-            rope("M174 52 V98", ROPE_A) +
-            timber(26, 76, 254, 76, 24) +
-            rope("M82 132 L112 98", ROPE_A) +
-            rope("M102 98 L174 52", ROPE_A) +
-            arrowPath("M172 110 C154 100 144 88 136 74", ROPE_B)
+            timber(22, 75, 258, 75, 26) +
+            strand("M 68 132 C 88 112, 102 96, 108 61", ROPE_A) +
+            over("M 122 88 L 166 61", ROPE_A) +
+            strand("M 176 88 V 98", ROPE_B) +
+            arrowPath("M 176 98 C 158 92, 146 78, 134 52")
         },
         {
-          tip: "Mete la punta por debajo del puente diagonal central y azoca jalando ambos extremos en sentido contrario.",
+          tip: "Mete la punta por debajo del cruce diagonal central y azoca jalando ambos extremos.",
           svg:
-            rope("M110 52 L118 98", ROPE_A) +
-            rope("M174 52 V98", ROPE_A) +
-            rope("M174 98 C162 88 144 74 142 22", ROPE_B) +
-            timber(26, 76, 254, 76, 24) +
-            rope("M78 130 L110 96", ROPE_A) +
-            rope("M100 96 L176 54", ROPE_A) +
-            labelTag(140, 128, "Dos vueltas paralelas + puente encima")
+            timber(22, 75, 258, 75, 26) +
+            strand("M 176 88 L 130 22", ROPE_B) +
+            over("M 68 132 C 88 112, 102 96, 108 61", ROPE_A) +
+            over("M 120 89 L 166 61", ROPE_A) +
+            labelTag(140, 130, "Punta trabada bajo el puente")
         }
       ]
     },
@@ -17591,32 +17421,36 @@ function setupScoutSkillsHub() {
       name: "As de Guía",
       cat: "tensar",
       catLabel: "Tensar",
-      use: "Formar una gaza fija muy resistente (rescate o sujeción) que nunca se ahorca ni se corre.",
+      use: "Gaza fija de gran resistencia que no se ahorca ni se corre bajo carga.",
       steps: [
         {
-          tip: "Forma un pequeño aro («el pozo») en el firme dejando que la curva superior pase por encima del tramo izquierdo.",
+          tip: "Forma un pequeño aro («el pozo») dejando que su parte superior pase sobre el firme.",
           svg:
-            rope("M24 76 H112", ROPE_A) +
-            rope("M112 76 C136 76 138 38 112 38 C88 38 88 76 116 76", ROPE_A) +
-            rope("M116 76 C158 76 184 114 234 114", ROPE_B) +
-            labelTag(60, 60, "El árbol (firme)") +
-            labelTag(114, 24, "El pozo") +
-            labelTag(224, 134, "La serpiente")
+            strand("M 20 76 H 98 C 118 76, 118 42, 96 42", ROPE_A) +
+            over("M 96 42 C 74 42, 74 76, 106 76", ROPE_A) +
+            strand("M 106 76 C 144 76, 168 118, 224 114", ROPE_B) +
+            labelTag(50, 58, "El árbol") +
+            labelTag(96, 26, "El pozo") +
+            labelTag(216, 132, "La serpiente")
         },
         {
-          tip: "Sube la punta («la serpiente») por dentro del pozo, rodea por detrás al firme y vuelve a bajar por el mismo pozo.",
+          tip: "La punta («serpiente») sube por el pozo, rodea por detrás al firme y regresa al pozo.",
           svg:
-            rope("M24 76 H96", ROPE_A) +
-            rope("M116 76 C138 76 138 40 114 40 C94 40 94 76 122 76 C192 76 238 118 202 126 C174 132 146 100 120 62", ROPE_A) +
-            rope("M120 62 C110 42 74 42 74 76 C74 104 108 104 118 78", ROPE_B, 7) +
-            arrowPath("M122 86 L146 106", ROPE_B)
+            strand("M 100 66 C 98 46, 62 46, 62 76 C 62 104, 94 104, 98 76", ROPE_B, 7) +
+            strand("M 20 76 H 98 C 118 76, 118 42, 96 42 C 78 42, 76 74, 108 76 C 154 78, 198 116, 224 114", ROPE_A) +
+            over("M 102 64 C 98 46, 68 48, 62 60", ROPE_B, 7) +
+            over("M 20 76 H 90", ROPE_A) +
+            arrowPath("M 66 96 C 84 100, 94 84, 96 68")
         },
         {
-          tip: "Sujeta punta y brazo derecho juntos y jala el firme izquierdo hasta apretar el cuello de la gaza fija.",
+          tip: "Sujeta punta y brazo derecho juntos mientras jalas el firme izquierdo para ajustar el cuello.",
           svg:
-            rope("M126 30 C248 30 248 122 126 122", ROPE_A) +
-            rope("M24 76 H128 C148 76 148 40 126 40 C106 40 106 112 128 112 H174", ROPE_B) +
-            rope("M126 30 C106 30 98 58 104 76", ROPE_A) +
+            strand("M 122 50 C 112 42, 72 44, 72 76 C 72 108, 112 110, 122 98", ROPE_B, 7) +
+            strand("M 122 98 C 136 98, 146 108, 166 112", ROPE_B, 7) +
+            strand("M 20 76 H 104 C 104 46, 136 46, 136 106 H 214 C 254 106, 254 42, 214 42 H 150 C 134 42, 126 50, 120 56", ROPE_A) +
+            over("M 20 76 H 98", ROPE_A) +
+            over("M 118 54 C 102 46, 72 48, 72 68", ROPE_B, 7) +
+            over("M 108 106 H 150", ROPE_A) +
             labelTag(214, 78, "Gaza fija")
         }
       ]
@@ -17626,31 +17460,40 @@ function setupScoutSkillsHub() {
       name: "Nudo Margarita",
       cat: "tensar",
       catLabel: "Tensar",
-      use: "Acortar temporalmente una cuerda tensa sin cortarla o proteger una zona desgastada.",
+      use: "Acortar una cuerda tensa sin cortarla o aislar un tramo desgastado en el centro.",
       steps: [
         {
-          tip: "Pliega la cuerda en tres tramos paralelos en forma de «S» alargada formando dos orejas.",
+          tip: "Pliega la cuerda en tres tramos paralelos formando dos orejas en forma de «S».",
           svg:
-            rope("M20 46 H204 C228 46 228 75 204 75 H76 C52 75 52 104 76 104 H260", ROPE_A) +
-            labelTag(46, 80, "Oreja") +
-            labelTag(234, 64, "Oreja")
+            strand("M 20 46 H 198 C 228 46, 228 75, 198 75 H 82 C 52 75, 52 104, 82 104 H 260", ROPE_A) +
+            labelTag(46, 90, "Oreja") +
+            labelTag(234, 62, "Oreja")
         },
         {
-          tip: "Con cada extremo largo forma un cote (medio nudo abierto) y mételo abrazando cada oreja sin soltar la S.",
+          tip: "Forma un cote con cada extremo y deslízalo abrazando la oreja correspondiente sin soltar la S.",
           svg:
-            rope("M76 48 H200 C226 48 226 75 200 75 H80 C54 75 54 102 80 102 H202", ROPE_A) +
-            rope("M20 75 H62 C78 75 84 30 70 30 C56 30 56 120 70 120 C84 120 84 82 76 75", ROPE_B, 7) +
-            rope("M260 75 H218 C202 75 196 30 210 30 C224 30 224 120 210 120 C196 120 196 82 204 75", ROPE_B, 7) +
-            arrowPath("M48 36 L68 50", ROPE_B) +
-            arrowPath("M232 36 L212 50", ROPE_B)
+            strand("M 58 34 C 46 34, 46 116, 62 116", ROPE_B, 7) +
+            strand("M 222 116 C 234 116, 234 34, 218 34", ROPE_B, 7) +
+            strand("M 82 50 H 198 M 82 75 H 198 M 82 100 H 198", ROPE_A, 7) +
+            strand("M 82 50 C 44 50, 44 75, 82 75", ROPE_A, 7) +
+            strand("M 198 75 C 236 75, 236 100, 198 100", ROPE_A, 7) +
+            over("M 20 75 H 46 C 62 75, 72 34, 58 34", ROPE_B, 7) +
+            over("M 260 75 H 234 C 218 75, 208 116, 222 116", ROPE_B, 7) +
+            arrowPath("M 42 28 L 62 46") +
+            arrowPath("M 238 122 L 218 104")
         },
         {
-          tip: "Mantén tensión en ambos firmes: los cotes del propio cabo aprietan las dos orejas y el centro queda acortado.",
+          tip: "Mantén la tensión continua: los dos cotes traban ambas orejas y acortan el centro.",
           svg:
-            rope("M90 50 H190 M90 75 H190 M90 100 H190", ROPE_A, 7) +
-            rope("M22 75 H60 C82 75 88 34 74 34 C60 34 60 116 74 116 C88 116 86 80 90 100", ROPE_A) +
-            rope("M258 75 H220 C198 75 192 34 206 34 C220 34 220 116 206 116 C192 116 194 80 190 50", ROPE_A) +
-            rope("M62 75 C42 75 42 50 74 50 H90 M218 75 C238 75 238 100 206 100 H190", ROPE_A)
+            strand("M 66 36 C 56 36, 56 106, 82 100", ROPE_A, 7) +
+            strand("M 214 114 C 224 114, 224 44, 198 50", ROPE_A, 7) +
+            strand("M 82 50 H 198 M 82 75 H 198 M 82 100 H 198", ROPE_A, 7) +
+            strand("M 82 75 C 40 75, 40 50, 82 50", ROPE_A, 7) +
+            strand("M 198 75 C 240 75, 240 100, 198 100", ROPE_A, 7) +
+            over("M 20 75 H 50 C 66 75, 74 36, 66 36", ROPE_A, 7) +
+            over("M 260 75 H 230 C 214 75, 206 114, 214 114", ROPE_A, 7) +
+            over("M 56 54 C 42 58, 42 68, 56 72", ROPE_A, 7) +
+            over("M 224 78 C 238 82, 238 92, 224 96", ROPE_A, 7)
         }
       ]
     },
@@ -17659,33 +17502,42 @@ function setupScoutSkillsHub() {
       name: "Tensor de Viento",
       cat: "tensar",
       catLabel: "Tensar",
-      use: "Ajustar la tensión de los vientos de la casa de campaña deslizándolo sin desatar.",
+      use: "Ajustar la tensión de los vientos de campaña deslizándolo sobre el firme.",
       steps: [
         {
-          tip: "Rodea la estaca y regresa paralelo por debajo del cabo principal tenso.",
+          tip: "Rodea la estaca y regresa en paralelo por debajo del cabo principal tenso.",
           svg:
-            timber(226, 36, 240, 126, 14) +
-            rope("M20 56 H226 C250 56 250 96 226 96 H94", ROPE_A) +
-            arrowPath("M94 96 L94 42", ROPE_B)
+            timber(228, 30, 242, 126, 14) +
+            strand("M 20 54 H 232 C 254 54, 254 94, 232 94", ROPE_A) +
+            strand("M 232 94 H 108", ROPE_B, 7) +
+            arrowPath("M 108 94 C 98 74, 98 46, 114 38")
         },
         {
-          tip: "Da dos vueltas cerradas alrededor del cabo principal regresando dentro de la gaza hacia la casa de campaña.",
+          tip: "Da dos vueltas cerradas sobre el cabo principal hacia adentro de la gaza.",
           svg:
-            timber(226, 36, 240, 126, 14) +
-            rope("M20 56 H226 C250 56 250 96 226 96 H124", ROPE_A) +
-            rope("M126 42 C140 42 140 96 126 96", ROPE_B, 7) +
-            rope("M106 42 C120 42 120 96 106 96", ROPE_B, 7) +
-            arrowPath("M102 44 L76 44", ROPE_B)
+            timber(228, 30, 242, 126, 14) +
+            strand("M 148 94 C 154 74, 152 40, 140 40", ROPE_B, 7) +
+            strand("M 134 94 C 138 74, 134 40, 122 40", ROPE_B, 7) +
+            strand("M 20 54 H 232 C 254 54, 254 94, 232 94 H 148", ROPE_A) +
+            over("M 140 40 C 130 40, 130 94, 134 94", ROPE_B, 7) +
+            over("M 122 40 C 112 40, 112 94, 102 94", ROPE_B, 7) +
+            strand("M 102 94 H 88", ROPE_B, 7) +
+            arrowPath("M 86 92 C 74 70, 74 44, 88 38")
         },
         {
           tip: "Saca la punta hacia la izquierda por fuera de las dos vueltas y cierra con un cote bloqueador.",
           svg:
-            timber(226, 36, 240, 126, 14) +
-            rope("M20 58 H226 C250 58 250 96 226 96 H138", ROPE_A) +
-            rope("M134 44 C146 44 146 98 134 98", ROPE_B, 7) +
-            rope("M116 44 C128 44 128 98 116 98", ROPE_B, 7) +
-            rope("M84 44 C98 44 98 98 84 98 L64 82", ROPE_B, 7) +
-            labelTag(110, 126, "2 vueltas dentro + 1 cote fuera")
+            timber(228, 30, 242, 126, 14) +
+            strand("M 148 94 C 154 74, 152 40, 140 40", ROPE_B, 7) +
+            strand("M 134 94 C 138 74, 134 40, 122 40", ROPE_B, 7) +
+            strand("M 86 94 C 92 74, 88 40, 76 40", ROPE_B, 7) +
+            strand("M 88 86 L 56 114", ROPE_B, 7) +
+            strand("M 20 54 H 232 C 254 54, 254 94, 232 94 H 148", ROPE_A) +
+            over("M 140 40 C 130 40, 130 94, 134 94", ROPE_B, 7) +
+            over("M 122 40 C 112 40, 112 94, 102 94", ROPE_B, 7) +
+            strand("M 102 94 H 86", ROPE_B, 7) +
+            over("M 76 40 C 66 40, 66 86, 86 86", ROPE_B, 7) +
+            labelTag(112, 130, "2 vueltas dentro + 1 cote fuera")
         }
       ]
     },
@@ -17694,35 +17546,51 @@ function setupScoutSkillsHub() {
       name: "Amarre Cuadrado",
       cat: "amarre",
       catLabel: "Amarres",
-      use: "Unir dos troncos en cruz (90 grados) para soportar peso vertical en mesas y torres.",
+      use: "Unir dos troncos perpendiculares para soportar carga vertical en estructuras.",
       steps: [
         {
-          tip: "Inicia con un ballestrinque en el tronco vertical justo por debajo del cruce.",
+          tip: "Inicia con un ballestrinque firme en el tronco vertical por debajo del cruce.",
           svg:
             timber(140, 12, 140, 138, 22) +
-            timber(30, 64, 250, 64, 20) +
-            rope("M124 88 H156 M124 98 H156", ROPE_A, 6.5) +
-            rope("M124 88 L156 104", ROPE_B, 6) +
-            labelTag(200, 102, "Ballestrinque inicial")
+            timber(28, 68, 252, 68, 20) +
+            strand("M 124 100 H 156", ROPE_A, 6) +
+            strand("M 124 114 H 156", ROPE_A, 6) +
+            over("M 124 114 L 156 98", ROPE_B, 6) +
+            labelTag(204, 108, "Ballestrinque inicial")
         },
         {
-          tip: "Pasa por delante del horizontal, por detrás del vertical y repite 3 vueltas paralelas ordenadas.",
+          tip: "Alterna pasando por delante del horizontal y por detrás del vertical durante 3 vueltas parejas.",
           svg:
             timber(140, 12, 140, 138, 22) +
-            rope("M108 42 H172 M108 90 H172", ROPE_A, 6) +
-            timber(30, 64, 250, 64, 20) +
-            rope("M110 44 V88 M118 42 V90 M170 44 V88 M162 42 V90", ROPE_A, 5.5) +
-            labelTag(66, 114, "3 vueltas cuadradas")
+            strand("M 108 42 H 172", ROPE_A, 5.5) +
+            strand("M 108 50 H 172", ROPE_A, 5.5) +
+            strand("M 108 86 H 172", ROPE_A, 5.5) +
+            strand("M 108 94 H 172", ROPE_A, 5.5) +
+            timber(28, 68, 252, 68, 20) +
+            over("M 110 42 V 94", ROPE_A, 5.5) +
+            over("M 118 42 V 94", ROPE_A, 5.5) +
+            over("M 162 42 V 94", ROPE_A, 5.5) +
+            over("M 170 42 V 94", ROPE_A, 5.5) +
+            labelTag(66, 118, "3 vueltas alternadas")
         },
         {
-          tip: "Ahorca dando 2–3 vueltas firmes entre ambos troncos apretando las amarras y cierra con ballestrinque.",
+          tip: "Ahorca con 2 vueltas tensas entre ambos troncos comprimiendo el amarre y remata.",
           svg:
             timber(140, 12, 140, 138, 22) +
-            rope("M106 42 H174 M106 90 H174", ROPE_A, 5.5) +
-            timber(30, 64, 250, 64, 20) +
-            rope("M110 42 V90 M118 42 V90 M170 42 V90 M162 42 V90", ROPE_A, 5.5) +
-            rope("M124 44 L124 88 M156 44 L156 88", ROPE_B, 5.5) +
-            labelTag(206, 122, "Ahorcado en el centro")
+            strand("M 108 42 H 172", ROPE_A, 5.2) +
+            strand("M 108 50 H 172", ROPE_A, 5.2) +
+            strand("M 108 86 H 172", ROPE_A, 5.2) +
+            strand("M 108 94 H 172", ROPE_A, 5.2) +
+            strand("M 122 54 H 158", ROPE_B, 5.5) +
+            strand("M 122 82 H 158", ROPE_B, 5.5) +
+            timber(28, 68, 252, 68, 20) +
+            over("M 110 42 V 94", ROPE_A, 5.2) +
+            over("M 118 42 V 94", ROPE_A, 5.2) +
+            over("M 162 42 V 94", ROPE_A, 5.2) +
+            over("M 170 42 V 94", ROPE_A, 5.2) +
+            over("M 122 52 V 84", ROPE_B, 5.5) +
+            over("M 158 52 V 84", ROPE_B, 5.5) +
+            labelTag(206, 122, "Ahorcado entre troncos")
         }
       ]
     },
@@ -17731,33 +17599,42 @@ function setupScoutSkillsHub() {
       name: "Amarre Diagonal",
       cat: "amarre",
       catLabel: "Amarres",
-      use: "Unir dos troncos cruzados en X que trabajan bajo tensión y tienden a abrirse.",
+      use: "Juntar dos troncos cruzados en X que trabajan bajo tensión y tienden a separarse.",
       steps: [
         {
-          tip: "Inicia con un nudo leñador abrazando ambos troncos justo en la horqueta abierta de la X.",
+          tip: "Inicia con un nudo leñador abrazando ambos troncos justo en la horqueta de la X.",
           svg:
-            timber(48, 20, 232, 130, 20) +
-            timber(232, 20, 48, 130, 20) +
-            rope("M118 52 C140 36 140 114 118 98", ROPE_A, 6.5) +
-            rope("M120 62 L144 88", ROPE_B, 6) +
-            labelTag(206, 80, "Nudo leñador")
+            timber(46, 20, 234, 130, 20) +
+            timber(234, 20, 46, 130, 20) +
+            strand("M 114 54 C 138 38, 166 56, 156 88 C 146 112, 114 98, 122 68", ROPE_A, 6) +
+            over("M 120 66 L 148 92", ROPE_B, 5.8) +
+            labelTag(206, 76, "Nudo leñador")
         },
         {
-          tip: "Da 3 vueltas paralelas abrazando el eje vertical de la X y luego 3 vueltas por el eje horizontal.",
+          tip: "Da 3 vueltas paralelas abrazando el eje vertical de la X y luego 3 sobre el eje horizontal.",
           svg:
-            timber(48, 20, 232, 130, 20) +
-            timber(232, 20, 48, 130, 20) +
-            rope("M126 38 V112 M140 34 V116 M154 38 V112", ROPE_A, 5.5) +
-            rope("M96 68 H184 M96 82 H184", ROPE_A, 5.5)
+            timber(46, 20, 234, 130, 20) +
+            timber(234, 20, 46, 130, 20) +
+            strand("M 128 40 V 110", ROPE_A, 5.2) +
+            strand("M 140 36 V 114", ROPE_A, 5.2) +
+            strand("M 152 40 V 110", ROPE_A, 5.2) +
+            over("M 100 66 H 180", ROPE_A, 5.2) +
+            over("M 98 75 H 182", ROPE_A, 5.2) +
+            over("M 100 84 H 180", ROPE_A, 5.2)
         },
         {
-          tip: "Ahorca en círculo entre ambos troncos (2 vueltas apretadas) y remata con ballestrinque.",
+          tip: "Ahorca en círculo entre ambos troncos apretando fuerte y cierra con ballestrinque.",
           svg:
-            timber(48, 20, 232, 130, 20) +
-            timber(232, 20, 48, 130, 20) +
-            rope("M126 38 V112 M140 34 V116 M154 38 V112", ROPE_A, 5.2) +
-            rope("M98 68 H182 M98 82 H182", ROPE_A, 5.2) +
-            rope("M114 54 H166 V96 H114 Z", ROPE_B, 6)
+            timber(46, 20, 234, 130, 20) +
+            timber(234, 20, 46, 130, 20) +
+            strand("M 128 40 V 110", ROPE_A, 5) +
+            strand("M 140 36 V 114", ROPE_A, 5) +
+            strand("M 152 40 V 110", ROPE_A, 5) +
+            strand("M 100 66 H 180", ROPE_A, 5) +
+            strand("M 98 75 H 182", ROPE_A, 5) +
+            strand("M 100 84 H 180", ROPE_A, 5) +
+            over("M 114 54 C 114 42, 166 42, 166 54 V 96 C 166 108, 114 108, 114 96 Z", ROPE_B, 5.8) +
+            labelTag(140, 132, "Ahorcado perimetral")
         }
       ]
     },
@@ -17766,35 +17643,45 @@ function setupScoutSkillsHub() {
       name: "Amarre Trípode",
       cat: "amarre",
       catLabel: "Amarres",
-      use: "Unir tres troncos paralelos para abrirlos luego en trípode estable (fogón, filtro o asta).",
+      use: "Unir tres troncos paralelos para abrirlos luego en trípode estable.",
       steps: [
         {
-          tip: "Alinea los 3 troncos alternando sus extremos y amarra un ballestrinque en uno de los troncos exteriores.",
+          tip: "Alinea 3 troncos con los extremos alternados y ata un ballestrinque en un tronco exterior.",
           svg:
-            timber(30, 38, 250, 38, 14) +
-            timber(24, 75, 244, 75, 14) +
-            timber(34, 112, 254, 112, 14) +
-            rope("M100 28 V48 M112 28 V48", ROPE_A, 6) +
-            rope("M98 46 L116 30", ROPE_B, 5.5)
+            timber(28, 38, 250, 38, 14) +
+            timber(22, 75, 242, 75, 14) +
+            timber(32, 112, 252, 112, 14) +
+            strand("M 98 28 V 48", ROPE_A, 5.8) +
+            strand("M 112 28 V 48", ROPE_A, 5.8) +
+            over("M 98 46 L 114 30", ROPE_B, 5.5)
         },
         {
-          tip: "Teje en forma de «8» pasando alternadamente por arriba y por debajo de cada tronco unas 5 veces sin apretar.",
+          tip: "Teje en «8» pasando alternadamente por arriba y por debajo de cada tronco unas 5 veces.",
           svg:
-            timber(30, 38, 250, 38, 14) +
-            timber(24, 75, 244, 75, 14) +
-            timber(34, 112, 254, 112, 14) +
-            rope("M108 26 C128 26 128 124 148 124 C168 124 168 26 188 26", ROPE_A, 6) +
-            rope("M108 124 C128 124 128 26 148 26 C168 26 168 124 188 124", ROPE_B, 5.5)
+            strand("M 124 52 L 136 98", ROPE_A, 5.6) +
+            strand("M 156 52 L 168 98", ROPE_A, 5.6) +
+            strand("M 148 24 C 154 24, 158 50, 156 54", ROPE_B, 5.6) +
+            strand("M 136 96 C 132 126, 146 126, 148 102", ROPE_B, 5.6) +
+            timber(28, 38, 250, 38, 14) +
+            timber(22, 75, 242, 75, 14) +
+            timber(32, 112, 252, 112, 14) +
+            over("M 118 24 C 118 38, 122 48, 126 56", ROPE_A, 5.6) +
+            over("M 150 24 C 150 38, 154 48, 158 56", ROPE_A, 5.6) +
+            over("M 134 94 C 136 112, 140 124, 146 124", ROPE_A, 5.6) +
+            over("M 166 94 C 168 112, 172 124, 178 124", ROPE_A, 5.6) +
+            over("M 146 102 C 148 82, 148 64, 150 50", ROPE_B, 5.6) +
+            over("M 178 102 C 180 82, 180 64, 182 50", ROPE_B, 5.6)
         },
         {
-          tip: "Ahorca entre cada par de troncos, cierra con ballestrinque en el tronco opuesto y abre las 3 patas.",
+          tip: "Ahorca entre cada par de troncos, cierra con ballestrinque opuesto y abre las 3 patas.",
           svg:
-            timber(140, 22, 62, 134, 14) +
-            timber(140, 22, 140, 138, 14) +
-            timber(140, 22, 218, 134, 14) +
-            rope("M112 42 Q140 54 168 42", ROPE_A, 7) +
-            rope("M118 32 V56 M162 32 V56", ROPE_B, 5.5) +
-            labelTag(212, 54, "Abrir en 3 patas")
+            timber(140, 24, 62, 136, 14) +
+            timber(140, 24, 140, 138, 14) +
+            timber(140, 24, 218, 136, 14) +
+            over("M 112 46 Q 140 58, 168 46", ROPE_A, 7) +
+            over("M 126 30 V 58", ROPE_B, 5.5) +
+            over("M 154 30 V 58", ROPE_B, 5.5) +
+            labelTag(212, 54, "Abrir 3 patas")
         }
       ]
     }
@@ -17822,7 +17709,7 @@ function setupScoutSkillsHub() {
               <svg viewBox="0 0 280 150" width="280" height="150" aria-hidden="true">
                 <defs>
                   <marker id="btKnotArrow_${k.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0ea5e9"/>
                   </marker>
                 </defs>
                 ${st.svg.replaceAll("url(#btKnotArrow)", `url(#btKnotArrow_${k.id})`)}
@@ -18955,6 +18842,33 @@ function setupAutofillQrSharing() {
 }
 
 const BT_RELEASE_NOTES = [
+  {
+    id: "11.1.0",
+    version: "Web v11.1.0 / APK v5.1.0",
+    date: "15/12/2026",
+    sections: {
+      added: [
+        "Separación completa en 8 espacios principales independientes (Inicio, Guía, Biblioteca, Ejes Temáticos, Skills, Editor de archivos, Agentes de Cambio y La Fogata), más Descarga y ¿Qué es BiblioTech? en Menú.",
+        "Rediseño arquitectónico completo con paleta neutra en modo claro y oscuro, acento sólido uniforme, rieles de pestañas segmentados e iconos propios en el panel de accesos de Inicio."
+      ],
+      improved: [
+        "Redibujo completo paso a paso de los 10 nudos y amarres en Skills con capas reales de cruce (arriba/abajo) y pasos fieles de cabuyería Scout.",
+        "Eliminación de latencia al abrir Guía (subpestañas separadas para Secciones, Temas frecuentes, Trámites y portales y Vigencia documental sin renderizados bloqueantes).",
+        "Títulos y descripciones neutras, objetivas e institucionales en toda la aplicación, con encabezados y márgenes consistentes en escritorio y móvil."
+      ],
+      changed: [
+        "Guía pasa al segundo lugar de la barra superior y Agentes de Cambio recupera su espacio propio separado de La Fogata."
+      ],
+      removed: [
+        "Se depuraron controladores y selectores sin uso (inclinación 3D, lienzo de partículas y pestañas de comunidad fusionada) junto con imágenes pesadas repetidas."
+      ]
+    },
+    items: [
+      "8 espacios principales independientes y barra superior calibrada para escritorio y móvil.",
+      "Redibujo completo de los 10 nudos y amarres con cruces reales arriba/abajo y diseño arquitectónico neutro.",
+      "Apertura instantánea en Guía y Ejes Temáticos, textos objetivos sin subtítulos redundantes y depuración de código."
+    ]
+  },
   {
     id: "11.0.0",
     version: "Web v11.0.0 / APK v5.0.0",

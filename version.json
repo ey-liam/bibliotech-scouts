@@ -1,8 +1,8 @@
 {
-  "version": "11.0.0",
-  "mobileVersion": "5.0.0",
-  "cache": "bibliotech-scout-v67",
-  "releasedAt": "2026-12-14",
+  "version": "11.1.0",
+  "mobileVersion": "5.1.0",
+  "cache": "bibliotech-scout-v68",
+  "releasedAt": "2026-12-15",
   "schemaCookieVersion": "9.7",
-  "notes": "Versión 11.0.0 / Mobile 5.0.0: Rediseño completo Editorial Scout de 0 en toda la interfaz. Consolida los apartados en 6 espacios principales (Inicio, Biblioteca, Guía y Ejes, Skills en 5 pestañas, Editor de archivos y Comunidad con La Fogata + Agentes de Cambio), accesos secundarios limpios en Menú (Descarga y ¿Qué es BiblioTech?), dock móvil equilibrado de 5 botones, sistema unificado de 3 botones, pestañas .bt-tabs, cajones desplegables .bt-disclosure y transiciones ligeras GPU a 60 fps sin adornos distractores."
+  "notes": "Versión 11.1.0 / Mobile 5.1.0: Separación en 8 espacios principales independientes (Inicio, Guía, Biblioteca, Ejes Temáticos, Skills, Editor de archivos, Agentes de Cambio y La Fogata), rediseño arquitectónico neutro en modo claro y oscuro, rieles segmentados, panel de 8 accesos con iconos SVG en Inicio, carga instantánea en Guía sin renders bloqueantes, encabezados y redacción institucional objetiva, y redibujo paso a paso de los 10 nudos y amarres con capas reales de cruce."
 }

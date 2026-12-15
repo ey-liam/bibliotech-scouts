@@ -26,7 +26,7 @@ Memoria viva del sistema visual y de interacción de **BiblioTech Scout** (Web/P
 - **Bordes suaves / fuertes (`--line` / `--line-strong`):** `#e7e3d9` / `#d6d0c2`
 
 ### Paleta Scout y Acentos Semánticos
-- **Morado Scout principal (`--violet` / `--scout-purple`):** `#6d28d9` (gradiente primario de acción: `linear-gradient(135deg, #6d28d9, #0284c7)` o `#7928ca -> #0284c7`)
+- **Morado Scout principal (`--brand`):** `#5b21b6` en modo claro / `#7c3aed` en modo oscuro (sólido institucional, sin gradientes neón sobre cada pestaña)
 - **Azul Scout (`--blue` / `--scout-blue`):** `#0ea5e9` / `#0096c7`
 - **Verde (`--green`):** `#16a34a` (estados válidos, offline listo, Manada/Naturaleza)
 - **Amarillo / Oro (`--yellow` / `--scout-gold`):** `#facc15` / `#ffb703` (destacados, badges `SCOUT`, Centenario)
@@ -34,10 +34,10 @@ Memoria viva del sistema visual y de interacción de **BiblioTech Scout** (Web/P
 - **Rojo (`--scout-red`):** `#e63946` (reportes, alertas críticas, Rover/Emergencias)
 
 ### Modo oscuro (`html[data-camp-mode="true"]`)
-- **Superficies elevadas:** fondos nocturnos translúcidos violeta-pizarra (`rgba(21, 14, 44, 0.9)` / `#0f172a`)
-- **Bordes:** `rgba(139, 92, 246, 0.36)` (sutiles, sin marcos blancos chillones)
+- **Superficies elevadas (`html[data-camp-mode="true"]`):** `#0d1017` fondo base / `#151a24` tarjetas / `#1d2433` relleno sutil
+- **Bordes:** `rgba(148, 163, 184, 0.16)` y `0.30` (sutiles, sin marcos blancos chillones)
 - **Texto principal / secundario:** `#f8fafc` / `#cbd5e1`
-- **Estado activo:** `linear-gradient(135deg, #7928ca, #0284c7)` con borde `#38bdf8` y texto `#ffffff`
+- **Estado activo:** `#7c3aed` con texto `#ffffff` de alto contraste y riel contenedor `--bg-subtle`
 - **Regla anti-regresión de especificidad CSS:** todo selector claro con estado compuesto (`.bt-axis-card.is-salud.is-active`, `.bt-wizard-pill.is-active`, etc.) debe tener su contraparte `html[data-camp-mode="true"]` con especificidad igual o mayor para que ningún fondo quede blanco con texto claro. Nunca usar `[data-theme="dark"]`; siempre usar `html[data-camp-mode="true"]`.
 
 ---
@@ -62,17 +62,18 @@ Memoria viva del sistema visual y de interacción de **BiblioTech Scout** (Web/P
 
 ---
 
-## 4. Arquitectura `v11.0.0`: 6 Espacios Principales + Controles Unificados
+## 4. Arquitectura `v11.1.0`: 8 Espacios Principales Independientes + Controles Unificados
 
-- **6 Espacios principales en cabecera (`.desktop-quick-nav`):** `Inicio`, `Biblioteca`, `Guía y Ejes`, `Skills`, `Editor de archivos`, `Comunidad`, más botón de Modo oscuro, Guardados, Ajustes y `Menú` (`#navegacion-principal`).
-- **Apartados secundarios en Menú (`#navegacion-principal`):** agrupa `Descarga` (`data-bt-view="descarga"`), `¿Qué es BiblioTech?` (`data-bt-view="acerca"`), `Guía de bienvenida y QR` y `Reportar error o bug`. Los enlaces antiguos (`ejes`, `fogata`, `agentes`, `app`) permanecen compatibles vía alias en `btSwitchView()`.
-- **Sistema único de controles (v11.0.0):**
+- **8 Espacios principales en cabecera (`.desktop-quick-nav`):** `Inicio`, `Guía`, `Biblioteca`, `Ejes Temáticos`, `Skills`, `Editor de archivos`, `Agentes de Cambio`, `La Fogata`, más botón de Modo oscuro, Guardados, Ajustes y `Menú` (`#navegacion-principal`).
+- **Apartados secundarios en Menú (`#navegacion-principal`):** agrupa `Descarga` (`data-bt-view="descarga"`), `¿Qué es BiblioTech?` (`data-bt-view="acerca"`), `Guía de bienvenida y QR` y `Reportar error o bug`. Los enlaces heredados (`comunidad`, `foro`, `app`) permanecen compatibles vía alias en `btSwitchView()`.
+- **Sistema único de controles (v11.1.0):**
   - **3 variantes canónicas de botón:** `.bt-btn--primary`, `.bt-btn--secondary` y `.bt-btn--ghost` (más `.bt-icon-btn` cuadrada para barra superior).
-  - **1 sistema unificado de pestañas (`.bt-tabs`):** contenedor redondeado tipo píldora segmentada con una sola fila de botones activos de alto contraste en claro y `html[data-camp-mode="true"]`.
+  - **1 sistema unificado de pestañas (`.bt-tabs`):** riel segmentado limpio con relleno `--bg-subtle`, borde `--border-subtle` y botón activo sólido (`--brand`) de alto contraste en claro y `html[data-camp-mode="true"]`.
   - **1 patrón de cajones plegables (`.bt-disclosure`):** filtros de Buscador (`#btTopicsDisclosure`), Biblioteca (`#btLibFiltersDisclosure`), Catálogo (`#btCatFiltersDisclosure`), Hashtags de La Fogata (`#btForumTagsDisclosure`), los 4 laboratorios PJOS (`#btLabSaludDetails`, `#btLabSmartDetails`, `#btLabAmbienteDetails`, `#btLabPazDetails`), Asistente/Progresión/Bóveda en Editor y Silbato/Fogatas/Reto en Skills.
-- **Guía y Ejes (`guia`):** sub-barra `#btGuideSubnav` con 4 pestañas (`Secciones y Guía`, `Ejes Temáticos`, `Trámites y Portales`, `Cambios PJOS`). En `Ejes Temáticos` (`#ejes-pjos`), los 4 ejes muestran sus colores reales (`salud` azul/cian `#0284c7`, `habilidades` naranja `#ea580c`, `ambiente` verde `#16a34a`, `paz` rosa/magenta `#db2777`) y despliegan sus 4 laboratorios bajo `.bt-disclosure`.
-- **Skills (`skills`):** consolidado en **5 pestañas** 100% offline (`Claves y Silbato`, `Nudos`, `Tu Mochila`, `Campismo y Pistas`, `Botiquín y Reto`) con 20 claves interactivas, Silbato ASMAC en `#btWhistleDisclosure`, 10 nudos y amarres SVG reales `280x150`, mochila anatómica SVG con cargas exactas, Brújula/Pistas/Fogatas y Botiquín/Reto.
-- **Comunidad (`comunidad`):** selector `#btCommunityTabs` con `La Fogata` (`fogata`) y `Agentes de Cambio.MX` (`agentes`) en versión editorial con fotografía protagonista real.
+- **Guía (`guia`):** sub-barra `#btGuideSubnav` con 4 pestañas (`Secciones`, `Temas frecuentes`, `Trámites y portales`, `Vigencia documental`). Cada panel carga bajo demanda sin bloquear el cambio de vista.
+- **Ejes Temáticos (`ejes` / `#ejes-pjos`):** espacio independiente con los 4 ejes en su color semántico real (`salud` azul/cian `#0284c7`, `habilidades` naranja `#ea580c`, `ambiente` verde `#16a34a`, `paz` rosa/magenta `#db2777`) y sus 4 laboratorios bajo `.bt-disclosure`.
+- **Skills (`skills`):** consolidado en **5 pestañas** 100% offline (`Claves y silbato`, `Nudos y amarres`, `Mochila`, `Orientación y campismo`, `Botiquín y práctica`) con 20 claves interactivas, Silbato ASMAC en `#btWhistleDisclosure`, 10 nudos y amarres SVG reales `280x150` con capas de cruce (`strand` + `over`), mochila anatómica SVG con cargas exactas, Brújula/Pistas/Fogatas y Botiquín/Reto.
+- **Agentes de Cambio (`agentes` / `#agentes`) y La Fogata (`fogata` / `#foro`):** espacios principales independientes accesibles directo desde barra superior, Menú y el Hub de Inicio.
 - **Modal de Novedades (`#whatsNewModal`):** se muestra automáticamente tras cada actualización de versión (`bt_last_seen_version_v1`) a quienes ya vieron la Bienvenida, organizado en bloques visuales (`Añadido`, `Mejorado`, `Cambiado y corregido`, `Eliminado`).
 - **Dock inferior móvil (`#unifiedBottomDock`):** exactamente **5 botones** equilibrados (`Inicio`, `Biblioteca`, `Guía`, `Archivos`, `Guardados` manteniendo `#dockBtnSaved` para Capacitor Android) con `flex: 1 1 0; min-width: 0`. Ajustes vive limpio en `#btnHeaderSettings` de la cabecera.
 - **Controles de sub-vista:**

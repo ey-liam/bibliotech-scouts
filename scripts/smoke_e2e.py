@@ -153,16 +153,19 @@ def run_e2e(test_webkit: bool = False):
             ans_solar = page.locator("#answerBody").inner_text()
             assert "Scouts Go Solar" in ans_solar and "P8.7" in ans_solar, "Go Solar no mostró P8.7"
 
-            # Verificar v11.0.0: barra superior con exactamente 6 espacios principales y nombres cortos
+            # Verificar v11.1.0: barra superior con exactamente 8 espacios principales independientes y nombres cortos
             nav_items = page.evaluate(
                 "() => Array.from(document.querySelectorAll('.desktop-quick-nav a')).map(el => el.innerText.trim())"
             )
-            expected_nav = ["Inicio", "Biblioteca", "Guía y Ejes", "Skills", "Editor de archivos", "Comunidad"]
-            assert nav_items == expected_nav, f"Barra superior v11.0.0 inesperada: {nav_items}"
+            expected_nav = ["Inicio", "Guía", "Biblioteca", "Ejes Temáticos", "Skills", "Editor de archivos", "Agentes de Cambio", "La Fogata"]
+            assert nav_items == expected_nav, f"Barra superior v11.1.0 inesperada: {nav_items}"
 
-            # Navegar al espacio Guía y Ejes -> sub-pestaña Ejes Temáticos (#ejes-pjos)
-            page.click('.desktop-quick-nav [data-bt-go-view="guia"]')
-            page.click('#btGuideSubnav [data-guide-tab="ejes"]')
+            # Navegar al espacio independiente Ejes Temáticos (#ejes-pjos) y medir rapidez de cambio
+            guia_ms = page.evaluate(
+                "() => { const t0 = performance.now(); window.__btSwitchView('guia'); return performance.now() - t0; }"
+            )
+            assert guia_ms < 50, f"Cambio de vista hacia Guía tardó demasiado: {guia_ms:.1f} ms"
+            page.click('.desktop-quick-nav [data-bt-go-view="ejes"]')
             assert page.locator("#ejes-pjos").is_visible(), "Espacio #ejes-pjos no visible"
             assert page.locator("#ejes-pjos [data-bt-jump-skill], #ejes-pjos [data-ejes-filter-lib], #ejes-pjos [data-ejes-open-tpl]").count() == 0, "Quedaron botones de salto cruzado en #ejes-pjos"
             assert "Salud y Bienestar" in page.locator("#btAxisDetailPanel").inner_text(), "Detalle inicial de Salud no visible"
@@ -288,24 +291,28 @@ def run_e2e(test_webkit: bool = False):
             page.click("#btnToggleCampMode")
             assert page.evaluate("document.documentElement.getAttribute('data-camp-mode') === 'true'"), "Dark mode failed"
 
-            # Navegar a Comunidad -> Agentes de Cambio.MX y a ¿Qué es BiblioTech? desde Menú
-            page.click('.desktop-quick-nav [data-bt-go-view="comunidad"]')
-            page.click('#btCommunityTabs [data-community-tab="agentes"]')
-            assert page.locator("#agentes").is_visible(), "Apartado propio Agentes de Cambio.MX no visible"
+            # Navegar al espacio independiente Agentes de Cambio y a ¿Qué es BiblioTech? desde Menú
+            page.click('.desktop-quick-nav [data-bt-go-view="agentes"]')
+            assert page.locator("#agentes").is_visible(), "Apartado propio Agentes de Cambio no visible"
             page.click("#navToggle")
             page.click('#navegacion-principal [data-bt-go-view="acerca"]')
             assert page.locator("#acerca").is_visible(), "Apartado propio ¿Qué es BiblioTech? no visible"
 
-            # Navegar a Guía y Ejes (pestaña Secciones y Guía) y verificar acordeones desplegados por defecto
+            # Navegar a Guía (Secciones, Temas frecuentes, Trámites y Vigencia documental bajo demanda)
             page.click('.desktop-quick-nav [data-bt-go-view="guia"]')
             page.click('#btGuideSubnav [data-guide-tab="secciones"]')
-            assert page.locator("#guia-inicio").is_visible(), "Guía de Uso no visible"
+            assert page.locator("#secciones").is_visible(), "Apartado Secciones no visible en Guía"
+            page.click('#btGuideSubnav [data-guide-tab="temas"]')
+            assert page.locator("#guia-inicio").is_visible(), "Apartado Temas frecuentes no visible en Guía"
             first_acc = page.locator("#guia-inicio details.bt-acc-card").first
             assert first_acc.evaluate("el => el.hasAttribute('open')"), "Los acordeones de Guía deben venir desplegados por defecto"
             first_acc.locator("summary").click()
             assert not first_acc.evaluate("el => el.hasAttribute('open')"), "El acordeón no se contrajo al tocar su encabezado"
             first_acc.locator("summary").click()
             assert first_acc.evaluate("el => el.hasAttribute('open')"), "El acordeón no se volvió a desplegar"
+            page.click('#btGuideSubnav [data-guide-tab="cambios"]')
+            assert page.locator("#cambios").is_visible(), "Vigencia documental (#cambios) no visible al seleccionarla"
+            page.click('#btGuideSubnav [data-guide-tab="secciones"]')
 
             # Navegar a Descarga y Modo Offline desde el Menú desplegable
             page.click("#navToggle")
@@ -342,10 +349,10 @@ def run_e2e(test_webkit: bool = False):
             page.wait_for_selector("#bugReportStatus.is-ok", state="attached", timeout=4000)
             page.locator("#bugReportModal").wait_for(state="hidden", timeout=6000)
 
-            # Navegar al espacio Editor de Archivos y abrir Bóveda Local de Autollenado
+            # Navegar al espacio Editor de archivos y abrir Bóveda Local de Autollenado
             page.click('.desktop-quick-nav [data-bt-go-view="formatos"]')
-            assert page.locator("#editor-formatos").is_visible(), "Espacio Editor de Archivos no visible"
-            assert page.locator("#editorFormatosTitle").inner_text().strip() == "Editor de Archivos", "Título de Editor de Archivos incorrecto"
+            assert page.locator("#editor-formatos").is_visible(), "Espacio Editor de archivos no visible"
+            assert page.locator("#editorFormatosTitle").inner_text().strip() == "Editor de archivos", "Título de Editor de archivos incorrecto"
             assert "HERRAMIENTA ACTIVA" not in page.locator("#editor-formatos").inner_text(), "Leyenda HERRAMIENTA ACTIVA no se eliminó"
             page.click("#btAutofillVaultDetails > summary")
             page.fill("#afName", "Liam Durán Prueba")
@@ -366,9 +373,8 @@ def run_e2e(test_webkit: bool = False):
             assert canvas_ready, "Canvas en vivo del Editor no pintó la hoja oficial"
             assert page.locator("#sfDocumentSheet .bt-sf-hitbox").count() >= 1, "Faltan áreas clicables interactivas sobre la vista previa"
 
-            # Navegar al espacio Comunidad -> La Fogata (#foro) y probar flujo completo
-            page.click('.desktop-quick-nav [data-bt-go-view="comunidad"]')
-            page.click('#btCommunityTabs [data-community-tab="fogata"]')
+            # Navegar al espacio independiente La Fogata (#foro) y probar flujo completo
+            page.click('.desktop-quick-nav [data-bt-go-view="fogata"]')
             assert page.locator("#foro").is_visible(), "Espacio La Fogata no visible"
             assert page.locator("#forumStatsStrip .forum-stat-chip").count() >= 2, "Faltan chips en #forumStatsStrip"
             assert "La Fogata" in page.locator("#forumSectionTitle").inner_text(), "Título La Fogata incorrecto"
@@ -481,6 +487,7 @@ def run_e2e(test_webkit: bool = False):
             assert page.locator("#skills [data-open-doc], #skills [data-bt-go-view]").count() == 0, "Quedaron botones de salto cruzado dentro de #skills"
             assert page.locator("#btKnotsGrid .bt-knot-card").count() >= 10, "Faltan nudos en #skills"
             assert page.locator('#btKnotsGrid svg[viewBox="0 0 280 150"]').count() >= 10, "Los nudos deben renderizar en viewBox 280x150"
+            assert page.evaluate("() => Array.from(document.querySelectorAll('#btKnotsGrid svg')).every(s => s.querySelectorAll('path, line').length >= 3)"), "Faltan trazos en los diagramas SVG de nudos"
             page.locator('#btKnotsGrid [data-knot-step="rizo:1"]').click()
             assert page.locator('#btKnotsGrid [data-knot-step="rizo:1"]').evaluate("el => el.classList.contains('is-active')"), "Paso 2 de nudo no quedó activo"
 
@@ -543,7 +550,7 @@ def run_e2e(test_webkit: bool = False):
             wn_ctx = browser.new_context(viewport={"width": 1440, "height": 900})
             wn_page = wn_ctx.new_page()
             wn_page.add_init_script(
-                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '10.5.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
+                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '11.0.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
             )
             wn_page.goto("http://127.0.0.1:18775/", wait_until="networkidle")
             wn_page.wait_for_selector("#whatsNewModal:not(.hidden)", timeout=4000)
@@ -551,7 +558,7 @@ def run_e2e(test_webkit: bool = False):
             assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper() and "CAMBIADO" in wn_txt.upper() and "ELIMINADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
             wn_page.click("#whatsNewAcceptBtn")
             wn_page.locator("#whatsNewModal").wait_for(state="hidden", timeout=3000)
-            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "11.0.0", "No guardó versión vista tras cerrar #whatsNewModal"
+            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "11.1.0", "No guardó versión vista tras cerrar #whatsNewModal"
             wn_ctx.close()
 
             page.click('.desktop-quick-nav [data-bt-go-view="inicio"]')
@@ -696,8 +703,7 @@ def run_e2e(test_webkit: bool = False):
                 assert item["ratio"] >= 4.5, f"Bajo contraste oscuro en {item['sel']}: {item}"
             assert wiz_check[0]["bgLum"] < 0.2, f"#btProcedureWizard no tiene fondo oscuro en camp-mode: {wiz_check[0]}"
 
-            page.click('.desktop-quick-nav [data-bt-go-view="guia"]')
-            page.click('#btGuideSubnav [data-guide-tab="ejes"]')
+            page.click('.desktop-quick-nav [data-bt-go-view="ejes"]')
             page.click('[data-axis-pick="salud"]')
             page.wait_for_timeout(380)
             axis_check = page.evaluate(dark_check_js, [".bt-axis-card.is-salud.is-active", ".bt-axis-card.is-salud.is-active h3", ".bt-axis-card.is-salud.is-active p"])
@@ -720,6 +726,10 @@ def run_e2e(test_webkit: bool = False):
             page.set_viewport_size({"width": 1200, "height": 820})
             page.wait_for_timeout(150)
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Desktop 1200px horizontal overflow"
+            nav_wrap_1200 = page.evaluate(
+                "() => { const hdr = document.querySelector('#barra-principal .header-inner'); return hdr ? hdr.scrollWidth <= hdr.clientWidth + 2 : false; }"
+            )
+            assert nav_wrap_1200, "Barra superior 1200px se desbordó horizontalmente"
 
             # Vista móvil 390x844 sin desborde y prueba del Dock inferior equilibrado de 5 botones
             mctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
@@ -741,10 +751,10 @@ def run_e2e(test_webkit: bool = False):
             mpage.click("#closeSettingsModalBtn")
             mpage.locator("#btSettingsModal").wait_for(state="hidden", timeout=3000)
             mpage.click('#unifiedBottomDock [data-bt-go-view="guia"]')
-            assert mpage.locator("#btGuideSubnav").is_visible(), "Dock móvil no abrió Guía y Ejes"
+            assert mpage.locator("#btGuideSubnav").is_visible(), "Dock móvil no abrió Guía"
             mpage.click("#navToggle")
-            mpage.click('#navegacion-principal [data-bt-go-view="comunidad"]')
-            assert mpage.locator("#foro").is_visible(), "Menú móvil no abrió Comunidad / La Fogata"
+            mpage.click('#navegacion-principal [data-bt-go-view="fogata"]')
+            assert mpage.locator("#foro").is_visible(), "Menú móvil no abrió La Fogata"
             forum_fit = mpage.evaluate(
                 "() => Array.from(document.querySelectorAll('#foro .forum-post-card')).every(el => el.getBoundingClientRect().right <= window.innerWidth + 1)"
             )
@@ -907,7 +917,7 @@ def run_e2e(test_webkit: bool = False):
             mpage.click('[data-font-scale="115"]')
             assert mpage.evaluate("document.documentElement.getAttribute('data-bt-font-scale')") == "115", "Escala 115 no aplicada"
             mpage.click('[data-lang-choice="en"]')
-            assert "Ask now" in mpage.locator(".btn-hero-primary").inner_text(), "Traducción EN no se aplicó en Hero"
+            assert "Search" in mpage.locator(".btn-hero-primary").inner_text(), "Traducción EN no se aplicó en Hero"
             mpage.click('[data-lang-choice="es"]')
             mpage.click("#closeSettingsModalBtn")
             mpage.locator("#btSettingsModal").wait_for(state="hidden", timeout=3000)
