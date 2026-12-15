@@ -1,8 +1,8 @@
 {
-  "version": "10.5.0",
-  "mobileVersion": "4.5.0",
-  "cache": "bibliotech-scout-v66",
-  "releasedAt": "2026-11-29",
+  "version": "11.0.0",
+  "mobileVersion": "5.0.0",
+  "cache": "bibliotech-scout-v67",
+  "releasedAt": "2026-12-14",
   "schemaCookieVersion": "9.7",
-  "notes": "Versión 10.5.0 / Mobile 4.5.0: Motor de firmas multifirmante corregido en Ficha de Salud (Tutor y Titular) y Permiso de Actividad JL304/JL306 (Padre y Madre en Autorización y Medios) con tinta azul oficial o negra, recorte automático de trazo y clic directo en vista previa; ajuste de firma en Vales NO 3 y Acta P6.4; y nuevas respuestas verificadas por telemetría (Abandono JL308/JL310, Progresiones en Manada, Carnets de Aventuras y Especialidad FES libre)."
+  "notes": "Versión 11.0.0 / Mobile 5.0.0: Rediseño completo Editorial Scout de 0 en toda la interfaz. Consolida los apartados en 6 espacios principales (Inicio, Biblioteca, Guía y Ejes, Skills en 5 pestañas, Editor de archivos y Comunidad con La Fogata + Agentes de Cambio), accesos secundarios limpios en Menú (Descarga y ¿Qué es BiblioTech?), dock móvil equilibrado de 5 botones, sistema unificado de 3 botones, pestañas .bt-tabs, cajones desplegables .bt-disclosure y transiciones ligeras GPU a 60 fps sin adornos distractores."
 }

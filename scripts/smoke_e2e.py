@@ -153,15 +153,16 @@ def run_e2e(test_webkit: bool = False):
             ans_solar = page.locator("#answerBody").inner_text()
             assert "Scouts Go Solar" in ans_solar and "P8.7" in ans_solar, "Go Solar no mostró P8.7"
 
-            # Verificar v10.3.0: orden y nombres exactos en barra superior (Guía en 2.º lugar, sin botones cruzados)
+            # Verificar v11.0.0: barra superior con exactamente 6 espacios principales y nombres cortos
             nav_items = page.evaluate(
                 "() => Array.from(document.querySelectorAll('.desktop-quick-nav a')).map(el => el.innerText.trim())"
             )
-            assert nav_items[1] == "Guía", f"Guía debe estar en 2.º lugar en desktop-quick-nav: {nav_items}"
-            assert "Ejes Temáticos" in nav_items and "Agentes de Cambio" in nav_items and "Editor de archivos" in nav_items and "Descarga" in nav_items, f"Nombres de barra superior inesperados: {nav_items}"
+            expected_nav = ["Inicio", "Biblioteca", "Guía y Ejes", "Skills", "Editor de archivos", "Comunidad"]
+            assert nav_items == expected_nav, f"Barra superior v11.0.0 inesperada: {nav_items}"
 
-            # Navegar al espacio Ejes Temáticos (#ejes-pjos) y probar los 5 paneles interactivos + colores correctos + cero saltos cruzados
-            page.click('.desktop-quick-nav [data-bt-go-view="ejes"]')
+            # Navegar al espacio Guía y Ejes -> sub-pestaña Ejes Temáticos (#ejes-pjos)
+            page.click('.desktop-quick-nav [data-bt-go-view="guia"]')
+            page.click('#btGuideSubnav [data-guide-tab="ejes"]')
             assert page.locator("#ejes-pjos").is_visible(), "Espacio #ejes-pjos no visible"
             assert page.locator("#ejes-pjos [data-bt-jump-skill], #ejes-pjos [data-ejes-filter-lib], #ejes-pjos [data-ejes-open-tpl]").count() == 0, "Quedaron botones de salto cruzado en #ejes-pjos"
             assert "Salud y Bienestar" in page.locator("#btAxisDetailPanel").inner_text(), "Detalle inicial de Salud no visible"
@@ -194,15 +195,15 @@ def run_e2e(test_webkit: bool = False):
             page.click("#btSuggestAxisDocsBtn")
             assert page.locator("#btPickerResultsGrid .bt-picker-doc-card").count() >= 1, "Recarga de fichas por eje falló"
 
-            # Pestaña 2: Salud (Escudo A Salvo + Semáforo Salida Segura)
-            page.click('[data-ejes-tab="salud"]')
+            # Laboratorio 1 (cajón desplegable): Salud (Escudo A Salvo + Semáforo Salida Segura)
+            page.click("#btLabSaludDetails > summary")
             page.click('[data-sfh-step="comunicar"]')
             assert "CONECTA" in page.locator("#btSfhStepDetail").inner_text(), "Paso Comunicar de A Salvo no actualizó"
             page.locator('#btSafeTripChecklist [data-safe-trip-chk="jl304"]').check()
             assert "1 / 8" in page.locator("#btSafeTripBadge").inner_text(), "Semáforo de salida segura no sumó check"
 
-            # Pestaña 3: Ambiente (Impacto Cero Papel + Misión Planeta sin salto cruzado)
-            page.click('[data-ejes-tab="ambiente"]')
+            # Laboratorio 2 (cajón desplegable): Ambiente (Impacto Cero Papel + Misión Planeta sin salto cruzado)
+            page.click("#btLabAmbienteDetails > summary")
             sheets_before = int(page.locator("#btEcoTotalSheets").inner_text().strip() or "0")
             page.click("#btEcoAddPaperlessSessionBtn")
             sheets_after = int(page.locator("#btEcoTotalSheets").inner_text().strip() or "0")
@@ -210,16 +211,16 @@ def run_e2e(test_webkit: bool = False):
             page.click('[data-eco-mission="plasticos"]')
             assert "Plastic Tide Turners" in page.locator("#btEcoMissionBody").inner_text(), "Misión Cero Plásticos no cargó"
 
-            # Pestaña 4: Paz (Bitácora Mensajeros de la Paz con copia local sin salir de la sección)
-            page.click('[data-ejes-tab="paz"]')
+            # Laboratorio 3 (cajón desplegable): Paz (Bitácora Mensajeros de la Paz con copia local sin salir de la sección)
+            page.click("#btLabPazDetails > summary")
             page.fill("#btMopProjectInput", "Colecta Invernal Patrulla E2E")
             page.fill("#btMopHoursInput", "12")
             page.click('#btMopLogForm button[type="submit"]')
             assert "12 h" in page.locator("#btMopTotalHoursBadge").inner_text(), "Bitácora MoP no registró 12 horas"
             page.click("#btMopCopySummaryBtn")
 
-            # Pestaña 5: Habilidades (Constructor Guiado SMART con copia local sin salir de la sección)
-            page.click('[data-ejes-tab="habilidades"]')
+            # Laboratorio 4 (cajón desplegable): Habilidades (Constructor Guiado SMART con copia local sin salir de la sección)
+            page.click("#btLabSmartDetails > summary")
             page.click('[data-smart-example="s"]')
             page.click('[data-smart-example="m"]')
             page.click('[data-smart-example="a"]')
@@ -232,8 +233,9 @@ def run_e2e(test_webkit: bool = False):
             page.click("#btSmartCopyTextBtn")
             assert page.locator("#btSmartTransferBtn").count() == 0, "#btSmartTransferBtn debe estar eliminado"
 
-            # Verificar filtro por Eje Temático en Biblioteca
+            # Verificar filtro por Eje Temático en Biblioteca (abriendo el cajón de filtros)
             page.click('.desktop-quick-nav [data-bt-go-view="biblioteca"]')
+            page.click("#btLibFiltersDisclosure > summary")
             page.select_option("#libraryAxisFilter", "ambiente")
             assert page.locator("#libraryBookshelfGrid .book-card").count() >= 1, "Filtro #libraryAxisFilter=ambiente quedó vacío"
             page.click("#resetLibraryFiltersBtn")
@@ -286,14 +288,17 @@ def run_e2e(test_webkit: bool = False):
             page.click("#btnToggleCampMode")
             assert page.evaluate("document.documentElement.getAttribute('data-camp-mode') === 'true'"), "Dark mode failed"
 
-            # Navegar a los apartados propios de Agentes de Cambio.MX y ¿Qué es BiblioTech? desde la barra superior
-            page.click('.desktop-quick-nav [data-bt-go-view="agentes"]')
+            # Navegar a Comunidad -> Agentes de Cambio.MX y a ¿Qué es BiblioTech? desde Menú
+            page.click('.desktop-quick-nav [data-bt-go-view="comunidad"]')
+            page.click('#btCommunityTabs [data-community-tab="agentes"]')
             assert page.locator("#agentes").is_visible(), "Apartado propio Agentes de Cambio.MX no visible"
-            page.click('.desktop-quick-nav [data-bt-go-view="acerca"]')
+            page.click("#navToggle")
+            page.click('#navegacion-principal [data-bt-go-view="acerca"]')
             assert page.locator("#acerca").is_visible(), "Apartado propio ¿Qué es BiblioTech? no visible"
 
-            # Navegar a Guía Scout y verificar que los acordeones vienen desplegados por defecto y se pueden contraer
+            # Navegar a Guía y Ejes (pestaña Secciones y Guía) y verificar acordeones desplegados por defecto
             page.click('.desktop-quick-nav [data-bt-go-view="guia"]')
+            page.click('#btGuideSubnav [data-guide-tab="secciones"]')
             assert page.locator("#guia-inicio").is_visible(), "Guía de Uso no visible"
             first_acc = page.locator("#guia-inicio details.bt-acc-card").first
             assert first_acc.evaluate("el => el.hasAttribute('open')"), "Los acordeones de Guía deben venir desplegados por defecto"
@@ -302,11 +307,11 @@ def run_e2e(test_webkit: bool = False):
             first_acc.locator("summary").click()
             assert first_acc.evaluate("el => el.hasAttribute('open')"), "El acordeón no se volvió a desplegar"
 
-            # Navegar a sub-pestaña App y Modo Offline
-            page.click('.desktop-quick-nav [data-bt-guide-jump="app"]')
-            assert page.locator("#btGuideSubnav").is_visible(), "Sub-barra de Guía Scout no visible"
-            assert page.locator("#app").is_visible(), "Sección App / Offline no visible en Guía -> App"
-            assert not page.locator("#guia-inicio").is_visible(), "Guía de Uso debe estar oculta en sub-pestaña App"
+            # Navegar a Descarga y Modo Offline desde el Menú desplegable
+            page.click("#navToggle")
+            page.click('#navegacion-principal [data-bt-go-view="descarga"]')
+            assert page.locator("#app").is_visible(), "Sección App / Offline no visible en vista Descarga"
+            assert not page.locator("#guia-inicio").is_visible(), "Guía de Uso debe estar oculta en vista Descarga"
 
             # Probar descarga Modo Offline iOS / Web y verificación offline real
             page.click("#tabAppIos")
@@ -337,11 +342,12 @@ def run_e2e(test_webkit: bool = False):
             page.wait_for_selector("#bugReportStatus.is-ok", state="attached", timeout=4000)
             page.locator("#bugReportModal").wait_for(state="hidden", timeout=6000)
 
-            # Navegar al espacio Editor de Archivos y probar Bóveda Local de Autollenado
+            # Navegar al espacio Editor de Archivos y abrir Bóveda Local de Autollenado
             page.click('.desktop-quick-nav [data-bt-go-view="formatos"]')
             assert page.locator("#editor-formatos").is_visible(), "Espacio Editor de Archivos no visible"
             assert page.locator("#editorFormatosTitle").inner_text().strip() == "Editor de Archivos", "Título de Editor de Archivos incorrecto"
             assert "HERRAMIENTA ACTIVA" not in page.locator("#editor-formatos").inner_text(), "Leyenda HERRAMIENTA ACTIVA no se eliminó"
+            page.click("#btAutofillVaultDetails > summary")
             page.fill("#afName", "Liam Durán Prueba")
             page.fill("#afAge", "16")
             page.fill("#afGroup", "Grupo 53")
@@ -360,8 +366,9 @@ def run_e2e(test_webkit: bool = False):
             assert canvas_ready, "Canvas en vivo del Editor no pintó la hoja oficial"
             assert page.locator("#sfDocumentSheet .bt-sf-hitbox").count() >= 1, "Faltan áreas clicables interactivas sobre la vista previa"
 
-            # Navegar al espacio La Fogata (#foro) y probar flujo completo
-            page.click('.desktop-quick-nav [data-bt-go-view="fogata"]')
+            # Navegar al espacio Comunidad -> La Fogata (#foro) y probar flujo completo
+            page.click('.desktop-quick-nav [data-bt-go-view="comunidad"]')
+            page.click('#btCommunityTabs [data-community-tab="fogata"]')
             assert page.locator("#foro").is_visible(), "Espacio La Fogata no visible"
             assert page.locator("#forumStatsStrip .forum-stat-chip").count() >= 2, "Faltan chips en #forumStatsStrip"
             assert "La Fogata" in page.locator("#forumSectionTitle").inner_text(), "Título La Fogata incorrecto"
@@ -371,6 +378,7 @@ def run_e2e(test_webkit: bool = False):
             assert adult_cards >= 4, f"Faltan tarjetas adultos: {adult_cards}"
             page.click('#forumChannelTabs [data-forum-channel="jovenes"]')
             assert page.locator("#forumPostsGrid .forum-post-card:not(.is-adult)").count() >= 4, "Faltan tarjetas jóvenes"
+            page.click("#btForumTagsDisclosure > summary")
             page.click('#forumTagBar [data-forum-tag="#meztitla"]')
             assert page.locator("#forumPostsGrid .forum-post-card").count() >= 1, "Filtro hashtag meztitla falló"
             page.click("#resetForumFiltersBtn")
@@ -506,19 +514,21 @@ def run_e2e(test_webkit: bool = False):
             assert "225°" in page.locator("#btCompassBackText").inner_text(), "Contra-azimut inicial incorrecto"
             page.click('#btCompassPresets [data-compass-deg="90"]')
             assert "270°" in page.locator("#btCompassBackText").inner_text(), "Botón rápido E 90° no calculó regreso 270°"
-
-            page.click('#btSkillsTabs [data-skills-tab="botiquin"]')
-            assert page.locator("#btFirstAidGrid .bt-firstaid-card").count() >= 5, "Faltan tarjetas de primeros auxilios"
-
-            page.click('#btSkillsTabs [data-skills-tab="fogatas"]')
+            if not page.locator("#btFiresDisclosure").evaluate("el => el.open"):
+                page.click("#btFiresDisclosure > summary")
             assert page.locator("#btFiresGrid .bt-knot-card").count() == 5, "Faltan 5 tipos de fogata"
 
-            page.click('#btSkillsTabs [data-skills-tab="silbato"]')
+            page.click('#btSkillsTabs [data-skills-tab="claves"]')
+            if not page.locator("#btWhistleDisclosure").evaluate("el => el.open"):
+                page.click("#btWhistleDisclosure > summary")
             wh_txt = page.locator("#btWhistlesList").inner_text()
             assert "CC" in wh_txt and "QQ" in wh_txt and "RR" in wh_txt and "Pistas de Aventura" in wh_txt and "Carnet de Aventuras" in wh_txt, "Faltan toques o citas oficiales ASMAC en Silbato"
             assert page.locator("#btFormationDiagram svg").count() == 1, "Falta diagrama de formación"
 
-            page.click('#btSkillsTabs [data-skills-tab="reto"]')
+            page.click('#btSkillsTabs [data-skills-tab="botiquin"]')
+            assert page.locator("#btFirstAidGrid .bt-firstaid-card").count() >= 5, "Faltan tarjetas de primeros auxilios"
+            if not page.locator("#btQuizDisclosure").evaluate("el => el.open"):
+                page.click("#btQuizDisclosure > summary")
             page.locator("#btQuizArea [data-quiz-pick]").first.click()
             assert page.locator("#btQuizArea .bt-quiz-exp").count() == 1, "Reto no mostró retroalimentación al responder"
 
@@ -533,7 +543,7 @@ def run_e2e(test_webkit: bool = False):
             wn_ctx = browser.new_context(viewport={"width": 1440, "height": 900})
             wn_page = wn_ctx.new_page()
             wn_page.add_init_script(
-                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '10.4.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
+                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '10.5.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
             )
             wn_page.goto("http://127.0.0.1:18775/", wait_until="networkidle")
             wn_page.wait_for_selector("#whatsNewModal:not(.hidden)", timeout=4000)
@@ -541,7 +551,7 @@ def run_e2e(test_webkit: bool = False):
             assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper() and "CAMBIADO" in wn_txt.upper() and "ELIMINADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
             wn_page.click("#whatsNewAcceptBtn")
             wn_page.locator("#whatsNewModal").wait_for(state="hidden", timeout=3000)
-            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "10.5.0", "No guardó versión vista tras cerrar #whatsNewModal"
+            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "11.0.0", "No guardó versión vista tras cerrar #whatsNewModal"
             wn_ctx.close()
 
             page.click('.desktop-quick-nav [data-bt-go-view="inicio"]')
@@ -676,6 +686,8 @@ def run_e2e(test_webkit: bool = False):
             }"""
 
             page.click('.desktop-quick-nav [data-bt-go-view="formatos"]')
+            if not page.locator("#btWizardDetails").evaluate("el => el.open"):
+                page.click("#btWizardDetails > summary")
             page.click('#btWizardSecPills [data-wiz-sec="manada"]')
             page.wait_for_timeout(380)
             wiz_check = page.evaluate(dark_check_js, ["#btProcedureWizard", "#btProcedureWizard h3", "#btProcedureWizard .bt-wiz-pill", "#btProcedureWizard .bt-wiz-pill.is-active"])
@@ -684,8 +696,8 @@ def run_e2e(test_webkit: bool = False):
                 assert item["ratio"] >= 4.5, f"Bajo contraste oscuro en {item['sel']}: {item}"
             assert wiz_check[0]["bgLum"] < 0.2, f"#btProcedureWizard no tiene fondo oscuro en camp-mode: {wiz_check[0]}"
 
-            page.click('.desktop-quick-nav [data-bt-go-view="ejes"]')
-            page.click('[data-ejes-tab="explorar"]')
+            page.click('.desktop-quick-nav [data-bt-go-view="guia"]')
+            page.click('#btGuideSubnav [data-guide-tab="ejes"]')
             page.click('[data-axis-pick="salud"]')
             page.wait_for_timeout(380)
             axis_check = page.evaluate(dark_check_js, [".bt-axis-card.is-salud.is-active", ".bt-axis-card.is-salud.is-active h3", ".bt-axis-card.is-salud.is-active p"])
@@ -709,27 +721,30 @@ def run_e2e(test_webkit: bool = False):
             page.wait_for_timeout(150)
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Desktop 1200px horizontal overflow"
 
-            # Vista móvil 390x844 sin desborde y prueba del Dock inferior de 6 botones
+            # Vista móvil 390x844 sin desborde y prueba del Dock inferior equilibrado de 5 botones
             mctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
             mpage = mctx.new_page()
             mpage.on("pageerror", lambda err: errors.append(f"mobile pageerror: {err}"))
             mpage.goto("http://127.0.0.1:18775/", wait_until="networkidle")
             dismiss_consent(mpage)
             assert mpage.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Mobile horizontal overflow (inicio)"
-            assert mpage.locator("#unifiedBottomDock .bt-dock-item").count() == 6, "Dock móvil debe tener 6 botones"
+            assert mpage.locator("#unifiedBottomDock .bt-dock-item").count() == 5, "Dock móvil debe tener 5 botones"
             assert mpage.locator("#navegacion-principal #openSettingsMenuBtn").count() == 0, "Ajustes no debe duplicarse en el menú"
             assert mpage.locator("#navegacion-principal #openSavedMenuBtn").count() == 0, "Guardados no debe duplicarse en el menú"
             assert mpage.locator('#navegacion-principal a[href="#aportar"]').count() == 0, "Aportar y Contacto no debe estar en el menú"
             assert (mpage.locator('#navegacion-principal a[href="#app"]').text_content() or "").strip() == "Descarga", "Enlace Descarga en el menú incorrecto"
-            mpage.click("#dockBtnSettings")
+            mpage.click("#btnHeaderSettings")
             mpage.wait_for_selector("#btSettingsModal:not(.hidden)", timeout=3000)
             assert "Modo Estándar" in mpage.locator("#labelModeFull").inner_text(), "Falta etiqueta Modo Estándar"
             assert mpage.locator("#settingsCampLabel").inner_text().strip() == "Modo oscuro", "Modo oscuro debe mostrarse sin (Campamento)"
             assert mpage.locator('#btSettingsModal [data-settings-tab="offline"]').is_visible(), "Falta pestaña App y Modo Offline en Ajustes"
             mpage.click("#closeSettingsModalBtn")
             mpage.locator("#btSettingsModal").wait_for(state="hidden", timeout=3000)
-            mpage.click('#unifiedBottomDock [data-bt-go-view="fogata"]')
-            assert mpage.locator("#foro").is_visible(), "Dock móvil no abrió La Fogata"
+            mpage.click('#unifiedBottomDock [data-bt-go-view="guia"]')
+            assert mpage.locator("#btGuideSubnav").is_visible(), "Dock móvil no abrió Guía y Ejes"
+            mpage.click("#navToggle")
+            mpage.click('#navegacion-principal [data-bt-go-view="comunidad"]')
+            assert mpage.locator("#foro").is_visible(), "Menú móvil no abrió Comunidad / La Fogata"
             forum_fit = mpage.evaluate(
                 "() => Array.from(document.querySelectorAll('#foro .forum-post-card')).every(el => el.getBoundingClientRect().right <= window.innerWidth + 1)"
             )
@@ -739,14 +754,18 @@ def run_e2e(test_webkit: bool = False):
             assert mpage.locator("#smartFormWorkspace").is_visible(), "Editor Inteligente de Formatos no visible"
             assert mpage.locator("#sfTemplateSelect option").count() == 16, "Se esperaban 16 plantillas en sfTemplateSelect"
 
-            # Probar Asistente en 3 pasos y apertura directa de plantilla P9.2
+            # Probar Asistente en 3 pasos (abriendo cajón #btWizardDetails) y apertura directa de plantilla P9
+            if not mpage.locator("#btWizardDetails").evaluate("el => el.open"):
+                mpage.click("#btWizardDetails > summary")
             mpage.click('[data-wiz-sec="tropa"]')
             mpage.click('[data-wiz-goal="insignia_final"]')
             assert "Águila Real" in mpage.locator("#btWizardResult").inner_text(), "Wizard no generó paquete de Tropa"
             mpage.click('[data-wiz-open-tpl="p9"]')
             assert mpage.locator("#sfTemplateSelect").input_value() == "p9", "Wizard no seleccionó plantilla p9"
 
-            # Probar Checklist de Progresión + balance de 4 Ejes PJOS + paso en 1 clic
+            # Probar Checklist de Progresión (abriendo cajón #btProgDetails) + balance de 4 Ejes PJOS + paso en 1 clic
+            if not mpage.locator("#btProgDetails").evaluate("el => el.open"):
+                mpage.click("#btProgDetails > summary")
             assert mpage.locator("#btProgressionChecker").is_visible(), "Falta Checklist de Progresión"
             mpage.click('[data-prog-sec="tropa"]')
             assert "Rumbo Tortuga Lora" in mpage.locator("#btProgAxisBalance").inner_text(), "Balance de 4 Ejes en Tropa no mostró Rumbo Tortuga Lora"
@@ -770,7 +789,9 @@ def run_e2e(test_webkit: bool = False):
             assert mpage.locator("#btSigPadCanvas").is_visible(), "Lienzo de firma táctil no se mostró"
             mpage.click('[data-sig-mode="blank"]')
 
-            # Probar QR Offline de Autollenado y su enlace ?af=
+            # Probar QR Offline de Autollenado (abriendo cajón #btAutofillVaultDetails) y su enlace ?af=
+            if not mpage.locator("#btAutofillVaultDetails").evaluate("el => el.open"):
+                mpage.click("#btAutofillVaultDetails > summary")
             mpage.fill("#afName", "Scout Prueba QR")
             mpage.fill("#afGroup", "Grupo 15")
             mpage.click("#btnQrAutofillProfile")
@@ -881,7 +902,7 @@ def run_e2e(test_webkit: bool = False):
             assert editor_fit, "Tarjetas de editor exceden el ancho móvil"
 
             # Probar traducción EN completa y escala tipográfica
-            mpage.click("#dockBtnSettings")
+            mpage.click("#btnHeaderSettings")
             mpage.wait_for_selector("#btSettingsModal:not(.hidden)", timeout=3000)
             mpage.click('[data-font-scale="115"]')
             assert mpage.evaluate("document.documentElement.getAttribute('data-bt-font-scale')") == "115", "Escala 115 no aplicada"

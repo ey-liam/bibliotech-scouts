@@ -62,17 +62,22 @@ Memoria viva del sistema visual y de interacción de **BiblioTech Scout** (Web/P
 
 ---
 
-## 4. Arquitectura de los 9 Espacios y Navegación
+## 4. Arquitectura `v11.0.0`: 6 Espacios Principales + Controles Unificados
 
-- **Espacios (`data-bt-view`):** `inicio`, `guia`, `biblioteca`, `ejes`, `skills`, `agentes`, `fogata`, `formatos`, `acerca` (espacios separados e independientes sin botones de salto cruzado que confundan el flujo).
-- **Espacio `ejes` (`#ejes-pjos` — Ejes Temáticos):** sub-pestañas horizontales cortas (`Ejes`, `Salud`, `Ambiente`, `Paz`, `Proyectos`) con acentos semánticos alineados a los iconos oficiales ASMAC (`salud` azul/cian `#0284c7`, `habilidades` naranja `#ea580c`, `ambiente` verde `#16a34a`, `paz` rosa/magenta `#db2777`) y máximo 2 niveles de superficie tanto en claro como en `html[data-camp-mode="true"]`.
-- **Espacio `skills` (`#skills` — Skills):** 8 pestañas prácticas 100% offline (`Claves`, `Nudos`, `Tu Mochila`, `Pistas`, `Botiquín`, `Fogatas`, `Silbato`, `Reto`) con 20 claves interactivas y diagramas maestros SVG, 10 nudos y amarres con topología real de cabuyería (`--bt-stage-bg`), mochila anatómica SVG con listas exactas de campo y medidor de carga, síntesis Web Audio local, citas oficiales ASMAC en Silbato y paridad Claro / Modo oscuro.
-- **Barra superior escritorio (`.desktop-quick-nav`):** accesos cortos en 1 sola línea (`Inicio`, `Guía`, `Biblioteca`, `Ejes Temáticos`, `Skills`, `Agentes de Cambio`, `La Fogata`, `Editor de archivos`, `Acerca de`, `Descarga`) + modo oscuro + `Menú`.
+- **6 Espacios principales en cabecera (`.desktop-quick-nav`):** `Inicio`, `Biblioteca`, `Guía y Ejes`, `Skills`, `Editor de archivos`, `Comunidad`, más botón de Modo oscuro, Guardados, Ajustes y `Menú` (`#navegacion-principal`).
+- **Apartados secundarios en Menú (`#navegacion-principal`):** agrupa `Descarga` (`data-bt-view="descarga"`), `¿Qué es BiblioTech?` (`data-bt-view="acerca"`), `Guía de bienvenida y QR` y `Reportar error o bug`. Los enlaces antiguos (`ejes`, `fogata`, `agentes`, `app`) permanecen compatibles vía alias en `btSwitchView()`.
+- **Sistema único de controles (v11.0.0):**
+  - **3 variantes canónicas de botón:** `.bt-btn--primary`, `.bt-btn--secondary` y `.bt-btn--ghost` (más `.bt-icon-btn` cuadrada para barra superior).
+  - **1 sistema unificado de pestañas (`.bt-tabs`):** contenedor redondeado tipo píldora segmentada con una sola fila de botones activos de alto contraste en claro y `html[data-camp-mode="true"]`.
+  - **1 patrón de cajones plegables (`.bt-disclosure`):** filtros de Buscador (`#btTopicsDisclosure`), Biblioteca (`#btLibFiltersDisclosure`), Catálogo (`#btCatFiltersDisclosure`), Hashtags de La Fogata (`#btForumTagsDisclosure`), los 4 laboratorios PJOS (`#btLabSaludDetails`, `#btLabSmartDetails`, `#btLabAmbienteDetails`, `#btLabPazDetails`), Asistente/Progresión/Bóveda en Editor y Silbato/Fogatas/Reto en Skills.
+- **Guía y Ejes (`guia`):** sub-barra `#btGuideSubnav` con 4 pestañas (`Secciones y Guía`, `Ejes Temáticos`, `Trámites y Portales`, `Cambios PJOS`). En `Ejes Temáticos` (`#ejes-pjos`), los 4 ejes muestran sus colores reales (`salud` azul/cian `#0284c7`, `habilidades` naranja `#ea580c`, `ambiente` verde `#16a34a`, `paz` rosa/magenta `#db2777`) y despliegan sus 4 laboratorios bajo `.bt-disclosure`.
+- **Skills (`skills`):** consolidado en **5 pestañas** 100% offline (`Claves y Silbato`, `Nudos`, `Tu Mochila`, `Campismo y Pistas`, `Botiquín y Reto`) con 20 claves interactivas, Silbato ASMAC en `#btWhistleDisclosure`, 10 nudos y amarres SVG reales `280x150`, mochila anatómica SVG con cargas exactas, Brújula/Pistas/Fogatas y Botiquín/Reto.
+- **Comunidad (`comunidad`):** selector `#btCommunityTabs` con `La Fogata` (`fogata`) y `Agentes de Cambio.MX` (`agentes`) en versión editorial con fotografía protagonista real.
 - **Modal de Novedades (`#whatsNewModal`):** se muestra automáticamente tras cada actualización de versión (`bt_last_seen_version_v1`) a quienes ya vieron la Bienvenida, organizado en bloques visuales (`Añadido`, `Mejorado`, `Cambiado y corregido`, `Eliminado`).
-- **Dock inferior móvil (`#unifiedBottomDock`):** exactamente 5 botones equilibrados (`Inicio`, `Biblioteca`, `Fogata`, `Archivos`, `Guardados`) con `flex: 1 1 0; min-width: 0`.
+- **Dock inferior móvil (`#unifiedBottomDock`):** exactamente **5 botones** equilibrados (`Inicio`, `Biblioteca`, `Guía`, `Archivos`, `Guardados` manteniendo `#dockBtnSaved` para Capacitor Android) con `flex: 1 1 0; min-width: 0`. Ajustes vive limpio en `#btnHeaderSettings` de la cabecera.
 - **Controles de sub-vista:**
-  - Biblioteca (`#btLibraryModeBar`): segmented control corto (`Estantes (883)` / `Catálogo y Filtros`) + botón `Mis Guardados y Notas`. Paginación uniforme de **12 archivos por defecto** y carga progresiva de `+12` con botón `Cargar más archivos`. Subcategorías contraídas en `Destacados`/`Todas` y abiertas automáticamente al entrar en un estante/categoría específica (`FAES`, `Especialidades FES`, etc.).
-  - Guía Scout (`#btGuideSubnav`): barra de píldoras desplazable con 6 sub-pestañas (`Todo`, `Guía de Uso`, `Secciones`, `Servicios y Trámites`, `Cambios en Esquemas`, `App y Offline`), con acordeones `<details class="bt-acc-card">` desplegados por defecto y contraíbles.
+  - Biblioteca (`#btLibraryModeBar`): segmented control corto (`Estantes (883)` / `Catálogo y Filtros`) + paginación uniforme de **12 archivos por defecto** y carga progresiva `+12`. Filters y subcategorías viven plegados al primer vistazo.
+  - Guía Scout (`#btGuideSubnav`): píldoras desplazables en 1 línea (`Secciones y Guía`, `Ejes Temáticos`, `Trámites y Portales`, `Cambios PJOS`) con acordeones `<details class="bt-acc-card">` desplegados por defecto y contraíbles.
 
 ---
 

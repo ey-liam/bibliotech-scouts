@@ -604,6 +604,7 @@ async function initApp() {
       btEnsureCatalogRendered();
     } else if (STATE.activeWorkspaceView === "guia") {
       btEnsureVersionChainsRendered();
+      if (typeof window.__btRefreshPjosPicker === "function") window.__btRefreshPjosPicker();
     } else {
       const scheduleIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 180));
       scheduleIdle(() => {
@@ -774,30 +775,35 @@ const BT_SECTION_VIEW_MAP = {
   btWorkspaceHub: { view: "inicio" },
   biblioteca: { view: "biblioteca", libMode: "shelves" },
   explorar: { view: "biblioteca", libMode: "catalog" },
-  "ejes-pjos": { view: "ejes" },
-  ejes: { view: "ejes" },
+  "guia-inicio": { view: "guia", guideTab: "secciones" },
+  secciones: { view: "guia", guideTab: "secciones" },
+  "ejes-pjos": { view: "guia", guideTab: "ejes" },
+  ejes: { view: "guia", guideTab: "ejes" },
+  servicios: { view: "guia", guideTab: "servicios" },
+  cambios: { view: "guia", guideTab: "cambios" },
   skills: { view: "skills" },
   claves: { view: "skills", skillsTab: "claves" },
+  silbato: { view: "skills", skillsTab: "silbato" },
   nudos: { view: "skills", skillsTab: "nudos" },
   mochila: { view: "skills", skillsTab: "mochila" },
   pistas: { view: "skills", skillsTab: "pistas" },
-  botiquin: { view: "skills", skillsTab: "botiquin" },
   fogatas: { view: "skills", skillsTab: "fogatas" },
-  silbato: { view: "skills", skillsTab: "silbato" },
-  "guia-inicio": { view: "guia", guideTab: "guia-inicio" },
-  acerca: { view: "acerca" },
-  agentes: { view: "agentes" },
-  secciones: { view: "guia", guideTab: "secciones" },
-  servicios: { view: "guia", guideTab: "servicios" },
-  cambios: { view: "guia", guideTab: "cambios" },
-  app: { view: "guia", guideTab: "app" },
-  foro: { view: "fogata" },
-  "editor-formatos": { view: "formatos" }
+  botiquin: { view: "skills", skillsTab: "botiquin" },
+  "editor-formatos": { view: "formatos" },
+  formatos: { view: "formatos" },
+  comunidad: { view: "comunidad", communityTab: "fogata" },
+  foro: { view: "comunidad", communityTab: "fogata" },
+  fogata: { view: "comunidad", communityTab: "fogata" },
+  agentes: { view: "comunidad", communityTab: "agentes" },
+  app: { view: "descarga" },
+  descarga: { view: "descarga" },
+  acerca: { view: "acerca" }
 };
 
 STATE.activeWorkspaceView = "inicio";
 STATE.activeLibraryMode = "shelves";
-STATE.activeGuideTab = "all";
+STATE.activeGuideTab = "secciones";
+STATE.activeCommunityTab = "fogata";
 
 function btSetLibraryMode(mode = "shelves") {
   const safeMode = mode === "catalog" ? "catalog" : "shelves";
@@ -813,6 +819,28 @@ function btSetLibraryMode(mode = "shelves") {
   });
 }
 
+function btSetCommunityTab(tab = "fogata") {
+  const safeTab = tab === "agentes" ? "agentes" : "fogata";
+  STATE.activeCommunityTab = safeTab;
+  let activePill = null;
+  document.querySelectorAll("#btCommunityTabs [data-community-tab]").forEach((btn) => {
+    const isAct = btn.getAttribute("data-community-tab") === safeTab;
+    btn.classList.toggle("active", isAct);
+    btn.setAttribute("aria-selected", String(isAct));
+    if (isAct) activePill = btn;
+  });
+  if (activePill) btCenterTabInBar(activePill);
+  document.querySelectorAll("[data-bt-community-panel]").forEach((sec) => {
+    const pName = sec.getAttribute("data-bt-community-panel");
+    const visible = pName === safeTab;
+    sec.classList.toggle("bt-subpanel-hidden", !visible);
+    if (visible) {
+      sec.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.add("revealed"));
+    }
+  });
+  btSyncNavigationMenus();
+}
+
 function btCenterTabInBar(tabEl) {
   if (!tabEl || typeof tabEl.closest !== "function") return;
   const bar = tabEl.parentElement;
@@ -826,37 +854,16 @@ function btCenterTabInBar(tabEl) {
 
 function btSyncNavigationMenus() {
   const nextView = STATE.activeWorkspaceView || "inicio";
-  const activeGuide = STATE.activeGuideTab || "all";
 
   document.querySelectorAll(".desktop-quick-nav [data-bt-go-view]").forEach((link) => {
-    const linkView = link.getAttribute("data-bt-go-view");
-    const guideJump = link.getAttribute("data-bt-guide-jump");
-    let isAct = false;
-    if (guideJump === "app") {
-      isAct = nextView === "guia" && activeGuide === "app";
-    } else if (linkView === "guia") {
-      isAct = nextView === "guia" && activeGuide !== "app";
-    } else {
-      isAct = linkView === nextView;
-    }
+    const isAct = link.getAttribute("data-bt-go-view") === nextView;
     link.classList.toggle("active", isAct);
     if (isAct) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
 
   document.querySelectorAll("#navegacion-principal [data-bt-go-view]").forEach((link) => {
-    const linkView = link.getAttribute("data-bt-go-view");
-    const guideJump = link.getAttribute("data-bt-guide-jump");
-    let isAct = false;
-    if (nextView === "guia") {
-      if (activeGuide === "all") {
-        isAct = linkView === "guia" && guideJump === "guia-inicio";
-      } else {
-        isAct = linkView === "guia" && guideJump === activeGuide;
-      }
-    } else {
-      isAct = linkView === nextView;
-    }
+    const isAct = link.getAttribute("data-bt-go-view") === nextView;
     link.classList.toggle("active", isAct);
     if (isAct) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -870,8 +877,9 @@ function btSyncNavigationMenus() {
   });
 }
 
-function btSetGuideTab(tab = "all") {
-  const safeTab = tab || "all";
+function btSetGuideTab(tab = "secciones") {
+  const normalized = tab === "guia-inicio" || !tab ? "secciones" : tab;
+  const safeTab = ["secciones", "ejes", "servicios", "cambios", "all"].includes(normalized) ? normalized : "secciones";
   STATE.activeGuideTab = safeTab;
   let activePill = null;
   document.querySelectorAll("#btGuideSubnav [data-guide-tab]").forEach((btn) => {
@@ -889,12 +897,33 @@ function btSetGuideTab(tab = "all") {
       sec.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.add("revealed"));
     }
   });
+  if ((safeTab === "ejes" || safeTab === "all") && typeof window.__btRefreshPjosPicker === "function") {
+    window.__btRefreshPjosPicker();
+  }
   btSyncNavigationMenus();
 }
 
 function btSwitchView(viewName, options = {}) {
-  const validViews = new Set(["inicio", "biblioteca", "ejes", "skills", "guia", "agentes", "fogata", "formatos", "acerca"]);
-  const nextView = validViews.has(viewName) ? viewName : "inicio";
+  let resolvedView = viewName;
+  let resolvedGuideTab = options.guideTab;
+  let resolvedCommunityTab = options.communityTab;
+
+  if (resolvedView === "ejes") {
+    resolvedView = "guia";
+    if (!resolvedGuideTab) resolvedGuideTab = "ejes";
+  } else if (resolvedView === "fogata" || resolvedView === "foro") {
+    resolvedView = "comunidad";
+    if (!resolvedCommunityTab) resolvedCommunityTab = "fogata";
+  } else if (resolvedView === "agentes") {
+    resolvedView = "comunidad";
+    if (!resolvedCommunityTab) resolvedCommunityTab = "agentes";
+  } else if (resolvedView === "app" || resolvedGuideTab === "app") {
+    resolvedView = "descarga";
+    resolvedGuideTab = undefined;
+  }
+
+  const validViews = new Set(["inicio", "biblioteca", "guia", "skills", "formatos", "comunidad", "descarga", "acerca"]);
+  const nextView = validViews.has(resolvedView) ? resolvedView : "inicio";
   STATE.activeWorkspaceView = nextView;
 
   if (nextView !== "skills" && typeof window.__btStopSkillAudio === "function") {
@@ -915,12 +944,6 @@ function btSwitchView(viewName, options = {}) {
     if (typeof btEnsureCatalogRendered === "function") btEnsureCatalogRendered();
     btSetLibraryMode(options.libMode || STATE.activeLibraryMode || "shelves");
   }
-  if (nextView === "ejes") {
-    if (typeof window.__btRefreshPjosPicker === "function") window.__btRefreshPjosPicker();
-    if (options.ejesTab && typeof window.__btSelectEjesTab === "function") {
-      window.__btSelectEjesTab(options.ejesTab);
-    }
-  }
   if (nextView === "skills") {
     if (options.skillsTab) STATE.activeSkillsTab = options.skillsTab;
     const targetSkillTab = options.skillsTab || STATE.activeSkillsTab || "claves";
@@ -930,7 +953,14 @@ function btSwitchView(viewName, options = {}) {
   }
   if (nextView === "guia") {
     if (typeof btEnsureVersionChainsRendered === "function") btEnsureVersionChainsRendered();
-    btSetGuideTab(options.guideTab !== undefined ? options.guideTab : (STATE.activeGuideTab || "all"));
+    if (typeof window.__btRefreshPjosPicker === "function") window.__btRefreshPjosPicker();
+    btSetGuideTab(resolvedGuideTab !== undefined ? resolvedGuideTab : (STATE.activeGuideTab || "secciones"));
+    if (options.ejesTab && typeof window.__btSelectEjesTab === "function") {
+      window.__btSelectEjesTab(options.ejesTab);
+    }
+  }
+  if (nextView === "comunidad") {
+    btSetCommunityTab(resolvedCommunityTab || STATE.activeCommunityTab || "fogata");
   }
 
   btSyncNavigationMenus();
@@ -956,6 +986,11 @@ function btSwitchView(viewName, options = {}) {
   if (options.scrollToId) {
     const targetEl = document.getElementById(options.scrollToId);
     if (targetEl) {
+      let parentDet = targetEl.closest("details");
+      while (parentDet) {
+        parentDet.open = true;
+        parentDet = parentDet.parentElement ? parentDet.parentElement.closest("details") : null;
+      }
       window.requestAnimationFrame(() => {
         targetEl.scrollIntoView({ behavior: options.instant ? "instant" : "smooth", block: "start" });
       });
@@ -973,6 +1008,7 @@ function btNavigateToSection(sectionId, options = {}) {
     btSwitchView(mapping.view, {
       libMode: options.libMode || mapping.libMode,
       guideTab: options.guideTab !== undefined ? options.guideTab : mapping.guideTab,
+      communityTab: options.communityTab !== undefined ? options.communityTab : mapping.communityTab,
       skillsTab: options.skillsTab || mapping.skillsTab,
       scrollToId: cleanId === "inicio" ? "" : cleanId,
       scrollTop: cleanId === "inicio",
@@ -1014,24 +1050,20 @@ function setupWorkspaceViews() {
       const targetView = viewTrigger.getAttribute("data-bt-go-view");
       const libJump = viewTrigger.getAttribute("data-bt-lib-jump");
       const guideJump = viewTrigger.getAttribute("data-bt-guide-jump");
+      const commJump = viewTrigger.getAttribute("data-bt-community-tab") || viewTrigger.getAttribute("data-bt-community-jump");
       const skillsJump = viewTrigger.getAttribute("data-bt-skills-tab");
       const href = viewTrigger.getAttribute("href") || "";
       const hashId = href.startsWith("#") ? href.slice(1) : "";
 
       const opts = {
         libMode: libJump || undefined,
-        guideTab: guideJump !== null ? guideJump : (targetView === "guia" ? "all" : undefined),
+        guideTab: guideJump !== null ? guideJump : undefined,
+        communityTab: commJump || undefined,
         skillsTab: skillsJump || undefined,
         scrollToId: hashId === "buscador" ? "buscador" : ""
       };
-      if (guideJump === "app" && (window.Capacitor || window.innerWidth <= 920)) {
-        if (window.Capacitor && window.__btNativeBridge && typeof window.__btNativeBridge.openModal === "function") {
-          window.__btNativeBridge.openModal("files");
-        } else if (typeof window.__btOpenSettingsModal === "function") {
-          window.__btOpenSettingsModal("offline");
-        } else {
-          btSwitchView(targetView, opts);
-        }
+      if ((targetView === "descarga" || guideJump === "app") && window.Capacitor && window.__btNativeBridge && typeof window.__btNativeBridge.openModal === "function") {
+        window.__btNativeBridge.openModal("files");
       } else {
         btSwitchView(targetView, opts);
       }
@@ -1060,10 +1092,18 @@ function setupWorkspaceViews() {
     });
   });
 
-  // Sub-pestañas en vista Guía y Movimiento Scout
+  // Sub-pestañas en vista Guía y Ejes Temáticos
   document.querySelectorAll("#btGuideSubnav [data-guide-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       btSetGuideTab(btn.getAttribute("data-guide-tab"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  // Sub-pestañas en vista Comunidad (La Fogata + Agentes de Cambio.MX)
+  document.querySelectorAll("#btCommunityTabs [data-community-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      btSetCommunityTab(btn.getAttribute("data-community-tab"));
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
@@ -1078,7 +1118,7 @@ function setupWorkspaceViews() {
     if (hashId && BT_SECTION_VIEW_MAP[hashId]) {
       btNavigateToSection(hashId, { instant: true });
       initialApplied = true;
-    } else if (vParam && ["inicio", "biblioteca", "ejes", "skills", "guia", "agentes", "fogata", "formatos", "acerca"].includes(vParam)) {
+    } else if (vParam && ["inicio", "biblioteca", "ejes", "skills", "guia", "agentes", "fogata", "foro", "comunidad", "formatos", "descarga", "app", "acerca"].includes(vParam)) {
       btSwitchView(vParam, { instant: true, updateUrl: false, skillsTab: skillParam || undefined });
       initialApplied = true;
     }
@@ -6345,8 +6385,6 @@ function bindEvents() {
   }
 
   BiblioFeel.initCampMode();
-  BiblioFeel.init3DTilt();
-  BiblioFeel.initAmbientCanvas();
   setupModalSwipeGestures();
   setupAdcEjesInteractivity();
   setupUnifiedDock();
@@ -7553,13 +7591,13 @@ function setupIosExperience() {
   setupGlobalShortcuts();
 }
 
-const APP_WEB_VERSION = "10.5.0";
-const APP_MOBILE_VERSION = "4.5.0";
+const APP_WEB_VERSION = "11.0.0";
+const APP_MOBILE_VERSION = "5.0.0";
 const APP_COOKIE_SCHEMA = "9.7";
 const BT_SEEN_VERSION_KEY = "bt_seen_app_version_v1";
 const BT_COOKIE_SCHEMA_KEY = "bt_cookie_schema_v1";
 const BT_ACK_REMOTE_VER_KEY = "bt_ack_remote_version_v1";
-const WEB_OFFLINE_CACHE = "bibliotech-scout-v66";
+const WEB_OFFLINE_CACHE = "bibliotech-scout-v67";
 const WEB_OFFLINE_META_KEY = "bt_web_offline_meta_v1";
 
 function setupVersionAndUpdateChecker() {
@@ -14355,13 +14393,14 @@ const BT_UI_I18N = {
     navLibrary: "Biblioteca",
     navAxes: "Ejes Temáticos",
     navSkills: "Skills",
-    navGuide: "Guía",
+    navGuide: "Guía y Ejes",
+    navCommunity: "Comunidad",
     navAgents: "Agentes de Cambio",
     navForum: "La Fogata",
     navEditor: "Editor de archivos",
-    navAbout: "Acerca de",
+    navAbout: "¿Qué es BiblioTech?",
     navApp: "Descarga",
-    dockLabels: ["Inicio", "Biblioteca", "Fogata", "Archivos", "Guardados", "Ajustes"],
+    dockLabels: ["Inicio", "Biblioteca", "Guía", "Archivos", "Guardados"],
     heroTitle: "Consulta dudas Scout en documentos oficiales",
     heroDesc:
       "Manuales, 220 fichas FAES, 82 especialidades FES, plantillas RECME, reglamentos y convocatorias vigentes con su fuente exacta. Pensado para todas las secciones y adultos.",
@@ -14427,13 +14466,14 @@ const BT_UI_I18N = {
     navLibrary: "Library",
     navAxes: "Thematic Axes",
     navSkills: "Skills",
-    navGuide: "Guide",
+    navGuide: "Guide & Axes",
+    navCommunity: "Community",
     navAgents: "Change Agents",
     navForum: "Campfire",
     navEditor: "File Editor",
-    navAbout: "About",
+    navAbout: "What is BiblioTech?",
     navApp: "Download",
-    dockLabels: ["Home", "Library", "Campfire", "Files", "Saved", "Settings"],
+    dockLabels: ["Home", "Library", "Guide", "Files", "Saved"],
     heroTitle: "Search Scout questions in official documents",
     heroDesc:
       "Manuals, 220 FAES cards, 82 FES specialties, RECME templates, bylaws and active national bulletins with exact citations for every Scout section and adults.",
@@ -14514,14 +14554,12 @@ function applyUiLanguage(lang = "es", persist = true) {
 
   setText('.desktop-quick-nav [data-bt-go-view="inicio"]', dict.navHome);
   setText('.desktop-quick-nav [data-bt-go-view="biblioteca"]', dict.navLibrary);
-  setText('.desktop-quick-nav [data-bt-go-view="ejes"]', dict.navAxes);
+  setText('.desktop-quick-nav [data-bt-go-view="guia"]', dict.navGuide);
   setText('.desktop-quick-nav [data-bt-go-view="skills"]', dict.navSkills);
-  setText('.desktop-quick-nav [data-bt-go-view="guia"]:not(.nav-link-app)', dict.navGuide);
-  setText('.desktop-quick-nav [data-bt-go-view="agentes"]', dict.navAgents);
-  setText('.desktop-quick-nav [data-bt-go-view="fogata"]', dict.navForum);
   setText('.desktop-quick-nav [data-bt-go-view="formatos"]', dict.navEditor);
-  setText('.desktop-quick-nav [data-bt-go-view="acerca"]', dict.navAbout);
-  setText('.desktop-quick-nav .nav-link-app', dict.navApp);
+  setText('.desktop-quick-nav [data-bt-go-view="comunidad"]', dict.navCommunity);
+  setText('#navegacion-principal [data-bt-go-view="descarga"]', dict.navApp);
+  setText('#navegacion-principal [data-bt-go-view="acerca"]', dict.navAbout);
 
   const dockSpans = document.querySelectorAll("#unifiedBottomDock .bt-dock-item span:not(.bt-dock-badge)");
   dockSpans.forEach((sp, i) => {
@@ -15512,32 +15550,26 @@ function setupPjosAxesHub() {
     }
   };
 
-  // Sub-pestañas del espacio #ejes-pjos
-  const tabBtns = Array.from(sectionEl.querySelectorAll("[data-ejes-tab]"));
-  const panes = Array.from(sectionEl.querySelectorAll("[data-ejes-pane]"));
+  // Enlaces retrocompatibles hacia las 4 herramientas interactivas de #ejes-pjos (ahora en <details class="bt-disclosure">)
+  const LAB_DETAILS_MAP = {
+    salud: "btLabSaludDetails",
+    habilidades: "btLabSmartDetails",
+    ambiente: "btLabAmbienteDetails",
+    paz: "btLabPazDetails"
+  };
   const selectEjesTab = (tabId) => {
-    const safe = ["explorar", "salud", "ambiente", "paz", "habilidades"].includes(tabId) ? tabId : "explorar";
-    let activeTabEl = null;
-    tabBtns.forEach((b) => {
-      const act = b.getAttribute("data-ejes-tab") === safe;
-      b.classList.toggle("active", act);
-      b.setAttribute("aria-selected", String(act));
-      if (act) activeTabEl = b;
-    });
-    if (activeTabEl) btCenterTabInBar(activeTabEl);
-    panes.forEach((p) => {
-      p.classList.toggle("hidden", p.getAttribute("data-ejes-pane") !== safe);
-    });
-    if (safe === "ambiente") renderEcoDashboard();
+    const detId = LAB_DETAILS_MAP[tabId];
+    if (!detId) return;
+    const det = document.getElementById(detId);
+    if (det) {
+      det.open = true;
+      if (tabId === "ambiente") renderEcoDashboard();
+      window.requestAnimationFrame(() => {
+        det.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
   };
   window.__btSelectEjesTab = selectEjesTab;
-
-  tabBtns.forEach((b) => {
-    b.addEventListener("click", () => {
-      selectEjesTab(b.getAttribute("data-ejes-tab"));
-      if (typeof BtSoundEngine !== "undefined") BtSoundEngine.play("click");
-    });
-  });
 
   // Panel 1: Selector de los 4 Ejes y ficha oficial detallada
   let activeAxisKey = "salud";
@@ -16247,7 +16279,12 @@ function setupScoutSkillsHub() {
   const sectionEl = document.getElementById("skills");
   if (!sectionEl) return;
 
-  const SKILL_TABS = ["claves", "nudos", "mochila", "pistas", "botiquin", "fogatas", "silbato", "reto"];
+  const SKILL_TABS = ["claves", "nudos", "mochila", "pistas", "botiquin"];
+  const SKILL_TAB_ALIASES = {
+    silbato: { tab: "claves", detailsId: "btWhistleDisclosure" },
+    fogatas: { tab: "pistas", detailsId: "btFiresDisclosure" },
+    reto: { tab: "botiquin", detailsId: "btQuizDisclosure" }
+  };
   const tabBtns = Array.from(sectionEl.querySelectorAll("#btSkillsTabs [data-skills-tab]"));
   const panes = Array.from(sectionEl.querySelectorAll("[data-skills-pane]"));
 
@@ -16393,7 +16430,9 @@ function setupScoutSkillsHub() {
   };
 
   const selectSkillsTab = (tabId) => {
-    const safe = SKILL_TABS.includes(tabId) ? tabId : "claves";
+    const alias = SKILL_TAB_ALIASES[tabId];
+    const resolved = alias ? alias.tab : tabId;
+    const safe = SKILL_TABS.includes(resolved) ? resolved : "claves";
     STATE.activeSkillsTab = safe;
     stopSkillAudio();
     let activeTabEl = null;
@@ -16407,6 +16446,13 @@ function setupScoutSkillsHub() {
     panes.forEach((p) => {
       p.classList.toggle("hidden", p.getAttribute("data-skills-pane") !== safe);
     });
+    if (alias && alias.detailsId) {
+      const det = document.getElementById(alias.detailsId);
+      if (det) {
+        det.open = true;
+        window.requestAnimationFrame(() => det.scrollIntoView({ behavior: "smooth", block: "start" }));
+      }
+    }
   };
   window.__btSelectSkillsTab = selectSkillsTab;
 
@@ -18910,6 +18956,32 @@ function setupAutofillQrSharing() {
 
 const BT_RELEASE_NOTES = [
   {
+    id: "11.0.0",
+    version: "Web v11.0.0 / APK v5.0.0",
+    date: "14/12/2026",
+    sections: {
+      added: [
+        "Diseño Editorial Scout desde cero en las 6 vistas principales (Inicio, Biblioteca, Guía y Ejes, Skills, Editor de archivos y Comunidad) más accesos ordenados en Menú (Descarga y ¿Qué es BiblioTech?).",
+        "Motor unificado de botones (3 variantes limpias), sistema único de pestañas .bt-tabs, cajones desplegables .bt-disclosure y fotografías reales protagonistas en Hero, Guía y Agentes de Cambio."
+      ],
+      improved: [
+        "Skills consolidado en 5 pestañas ágiles integrando Silbato en Claves, Fogatas en Campismo y Pistas, y Reto en Botiquín sin saturar barras.",
+        "Guía y Ejes unidos bajo un solo espacio con sus 4 laboratorios PJOS plegables, Editor con barra compacta de Asistente, Progresión y Bóveda, y barra móvil de 5 botones equilibrada."
+      ],
+      changed: [
+        "La Fogata y Agentes de Cambio.MX ahora conviven en el espacio Comunidad con selector directo, mientras Descarga y ¿Qué es BiblioTech? viven limpios en el Menú."
+      ],
+      removed: [
+        "Se retiraron el lienzo de partículas ambientales, adornos inclinados, hexágonos 3D rotativos y decenas de filtros visuales siempre expandidos que competían por atención."
+      ]
+    },
+    items: [
+      "Reestructuración completa a 6 espacios principales, barra móvil de 5 botones y sistema visual Editorial Scout.",
+      "Controles unificados (3 variantes de botón, pestañas .bt-tabs y cajones desplegables) con transiciones 60 fps.",
+      "Integración de Ejes Temáticos en Guía, Comunidad (La Fogata + Agentes de Cambio.MX) y Skills en 5 pestañas."
+    ]
+  },
+  {
     version: "Web v10.5.0 / APK v4.5.0",
     date: "29/11/2026",
     sections: {
@@ -19410,7 +19482,7 @@ function setupSettingsHub() {
   if (btnSettingsJumpAppSection) {
     btnSettingsJumpAppSection.addEventListener("click", () => {
       closeSettingsModal();
-      btSwitchView("guia", { guideTab: "app" });
+      btSwitchView("descarga");
     });
   }
 
