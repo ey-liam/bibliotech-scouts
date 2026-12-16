@@ -3,7 +3,7 @@
 **Proyecto sin fines de lucro · Creador:** Liam Durán · Comunidad de Caminantes · Provincia Tláhuac-Xochimilco  
 **Contacto:** `rdc.tlxh@gmail.com`  
 **Fuentes documentales:** Documentos oficiales de la Asociación de Scouts de México, A.C. (ASMAC) y World Scouting (WOSM)  
-**Base de datos:** 15/12/2026 • **Versión:** `11.2.0` (Web) • `5.2.0` Mobile  
+**Base de datos:** 15/12/2026 • **Versión:** `11.3.0` (Web) • `5.3.0` Mobile  
 **Sitio web público:** https://ey-liam.github.io/bibliotech-scouts/  
 **App Android oficial (APK):** https://github.com/ey-liam/bibliotech-scouts-app/releases
 
@@ -11,12 +11,12 @@
 
 ## 1. Qué es BiblioTech Scout y cómo funciona
 
-**BiblioTech Scout** es una plataforma educativa, gratuita y de código abierto diseñada para consultar en segundos manuales, fichas FES, acciones educativas FAES, plantillas RECME, reglamentos, libros históricos, los **Ejes Temáticos del PJOS**, herramientas interactivas de **Skills** (*5 pestañas integradas: Claves y Silbato ASMAC, Nudos y Amarres SVG reales 280x150, Tu Mochila con Campamento/Ataque/Bolsillo, Campismo/Pistas/Fogatas y Botiquín/Reto*), avisos vigentes y preguntas frecuentes oficiales del escultismo nacional e internacional, siempre mostrando la fuente exacta y nomenclatura oficial de donde proviene cada dato.
+**BiblioTech Scout** es una plataforma educativa, gratuita y de código abierto diseñada para consultar en segundos manuales, fichas FES, acciones educativas FAES, plantillas RECME, reglamentos, libros históricos, los **Ejes Temáticos del PJOS**, herramientas interactivas de **Skills** (*5 pestañas integradas: Claves y Silbato ASMAC, 10 Nudos y Amarres en láminas paso a paso de alta definición `.webp` con ampliador interactivo, Tu Mochila con Campamento/Ataque/Bolsillo, Campismo/Pistas/Fogatas y Botiquín/Reto*), avisos vigentes y preguntas frecuentes oficiales del escultismo nacional e internacional, siempre mostrando la fuente exacta y nomenclatura oficial de donde proviene cada dato.
 
-- **No requiere descarga obligatoria:** Todas las herramientas de búsqueda (`21,316` preguntas y respuestas verificadas con enlaces cruzados entre documentos), el catálogo oficial (`883` documentos oficiales visibles, `1,035` entradas indexadas y `664` con nomenclatura oficial ASMAC/WOSM), los 8 espacios principales independientes (**Inicio**, **Guía**, **Biblioteca**, **Ejes Temáticos**, **Skills**, **Editor de archivos**, **Agentes de Cambio** y **La Fogata**), el modo oscuro, el visor PDF por página con streaming inteligente para archivos pesados (`50 MB` a `300+ MB`), y el Editor de archivos (16 plantillas oficiales conectadas directo desde el visor con `Llenar en Editor`, firma digital multifirmante y tinta azul oficial) funcionan directamente desde cualquier navegador de escritorio, tablet o celular.
+- **Acceso inmediato desde navegador:** Todas las herramientas de búsqueda (`21,316` consultas documentadas con enlaces cruzados), el catálogo oficial (`883` documentos oficiales visibles, `1,035` entradas indexadas y `664` con nomenclatura oficial ASMAC/WOSM), los 8 espacios principales independientes (**Inicio**, **Guía**, **Biblioteca**, **Ejes Temáticos**, **Skills**, **Editor de archivos**, **Agentes de Cambio** y **La Fogata**), el modo oscuro, el visor PDF por página con streaming inteligente para archivos pesados (`50 MB` a `300+ MB`), y el Editor de archivos (16 plantillas oficiales conectadas directo desde el visor con `Llenar en Editor`, firma digital multifirmante y tinta azul oficial) funcionan directamente desde cualquier navegador de escritorio, tablet o celular.
 - **Uso sin conexión (Offline):**
-  - En **iPhone / iPad (iOS Safari):** se instala gratis como Web App desde *Compartir → Agregar a inicio* con ícono compatible con iOS (`img/apple-touch-icon.png`) y caché PWA (`sw.js` `v69`).
-  - En **Android (APK oficial `v5.2.0`):** la app nativa empaca las `21,316` preguntas e interfaz para abrirlas sin internet y añade gestor de descargas offline de los `883` documentos oficiales.
+  - En **iPhone / iPad (iOS Safari):** se instala gratis como Web App desde *Compartir → Agregar a inicio* con ícono compatible con iOS (`img/apple-touch-icon.png`) y caché PWA (`sw.js` `v70`).
+  - En **Android (APK oficial `v5.3.0`):** la app nativa empaca el acervo e interfaz para abrirlos en todo momento y añade gestor de descargas offline de los `883` documentos oficiales.
 
 ---
 

@@ -4718,7 +4718,7 @@ function renderSpreadsheetReaderView(doc, sheetPkg, dlUrl, viewUrl, fullTextCont
         <div>
           <span class="xlsx-kicker">HOJA DE CÁLCULO INTERACTIVA (${escapeHtml(doc.ext)}) • ${sheets.length} ${sheets.length === 1 ? "HOJA" : "HOJAS"}</span>
           <h3 class="xlsx-reader-title">${escapeHtml(doc.title)}</h3>
-          <p class="xlsx-reader-sub">${escapeHtml(doc.filename)} · Vista en tabla sin conexión lista para consultar</p>
+          <p class="xlsx-reader-sub">${escapeHtml(doc.filename)} · Vista en tabla interactiva</p>
         </div>
         <div class="xlsx-reader-actions">
           <a href="${dlUrl}" download="${escapeHtml(cleanDownloadFilename(doc))}" data-dl-doc="${escapeHtml(doc.id)}" class="btn-modal-primary">Descargar .xlsx</a>
@@ -7647,13 +7647,13 @@ function setupIosExperience() {
   setupGlobalShortcuts();
 }
 
-const APP_WEB_VERSION = "11.2.0";
-const APP_MOBILE_VERSION = "5.2.0";
+const APP_WEB_VERSION = "11.3.0";
+const APP_MOBILE_VERSION = "5.3.0";
 const APP_COOKIE_SCHEMA = "9.7";
 const BT_SEEN_VERSION_KEY = "bt_seen_app_version_v1";
 const BT_COOKIE_SCHEMA_KEY = "bt_cookie_schema_v1";
 const BT_ACK_REMOTE_VER_KEY = "bt_ack_remote_version_v1";
-const WEB_OFFLINE_CACHE = "bibliotech-scout-v69";
+const WEB_OFFLINE_CACHE = "bibliotech-scout-v70";
 const WEB_OFFLINE_META_KEY = "bt_web_offline_meta_v1";
 
 function setupVersionAndUpdateChecker() {
@@ -7863,6 +7863,17 @@ function setupWebOfflineManager() {
     "img/logo-flor.png",
     "img/logo-asmac.png",
     "img/logo-wosm.png",
+    "img/adc/logo.png",
+    "img/knots/rizo.webp",
+    "img/knots/escota.webp",
+    "img/knots/pescador.webp",
+    "img/knots/ballestrinque.webp",
+    "img/knots/as_guia.webp",
+    "img/knots/margarita.webp",
+    "img/knots/tensor.webp",
+    "img/knots/amarre_cuadrado.webp",
+    "img/knots/amarre_diagonal.webp",
+    "img/knots/amarre_tripode.webp",
     "img/apple-touch-icon.png",
     "img/qr-bibliotech.png",
     "img/qr-bibliotech.svg",
@@ -14457,13 +14468,13 @@ const BT_UI_I18N = {
     navAbout: "¿Qué es BiblioTech?",
     navApp: "Descarga",
     dockLabels: ["Inicio", "Biblioteca", "Guía", "Archivos", "Guardados"],
-    heroTitle: "Consulta y acervo documental Scout",
+    heroTitle: "BiblioTech Scout",
     heroDesc:
-      "Manuales, 220 fichas FAES, 82 especialidades FES, plantillas RECME, reglamentos y avisos vigentes con su fuente exacta para todas las secciones y adultos.",
+      "Manuales, fichas FAES, especialidades FES, plantillas RECME, reglamentos y herramientas de campo de ASMAC y World Scouting.",
     heroCta: "Buscar",
     searchKicker: "Buscador",
-    searchTitle: "Consulta documentos y dudas Scout",
-    searchNote: "Busca por tema, clave o pregunta frecuente para obtener respuesta y fuente oficial.",
+    searchTitle: "Buscador",
+    searchNote: "Busca por tema, clave o pregunta frecuente.",
     searchPlaceholder: "Buscar por tema, clave o trámite... ej. Grupo Scout, SISAS, CNRC",
     searchBtn: "Consultar",
     randomBtn: "Preguntas al azar",
@@ -14529,13 +14540,13 @@ const BT_UI_I18N = {
     navAbout: "What is BiblioTech?",
     navApp: "Download",
     dockLabels: ["Home", "Library", "Guide", "Files", "Saved"],
-    heroTitle: "Official Scout documentation in one place",
+    heroTitle: "BiblioTech Scout",
     heroDesc:
-      "Manuals, 220 FAES cards, 82 FES specialties, RECME templates, bylaws and active bulletins with exact citations across all sections and adults.",
+      "Manuals, FAES cards, FES specialties, RECME templates, bylaws and field tools from ASMAC and World Scouting.",
     heroCta: "Search",
     searchKicker: "Search",
-    searchTitle: "Search Scout documents and topics",
-    searchNote: "Search by topic, code or frequent question to view the answer and official source.",
+    searchTitle: "Search",
+    searchNote: "Search by topic, code or frequent question.",
     searchPlaceholder: "Search by topic, code or form... e.g. Grupo Scout, SISAS, CNRC, P9.2",
     searchBtn: "Search",
     randomBtn: "Random questions",
@@ -14623,7 +14634,7 @@ function applyUiLanguage(lang = "es", persist = true) {
     if (dict.dockLabels[i]) sp.textContent = dict.dockLabels[i];
   });
 
-  setText(".hero-title", dict.heroTitle);
+  setText(".hero-title-main", dict.heroTitle);
   setText(".hero-description", dict.heroDesc);
   const heroBtn = document.querySelector(".btn-hero-primary");
   if (heroBtn) {
@@ -17474,29 +17485,13 @@ function setupScoutSkillsHub() {
   renderCipher();
 
   // --------------------------------------------------------------------------
-  // 2. NUDOS Y AMARRES SVG CON CAPAS DE CRUCE REALES (viewBox 280x150)
+  // 2. NUDOS Y AMARRES EN ALTA DEFINICIÓN (.webp) + AMPLIADOR INTERACTIVO
   // --------------------------------------------------------------------------
-  const ROPE_A = "#8b5cf6";
-  const ROPE_B = "#f59e0b";
-
-  const strand = (d, col, w = 8.2) =>
-    `<path d="${d}" stroke="var(--bt-stage-bg, #eef2f7)" stroke-width="${w + 5.6}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="${d}" stroke="rgba(15,23,42,0.52)" stroke-width="${w + 1.8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="${d}" stroke="rgba(255,255,255,0.34)" stroke-width="${Math.max(1.6, w - 5.2)}" stroke-dasharray="2.5 5.5" fill="none" stroke-linecap="round"/>`;
-
-  const over = (d, col, w = 8.2) => strand(d, col, w);
-
-  const arrowPath = (d, col = "#0ea5e9") =>
-    `<path d="${d}" stroke="${col}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#btKnotArrow)"/>`;
-
+  // Helper de troncos reutilizado por #btFiresGrid
   const timber = (x1, y1, x2, y2, w = 20) =>
     `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#451a03" stroke-width="${w + 2.2}" stroke-linecap="round"/>` +
     `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9a4e1a" stroke-width="${w - 2}" stroke-linecap="round"/>` +
     `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d98a43" stroke-opacity="0.45" stroke-width="${Math.max(2, w - 10)}" stroke-linecap="round"/>`;
-
-  const labelTag = (x, y, txt) =>
-    `<text x="${x}" y="${y}" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" opacity="0.82">${txt}</text>`;
 
   const KNOTS_DATA = [
     {
@@ -17505,36 +17500,11 @@ function setupScoutSkillsHub() {
       cat: "unir",
       catLabel: "Unir",
       use: "Unir dos cabos del mismo grosor; queda plano y es fácil de desatar.",
+      img: "img/knots/rizo.webp",
       steps: [
-        {
-          tip: "Cruza el cabo derecho (dorado) por encima del izquierdo (morado) y mételo por debajo.",
-          svg:
-            strand("M 30 106 C 84 106, 114 82, 142 70 C 176 56, 208 42, 246 42", ROPE_A) +
-            strand("M 250 106 C 202 106, 182 80, 158 60 C 142 46, 118 52, 122 76 C 126 98, 92 42, 42 42", ROPE_B) +
-            over("M 96 88 C 112 80, 126 74, 138 69", ROPE_A) +
-            arrowPath("M 176 46 C 154 28, 132 32, 116 52") +
-            labelTag(44, 28, "Der. arriba") +
-            labelTag(236, 124, "Der. firme")
-        },
-        {
-          tip: "Ahora cruza el chicote izquierdo (dorado arriba) por encima del derecho y pásalo por el bucle.",
-          svg:
-            strand("M 30 106 C 84 106, 108 88, 132 82 C 156 76, 184 96, 206 58", ROPE_A) +
-            strand("M 250 106 C 198 106, 174 88, 148 82 C 122 76, 98 94, 76 58", ROPE_B) +
-            strand("M 206 58 C 186 34, 132 36, 118 62", ROPE_A) +
-            over("M 76 58 C 96 34, 152 36, 168 62", ROPE_B) +
-            arrowPath("M 164 68 C 152 82, 136 82, 126 68")
-        },
-        {
-          tip: "Tensa parejo: ambos senos quedan planos en espejo y cada punta sale paralela a su firme.",
-          svg:
-            strand("M 24 54 H 146 C 178 54, 178 96, 146 96 H 24", ROPE_A) +
-            strand("M 256 54 H 134 C 102 54, 102 96, 134 96 H 256", ROPE_B) +
-            over("M 92 54 H 132", ROPE_A) +
-            over("M 92 96 H 132", ROPE_A) +
-            labelTag(56, 36, "Firme + punta") +
-            labelTag(224, 36, "Firme + punta")
-        }
+        { tip: "Cruza el cabo derecho por encima del izquierdo y pásalo por debajo para formar el primer medio nudo." },
+        { tip: "Cruza ahora el izquierdo por encima del derecho y vuelve a pasarlo por el bucle en sentido inverso." },
+        { tip: "Tensa ambos firmes por igual: los dos senos abrazan en espejo y cada punta sale junto a su propio firme." }
       ]
     },
     {
@@ -17543,36 +17513,11 @@ function setupScoutSkillsHub() {
       cat: "unir",
       catLabel: "Unir",
       use: "Unir dos cabos de diferente grosor o cuerdas húmedas que trabajan bajo tensión.",
+      img: "img/knots/escota.webp",
       steps: [
-        {
-          tip: "Forma un seno en U con la cuerda gruesa (morada) y sube la punta delgada por dentro del ojo.",
-          svg:
-            strand("M 258 118 C 206 118, 166 106, 152 96 C 148 84, 148 76, 148 68", ROPE_B, 6.2) +
-            strand("M 22 50 H 152 C 188 50, 188 100, 152 100 H 74", ROPE_A, 10.5) +
-            over("M 148 92 V 68", ROPE_B, 6.2) +
-            arrowPath("M 148 62 C 146 42, 130 32, 114 38") +
-            labelTag(70, 32, "Cabo grueso") +
-            labelTag(212, 134, "Cabo delgado")
-        },
-        {
-          tip: "Cruza sobre la rama superior, rodea por detrás ambas patas de la U y vuelve por debajo.",
-          svg:
-            strand("M 258 118 C 206 118, 166 106, 154 96", ROPE_B, 6.2) +
-            strand("M 122 44 C 102 44, 102 108, 122 114", ROPE_B, 6.2) +
-            strand("M 22 50 H 152 C 188 50, 188 100, 152 100 H 74", ROPE_A, 10.5) +
-            over("M 154 96 C 148 72, 138 44, 122 44", ROPE_B, 6.2) +
-            arrowPath("M 126 116 C 146 112, 150 92, 134 78")
-        },
-        {
-          tip: "Pasa la punta delgada por debajo de su propio cuerpo dentro de la U y tensa en sentidos opuestos.",
-          svg:
-            strand("M 256 112 C 204 112, 166 104, 154 96", ROPE_B, 6.2) +
-            strand("M 122 44 C 102 44, 102 108, 122 112", ROPE_B, 6.2) +
-            strand("M 22 50 H 152 C 188 50, 188 100, 152 100 H 74", ROPE_A, 10.5) +
-            over("M 122 112 C 136 112, 142 96, 146 78 C 132 76, 98 76, 72 76", ROPE_B, 6.2) +
-            over("M 154 96 C 148 72, 138 44, 122 44", ROPE_B, 6.2) +
-            labelTag(56, 32, "Traba bajo su cuerpo")
-        }
+        { tip: "Forma un seno en U con el cabo grueso y sube el chicote delgado desde abajo por dentro del ojo." },
+        { tip: "Rodea por detrás ambas patas del seno grueso cuidando de no torcer la U inicial." },
+        { tip: "Mete el cabo delgado bajo su propio cuerpo y tensa en sentidos opuestos para bloquear." }
       ]
     },
     {
@@ -17581,38 +17526,11 @@ function setupScoutSkillsHub() {
       cat: "unir",
       catLabel: "Unir",
       use: "Unir líneas resbaladizas o sintéticas mediante dos nudos simples corredizos.",
+      img: "img/knots/pescador.webp",
       steps: [
-        {
-          tip: "Coloca ambos extremos paralelos apuntando en direcciones contrarias.",
-          svg:
-            strand("M 20 56 H 208", ROPE_A) +
-            strand("M 260 94 H 72", ROPE_B) +
-            arrowPath("M 206 56 C 216 96, 178 112, 174 72") +
-            arrowPath("M 74 94 C 64 54, 102 38, 106 78")
-        },
-        {
-          tip: "Con cada chicote haz un nudo simple alrededor del cuerpo largo de la otra cuerda.",
-          svg:
-            strand("M 90 38 C 76 38, 76 92, 92 92", ROPE_B, 6.8) +
-            strand("M 190 112 C 204 112, 204 58, 188 58", ROPE_A, 6.8) +
-            strand("M 18 64 H 214", ROPE_A, 7.6) +
-            strand("M 262 86 H 112", ROPE_B, 7.6) +
-            strand("M 92 92 C 102 92, 106 72, 68 78", ROPE_B, 6.8) +
-            over("M 114 86 C 104 86, 104 42, 90 38", ROPE_B, 6.8) +
-            strand("M 188 58 C 178 58, 174 78, 212 72", ROPE_A, 6.8) +
-            over("M 166 64 C 176 64, 176 108, 190 112", ROPE_A, 6.8)
-        },
-        {
-          tip: "Jala ambos firmes hacia afuera hasta que los dos topes se junten y queden bloqueados.",
-          svg:
-            strand("M 122 46 C 110 46, 110 104, 124 104", ROPE_B, 7) +
-            strand("M 158 46 C 170 46, 170 104, 156 104", ROPE_A, 7) +
-            strand("M 18 75 H 164", ROPE_A, 7.6) +
-            strand("M 116 75 H 262", ROPE_B, 7.6) +
-            over("M 134 46 C 122 46, 120 104, 130 104", ROPE_B, 7) +
-            over("M 146 46 C 158 46, 160 104, 150 104", ROPE_A, 7) +
-            labelTag(140, 26, "Se juntan al tensar")
-        }
+        { tip: "Coloca ambos extremos paralelos apuntando en direcciones contrarias." },
+        { tip: "Con cada punta haz un nudo simple alrededor del cuerpo largo de la otra cuerda." },
+        { tip: "Jala ambos firmes hacia afuera hasta que los dos topes se junten y queden bloqueados." }
       ]
     },
     {
@@ -17621,33 +17539,11 @@ function setupScoutSkillsHub() {
       cat: "anclar",
       catLabel: "Anclar",
       use: "Anclar una cuerda a un poste o bordón e iniciar y cerrar amarres.",
+      img: "img/knots/ballestrinque.webp",
       steps: [
-        {
-          tip: "Rodea el tronco con la primera vuelta y cruza en diagonal por encima hacia la derecha.",
-          svg:
-            timber(22, 75, 258, 75, 26) +
-            strand("M 68 132 C 88 112, 102 96, 108 61", ROPE_A) +
-            over("M 122 88 L 166 61", ROPE_A) +
-            arrowPath("M 168 56 C 186 64, 186 90, 168 100")
-        },
-        {
-          tip: "Da la segunda vuelta por detrás del tronco hasta salir por abajo hacia el cruce central.",
-          svg:
-            timber(22, 75, 258, 75, 26) +
-            strand("M 68 132 C 88 112, 102 96, 108 61", ROPE_A) +
-            over("M 122 88 L 166 61", ROPE_A) +
-            strand("M 176 88 V 98", ROPE_B) +
-            arrowPath("M 176 98 C 158 92, 146 78, 134 52")
-        },
-        {
-          tip: "Mete la punta por debajo del cruce diagonal central y azoca jalando ambos extremos.",
-          svg:
-            timber(22, 75, 258, 75, 26) +
-            strand("M 176 88 L 130 22", ROPE_B) +
-            over("M 68 132 C 88 112, 102 96, 108 61", ROPE_A) +
-            over("M 120 89 L 166 61", ROPE_A) +
-            labelTag(140, 130, "Punta trabada bajo el puente")
-        }
+        { tip: "Rodea el tronco con la primera vuelta y cruza en diagonal por encima." },
+        { tip: "Da la segunda vuelta paralela por detrás del tronco buscando volver hacia el frente." },
+        { tip: "Pasa la punta por debajo del puente diagonal central y azoca jalando ambos extremos." }
       ]
     },
     {
@@ -17656,37 +17552,11 @@ function setupScoutSkillsHub() {
       cat: "tensar",
       catLabel: "Tensar",
       use: "Gaza fija de gran resistencia que no se ahorca ni se corre bajo carga.",
+      img: "img/knots/as_guia.webp",
       steps: [
-        {
-          tip: "Forma un pequeño aro («el pozo») dejando que su parte superior pase sobre el firme.",
-          svg:
-            strand("M 20 76 H 98 C 118 76, 118 42, 96 42", ROPE_A) +
-            over("M 96 42 C 74 42, 74 76, 106 76", ROPE_A) +
-            strand("M 106 76 C 144 76, 168 118, 224 114", ROPE_B) +
-            labelTag(50, 58, "El árbol") +
-            labelTag(96, 26, "El pozo") +
-            labelTag(216, 132, "La serpiente")
-        },
-        {
-          tip: "La punta («serpiente») sube por el pozo, rodea por detrás al firme y regresa al pozo.",
-          svg:
-            strand("M 100 66 C 98 46, 62 46, 62 76 C 62 104, 94 104, 98 76", ROPE_B, 7) +
-            strand("M 20 76 H 98 C 118 76, 118 42, 96 42 C 78 42, 76 74, 108 76 C 154 78, 198 116, 224 114", ROPE_A) +
-            over("M 102 64 C 98 46, 68 48, 62 60", ROPE_B, 7) +
-            over("M 20 76 H 90", ROPE_A) +
-            arrowPath("M 66 96 C 84 100, 94 84, 96 68")
-        },
-        {
-          tip: "Sujeta punta y brazo derecho juntos mientras jalas el firme izquierdo para ajustar el cuello.",
-          svg:
-            strand("M 122 50 C 112 42, 72 44, 72 76 C 72 108, 112 110, 122 98", ROPE_B, 7) +
-            strand("M 122 98 C 136 98, 146 108, 166 112", ROPE_B, 7) +
-            strand("M 20 76 H 104 C 104 46, 136 46, 136 106 H 214 C 254 106, 254 42, 214 42 H 150 C 134 42, 126 50, 120 56", ROPE_A) +
-            over("M 20 76 H 98", ROPE_A) +
-            over("M 118 54 C 102 46, 72 48, 72 68", ROPE_B, 7) +
-            over("M 108 106 H 150", ROPE_A) +
-            labelTag(214, 78, "Gaza fija")
-        }
+        { tip: "Forma un pequeño aro («el pozo») sobre el firme cuidando qué rama queda arriba." },
+        { tip: "Sube la punta («la serpiente») por dentro del pozo y rodea por detrás el firme («el árbol»)." },
+        { tip: "Regresa la punta dentro del pozo y jala firme y gaza opuestos para ajustar el collar." }
       ]
     },
     {
@@ -17695,40 +17565,11 @@ function setupScoutSkillsHub() {
       cat: "tensar",
       catLabel: "Tensar",
       use: "Acortar una cuerda tensa sin cortarla o aislar un tramo desgastado en el centro.",
+      img: "img/knots/margarita.webp",
       steps: [
-        {
-          tip: "Pliega la cuerda en tres tramos paralelos formando dos orejas en forma de «S».",
-          svg:
-            strand("M 20 46 H 198 C 228 46, 228 75, 198 75 H 82 C 52 75, 52 104, 82 104 H 260", ROPE_A) +
-            labelTag(46, 90, "Oreja") +
-            labelTag(234, 62, "Oreja")
-        },
-        {
-          tip: "Forma un cote con cada extremo y deslízalo abrazando la oreja correspondiente sin soltar la S.",
-          svg:
-            strand("M 58 34 C 46 34, 46 116, 62 116", ROPE_B, 7) +
-            strand("M 222 116 C 234 116, 234 34, 218 34", ROPE_B, 7) +
-            strand("M 82 50 H 198 M 82 75 H 198 M 82 100 H 198", ROPE_A, 7) +
-            strand("M 82 50 C 44 50, 44 75, 82 75", ROPE_A, 7) +
-            strand("M 198 75 C 236 75, 236 100, 198 100", ROPE_A, 7) +
-            over("M 20 75 H 46 C 62 75, 72 34, 58 34", ROPE_B, 7) +
-            over("M 260 75 H 234 C 218 75, 208 116, 222 116", ROPE_B, 7) +
-            arrowPath("M 42 28 L 62 46") +
-            arrowPath("M 238 122 L 218 104")
-        },
-        {
-          tip: "Mantén la tensión continua: los dos cotes traban ambas orejas y acortan el centro.",
-          svg:
-            strand("M 66 36 C 56 36, 56 106, 82 100", ROPE_A, 7) +
-            strand("M 214 114 C 224 114, 224 44, 198 50", ROPE_A, 7) +
-            strand("M 82 50 H 198 M 82 75 H 198 M 82 100 H 198", ROPE_A, 7) +
-            strand("M 82 75 C 40 75, 40 50, 82 50", ROPE_A, 7) +
-            strand("M 198 75 C 240 75, 240 100, 198 100", ROPE_A, 7) +
-            over("M 20 75 H 50 C 66 75, 74 36, 66 36", ROPE_A, 7) +
-            over("M 260 75 H 230 C 214 75, 206 114, 214 114", ROPE_A, 7) +
-            over("M 56 54 C 42 58, 42 68, 56 72", ROPE_A, 7) +
-            over("M 224 78 C 238 82, 238 92, 224 96", ROPE_A, 7)
-        }
+        { tip: "Pliega la cuerda en tres tramos paralelos formando dos orejas en forma de «S»." },
+        { tip: "Forma un cote con cada firme y deslízalo abrazando la oreja correspondiente sin soltar la S." },
+        { tip: "Mantén tensión continua hacia ambos extremos para que los cotes traben el acortamiento." }
       ]
     },
     {
@@ -17737,42 +17578,11 @@ function setupScoutSkillsHub() {
       cat: "tensar",
       catLabel: "Tensar",
       use: "Ajustar la tensión de los vientos de campaña deslizándolo sobre el firme.",
+      img: "img/knots/tensor.webp",
       steps: [
-        {
-          tip: "Rodea la estaca y regresa en paralelo por debajo del cabo principal tenso.",
-          svg:
-            timber(228, 30, 242, 126, 14) +
-            strand("M 20 54 H 232 C 254 54, 254 94, 232 94", ROPE_A) +
-            strand("M 232 94 H 108", ROPE_B, 7) +
-            arrowPath("M 108 94 C 98 74, 98 46, 114 38")
-        },
-        {
-          tip: "Da dos vueltas cerradas sobre el cabo principal hacia adentro de la gaza.",
-          svg:
-            timber(228, 30, 242, 126, 14) +
-            strand("M 148 94 C 154 74, 152 40, 140 40", ROPE_B, 7) +
-            strand("M 134 94 C 138 74, 134 40, 122 40", ROPE_B, 7) +
-            strand("M 20 54 H 232 C 254 54, 254 94, 232 94 H 148", ROPE_A) +
-            over("M 140 40 C 130 40, 130 94, 134 94", ROPE_B, 7) +
-            over("M 122 40 C 112 40, 112 94, 102 94", ROPE_B, 7) +
-            strand("M 102 94 H 88", ROPE_B, 7) +
-            arrowPath("M 86 92 C 74 70, 74 44, 88 38")
-        },
-        {
-          tip: "Saca la punta hacia la izquierda por fuera de las dos vueltas y cierra con un cote bloqueador.",
-          svg:
-            timber(228, 30, 242, 126, 14) +
-            strand("M 148 94 C 154 74, 152 40, 140 40", ROPE_B, 7) +
-            strand("M 134 94 C 138 74, 134 40, 122 40", ROPE_B, 7) +
-            strand("M 86 94 C 92 74, 88 40, 76 40", ROPE_B, 7) +
-            strand("M 88 86 L 56 114", ROPE_B, 7) +
-            strand("M 20 54 H 232 C 254 54, 254 94, 232 94 H 148", ROPE_A) +
-            over("M 140 40 C 130 40, 130 94, 134 94", ROPE_B, 7) +
-            over("M 122 40 C 112 40, 112 94, 102 94", ROPE_B, 7) +
-            strand("M 102 94 H 86", ROPE_B, 7) +
-            over("M 76 40 C 66 40, 66 86, 86 86", ROPE_B, 7) +
-            labelTag(112, 130, "2 vueltas dentro + 1 cote fuera")
-        }
+        { tip: "Rodea la estaca y regresa paralelo por debajo del cabo principal tenso." },
+        { tip: "Da dos vueltas cerradas sobre el cabo principal avanzando hacia adentro de la gaza." },
+        { tip: "Saca la punta hacia afuera por delante y remata con un cote bloqueador deslizable." }
       ]
     },
     {
@@ -17781,51 +17591,11 @@ function setupScoutSkillsHub() {
       cat: "amarre",
       catLabel: "Amarres",
       use: "Unir dos troncos perpendiculares para soportar carga vertical en estructuras.",
+      img: "img/knots/amarre_cuadrado.webp",
       steps: [
-        {
-          tip: "Inicia con un ballestrinque firme en el tronco vertical por debajo del cruce.",
-          svg:
-            timber(140, 12, 140, 138, 22) +
-            timber(28, 68, 252, 68, 20) +
-            strand("M 124 100 H 156", ROPE_A, 6) +
-            strand("M 124 114 H 156", ROPE_A, 6) +
-            over("M 124 114 L 156 98", ROPE_B, 6) +
-            labelTag(204, 108, "Ballestrinque inicial")
-        },
-        {
-          tip: "Alterna pasando por delante del horizontal y por detrás del vertical durante 3 vueltas parejas.",
-          svg:
-            timber(140, 12, 140, 138, 22) +
-            strand("M 108 42 H 172", ROPE_A, 5.5) +
-            strand("M 108 50 H 172", ROPE_A, 5.5) +
-            strand("M 108 86 H 172", ROPE_A, 5.5) +
-            strand("M 108 94 H 172", ROPE_A, 5.5) +
-            timber(28, 68, 252, 68, 20) +
-            over("M 110 42 V 94", ROPE_A, 5.5) +
-            over("M 118 42 V 94", ROPE_A, 5.5) +
-            over("M 162 42 V 94", ROPE_A, 5.5) +
-            over("M 170 42 V 94", ROPE_A, 5.5) +
-            labelTag(66, 118, "3 vueltas alternadas")
-        },
-        {
-          tip: "Ahorca con 2 vueltas tensas entre ambos troncos comprimiendo el amarre y remata.",
-          svg:
-            timber(140, 12, 140, 138, 22) +
-            strand("M 108 42 H 172", ROPE_A, 5.2) +
-            strand("M 108 50 H 172", ROPE_A, 5.2) +
-            strand("M 108 86 H 172", ROPE_A, 5.2) +
-            strand("M 108 94 H 172", ROPE_A, 5.2) +
-            strand("M 122 54 H 158", ROPE_B, 5.5) +
-            strand("M 122 82 H 158", ROPE_B, 5.5) +
-            timber(28, 68, 252, 68, 20) +
-            over("M 110 42 V 94", ROPE_A, 5.2) +
-            over("M 118 42 V 94", ROPE_A, 5.2) +
-            over("M 162 42 V 94", ROPE_A, 5.2) +
-            over("M 170 42 V 94", ROPE_A, 5.2) +
-            over("M 122 52 V 84", ROPE_B, 5.5) +
-            over("M 158 52 V 84", ROPE_B, 5.5) +
-            labelTag(206, 122, "Ahorcado entre troncos")
-        }
+        { tip: "Inicia con un ballestrinque firme en el tronco vertical justo por debajo del cruce." },
+        { tip: "Alterna pasando por delante del horizontal y por detrás del vertical durante 3 o 4 vueltas parejas." },
+        { tip: "Ahorca con 2 vueltas tensas entre ambos troncos para comprimir el amarre y remata." }
       ]
     },
     {
@@ -17834,42 +17604,11 @@ function setupScoutSkillsHub() {
       cat: "amarre",
       catLabel: "Amarres",
       use: "Juntar dos troncos cruzados en X que trabajan bajo tensión y tienden a separarse.",
+      img: "img/knots/amarre_diagonal.webp",
       steps: [
-        {
-          tip: "Inicia con un nudo leñador abrazando ambos troncos justo en la horqueta de la X.",
-          svg:
-            timber(46, 20, 234, 130, 20) +
-            timber(234, 20, 46, 130, 20) +
-            strand("M 114 54 C 138 38, 166 56, 156 88 C 146 112, 114 98, 122 68", ROPE_A, 6) +
-            over("M 120 66 L 148 92", ROPE_B, 5.8) +
-            labelTag(206, 76, "Nudo leñador")
-        },
-        {
-          tip: "Da 3 vueltas paralelas abrazando el eje vertical de la X y luego 3 sobre el eje horizontal.",
-          svg:
-            timber(46, 20, 234, 130, 20) +
-            timber(234, 20, 46, 130, 20) +
-            strand("M 128 40 V 110", ROPE_A, 5.2) +
-            strand("M 140 36 V 114", ROPE_A, 5.2) +
-            strand("M 152 40 V 110", ROPE_A, 5.2) +
-            over("M 100 66 H 180", ROPE_A, 5.2) +
-            over("M 98 75 H 182", ROPE_A, 5.2) +
-            over("M 100 84 H 180", ROPE_A, 5.2)
-        },
-        {
-          tip: "Ahorca en círculo entre ambos troncos apretando fuerte y cierra con ballestrinque.",
-          svg:
-            timber(46, 20, 234, 130, 20) +
-            timber(234, 20, 46, 130, 20) +
-            strand("M 128 40 V 110", ROPE_A, 5) +
-            strand("M 140 36 V 114", ROPE_A, 5) +
-            strand("M 152 40 V 110", ROPE_A, 5) +
-            strand("M 100 66 H 180", ROPE_A, 5) +
-            strand("M 98 75 H 182", ROPE_A, 5) +
-            strand("M 100 84 H 180", ROPE_A, 5) +
-            over("M 114 54 C 114 42, 166 42, 166 54 V 96 C 166 108, 114 108, 114 96 Z", ROPE_B, 5.8) +
-            labelTag(140, 132, "Ahorcado perimetral")
-        }
+        { tip: "Inicia con un nudo leñador abrazando ambos troncos justo en la horqueta de la X." },
+        { tip: "Da 3 vueltas paralelas en un eje de la X y luego 3 vueltas cruzadas en el eje contrario." },
+        { tip: "Ahorca con 2 vueltas tensas entre ambos troncos y cierra con ballestrinque firme." }
       ]
     },
     {
@@ -17878,53 +17617,88 @@ function setupScoutSkillsHub() {
       cat: "amarre",
       catLabel: "Amarres",
       use: "Unir tres troncos paralelos para abrirlos luego en trípode estable.",
+      img: "img/knots/amarre_tripode.webp",
       steps: [
-        {
-          tip: "Alinea 3 troncos con los extremos alternados y ata un ballestrinque en un tronco exterior.",
-          svg:
-            timber(28, 38, 250, 38, 14) +
-            timber(22, 75, 242, 75, 14) +
-            timber(32, 112, 252, 112, 14) +
-            strand("M 98 28 V 48", ROPE_A, 5.8) +
-            strand("M 112 28 V 48", ROPE_A, 5.8) +
-            over("M 98 46 L 114 30", ROPE_B, 5.5)
-        },
-        {
-          tip: "Teje en «8» pasando alternadamente por arriba y por debajo de cada tronco unas 5 veces.",
-          svg:
-            strand("M 124 52 L 136 98", ROPE_A, 5.6) +
-            strand("M 156 52 L 168 98", ROPE_A, 5.6) +
-            strand("M 148 24 C 154 24, 158 50, 156 54", ROPE_B, 5.6) +
-            strand("M 136 96 C 132 126, 146 126, 148 102", ROPE_B, 5.6) +
-            timber(28, 38, 250, 38, 14) +
-            timber(22, 75, 242, 75, 14) +
-            timber(32, 112, 252, 112, 14) +
-            over("M 118 24 C 118 38, 122 48, 126 56", ROPE_A, 5.6) +
-            over("M 150 24 C 150 38, 154 48, 158 56", ROPE_A, 5.6) +
-            over("M 134 94 C 136 112, 140 124, 146 124", ROPE_A, 5.6) +
-            over("M 166 94 C 168 112, 172 124, 178 124", ROPE_A, 5.6) +
-            over("M 146 102 C 148 82, 148 64, 150 50", ROPE_B, 5.6) +
-            over("M 178 102 C 180 82, 180 64, 182 50", ROPE_B, 5.6)
-        },
-        {
-          tip: "Ahorca entre cada par de troncos, cierra con ballestrinque opuesto y abre las 3 patas.",
-          svg:
-            timber(140, 24, 62, 136, 14) +
-            timber(140, 24, 140, 138, 14) +
-            timber(140, 24, 218, 136, 14) +
-            over("M 112 46 Q 140 58, 168 46", ROPE_A, 7) +
-            over("M 126 30 V 58", ROPE_B, 5.5) +
-            over("M 154 30 V 58", ROPE_B, 5.5) +
-            labelTag(212, 54, "Abrir 3 patas")
-        }
+        { tip: "Alinea 3 troncos alternados y comienza con un ballestrinque firme en un tronco exterior." },
+        { tip: "Teje en «8» pasando alternadamente por arriba y por debajo de cada tronco unas 5 a 6 veces." },
+        { tip: "Ahorca entre cada par de troncos, cierra con ballestrinque y abre las 3 patas en posición." }
       ]
     }
   ];
 
   let activeKnotCat = "all";
+  let activeZoomKnotId = "";
   const knotStepsState = {};
   const knotsGridEl = document.getElementById("btKnotsGrid");
   const knotFilterPillsEl = document.getElementById("btKnotFilterPills");
+  const knotZoomModal = document.getElementById("btKnotZoomModal");
+  const knotZoomCat = document.getElementById("btKnotZoomCat");
+  const knotZoomTitle = document.getElementById("btKnotZoomTitle");
+  const knotZoomImg = document.getElementById("btKnotZoomImg");
+  const knotZoomFocus = document.getElementById("btKnotZoomFocus");
+  const knotZoomStepsEl = document.getElementById("btKnotZoomSteps");
+  const knotZoomTipEl = document.getElementById("btKnotZoomTip");
+  const closeKnotZoomBtn = document.getElementById("closeKnotZoomBtn");
+
+  const getKnotById = (id) => KNOTS_DATA.find((item) => item.id === id);
+
+  const syncKnotZoomView = (k, stIdx) => {
+    if (!k) return;
+    const st = k.steps[stIdx] || k.steps[0];
+    if (knotZoomFocus) knotZoomFocus.setAttribute("data-step", String(stIdx));
+    if (knotZoomStepsEl) {
+      knotZoomStepsEl.innerHTML = ["Paso 1", "Paso 2", "Listo"]
+        .map(
+          (lbl, i) =>
+            `<button type="button" class="bt-knot-step-btn ${stIdx === i ? "is-active" : ""}" data-knot-zoom-step="${k.id}:${i}">${lbl}</button>`
+        )
+        .join("");
+    }
+    if (knotZoomTipEl) {
+      knotZoomTipEl.innerHTML = `<strong>Uso:</strong> ${escapeHtml(k.use)}<br/><span>${escapeHtml(st.tip)}</span>`;
+    }
+  };
+
+  const openKnotZoomModal = (id) => {
+    const k = getKnotById(id);
+    if (!k || !knotZoomModal) return;
+    activeZoomKnotId = k.id;
+    const stIdx = Math.max(0, Math.min(k.steps.length - 1, Number(knotStepsState[k.id] || 0)));
+    if (knotZoomCat) knotZoomCat.textContent = `Cabuyería · ${k.catLabel}`;
+    if (knotZoomTitle) knotZoomTitle.textContent = k.name;
+    if (knotZoomImg) {
+      knotZoomImg.src = k.img;
+      knotZoomImg.alt = `Diagrama ampliado paso a paso de ${k.name}`;
+    }
+    syncKnotZoomView(k, stIdx);
+    knotZoomModal.classList.remove("hidden");
+    if (closeKnotZoomBtn) closeKnotZoomBtn.focus();
+  };
+
+  const closeKnotZoomModal = () => {
+    if (!knotZoomModal || knotZoomModal.classList.contains("hidden")) return;
+    knotZoomModal.classList.add("hidden");
+    activeZoomKnotId = "";
+  };
+
+  const setKnotStep = (id, idx) => {
+    const k = getKnotById(id);
+    if (!k) return;
+    const safeIdx = Math.max(0, Math.min(k.steps.length - 1, Number(idx || 0)));
+    knotStepsState[id] = safeIdx;
+    const st = k.steps[safeIdx] || k.steps[0];
+    const card = knotsGridEl ? knotsGridEl.querySelector(`.bt-knot-card[data-knot-id="${id}"]`) : null;
+    if (card) {
+      card.querySelectorAll("[data-knot-step]").forEach((btn, i) => btn.classList.toggle("is-active", i === safeIdx));
+      const focusEl = card.querySelector(".bt-knot-step-focus");
+      if (focusEl) focusEl.setAttribute("data-step", String(safeIdx));
+      const tipSpan = card.querySelector(".bt-knot-tip span");
+      if (tipSpan) tipSpan.textContent = st.tip;
+    }
+    if (activeZoomKnotId === id && knotZoomModal && !knotZoomModal.classList.contains("hidden")) {
+      syncKnotZoomView(k, safeIdx);
+    }
+  };
 
   const renderKnots = () => {
     if (!knotsGridEl) return;
@@ -17939,15 +17713,10 @@ function setupScoutSkillsHub() {
               <h4>${escapeHtml(k.name)}</h4>
               <span class="bt-knot-cat-badge">${escapeHtml(k.catLabel)}</span>
             </div>
-            <div class="bt-knot-svg-stage">
-              <svg viewBox="0 0 280 150" width="280" height="150" aria-hidden="true">
-                <defs>
-                  <marker id="btKnotArrow_${k.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0ea5e9"/>
-                  </marker>
-                </defs>
-                ${st.svg.replaceAll("url(#btKnotArrow)", `url(#btKnotArrow_${k.id})`)}
-              </svg>
+            <div class="bt-knot-img-stage" role="button" tabindex="0" data-knot-zoom="${k.id}" aria-label="Ampliar diagrama de ${escapeHtml(k.name)}">
+              <img class="bt-knot-img" src="${escapeHtml(k.img)}" alt="Diagrama paso a paso de ${escapeHtml(k.name)}" decoding="async" />
+              <div class="bt-knot-step-focus" data-step="${stIdx}" aria-hidden="true"></div>
+              <span class="bt-knot-zoom-pill">Ampliar</span>
             </div>
             <div class="bt-knot-steps-row" role="group" aria-label="Pasos de ${escapeHtml(k.name)}">
               ${["Paso 1", "Paso 2", "Listo"]
@@ -17976,12 +17745,43 @@ function setupScoutSkillsHub() {
   if (knotsGridEl) {
     knotsGridEl.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-knot-step]");
-      if (!btn) return;
-      const [id, idx] = (btn.getAttribute("data-knot-step") || "").split(":");
-      knotStepsState[id] = Number(idx || 0);
-      renderKnots();
+      if (btn) {
+        const [id, idx] = (btn.getAttribute("data-knot-step") || "").split(":");
+        setKnotStep(id, Number(idx || 0));
+        return;
+      }
+      const zoomStage = e.target.closest("[data-knot-zoom]");
+      if (zoomStage) {
+        openKnotZoomModal(zoomStage.getAttribute("data-knot-zoom"));
+      }
+    });
+    knotsGridEl.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const zoomStage = e.target.closest("[data-knot-zoom]");
+      if (!zoomStage) return;
+      e.preventDefault();
+      openKnotZoomModal(zoomStage.getAttribute("data-knot-zoom"));
     });
   }
+  if (knotZoomStepsEl) {
+    knotZoomStepsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-knot-zoom-step]");
+      if (!btn) return;
+      const [id, idx] = (btn.getAttribute("data-knot-zoom-step") || "").split(":");
+      setKnotStep(id, Number(idx || 0));
+    });
+  }
+  if (closeKnotZoomBtn) closeKnotZoomBtn.addEventListener("click", closeKnotZoomModal);
+  if (knotZoomModal) {
+    knotZoomModal.addEventListener("click", (e) => {
+      if (e.target === knotZoomModal) closeKnotZoomModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && knotZoomModal && !knotZoomModal.classList.contains("hidden")) {
+      closeKnotZoomModal();
+    }
+  });
   renderKnots();
 
   // --------------------------------------------------------------------------
@@ -19076,6 +18876,32 @@ function setupAutofillQrSharing() {
 }
 
 const BT_RELEASE_NOTES = [
+  {
+    id: "11.3.0",
+    version: "Web v11.3.0 / APK v5.3.0",
+    date: "15/12/2026",
+    sections: {
+      added: [
+        "10 láminas paso a paso en alta definición (.webp) para Nudos y Amarres en Skills con selector de enfoque animado por paso y modal ampliador interactivo (#btKnotZoomModal).",
+        "Distintivo explícito 'BiblioTech Scout by Liam' en portada, cintillo angular en el panel de Herramientas y emblema oficial integrado de Agentes de Cambio."
+      ],
+      improved: [
+        "Animaciones GPU más fluidas en Modo Estándar (aurora en portada, destello en botones primarios, elevación en tarjetas y brillo animado al pasar el cursor sobre las insignias ASMAC y World Scouting en el pie de página).",
+        "Botones secundarios, pestañas .bt-tabs y accesos de plantillas renovados con tintes Scout vibrantes y alto contraste tanto en modo claro como en modo oscuro.",
+        "Rediseño de Agentes de Cambio con fotografía de proporción natural, logo oficial y los 4 colores de los Ejes Temáticos PJOS aplicados a cada eje.",
+        "Tarjeta de bienvenida renovada con código QR nítido, lista directa de espacios principales y textos limpios sin frases redundantes."
+      ],
+      changed: [
+        "Modo Lite mantiene desactivadas todas las animaciones y transiciones para privilegiar fluidez en dispositivos de bajos recursos."
+      ],
+      removed: []
+    },
+    items: [
+      "10 diagramas paso a paso en alta definición para Nudos y Amarres con visor ampliado.",
+      "Identidad 'BiblioTech Scout by Liam', cintillo diagonal en Herramientas, animaciones en ASMAC/World Scouting y botones con color Scout.",
+      "Agentes de Cambio estilizado con proporción correcta de fotografía y colores de los 4 Ejes Temáticos."
+    ]
+  },
   {
     id: "11.2.0",
     version: "Web v11.2.0 / APK v5.2.0",

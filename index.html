@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=56" />
+  <link rel="stylesheet" href="styles.css?v=57" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -234,9 +234,12 @@
               <img decoding="async" src="img/logo-flor.png" alt="" width="256" height="256" class="kicker-icon" />
               <span>ASMAC · World Scouting (WOSM)</span>
             </span>
-            <h1 class="hero-title">Consulta y acervo documental Scout</h1>
+            <h1 class="hero-title">
+              <span class="hero-title-main">BiblioTech Scout</span>
+              <span class="hero-byliam-tag">by Liam</span>
+            </h1>
             <p class="hero-description">
-              Manuales, fichas técnicas FAES, especialidades FES, plantillas RECME, reglamentos y herramientas de campo con referencia oficial de ASMAC y World Scouting.
+              Manuales, fichas FAES, especialidades FES, plantillas RECME, reglamentos y herramientas de campo de ASMAC y World Scouting.
             </p>
             <div class="hero-actions">
               <a href="#buscador" class="bt-btn bt-btn--primary btn-hero-primary">
@@ -252,7 +255,7 @@
           <figure class="bt-home-media">
             <div class="hero-photo hero-photo-masked" aria-label="Comunidad de Caminantes en campamento" data-query="¿Qué es la Comunidad de Caminantes?" role="button" tabindex="0" title="Consultar documentación de Comunidad de Caminantes">
               <img decoding="async" fetchpriority="high" src="img/photos/p01.jpg" alt="Comunidad de Caminantes reunida en campamento" width="1100" height="731" class="hero-photo-img" />
-              <figcaption class="bt-media-caption">Comunidad de Caminantes · Referencia documental</figcaption>
+              <figcaption class="bt-media-caption">Comunidad de Caminantes</figcaption>
             </div>
           </figure>
         </div>
@@ -264,8 +267,7 @@
         <div id="buscador" class="search-hub-card">
           <div class="search-hub-head">
             <div>
-              <h2 class="search-hub-title">Buscador documental</h2>
-              <p class="search-hub-note">21,316 respuestas verificadas con cita y fuente documental.</p>
+              <h2 class="search-hub-title">Buscador</h2>
             </div>
           </div>
 
@@ -378,10 +380,10 @@
             <div class="answer-header">
               <div class="answer-badge">
                 <img loading="lazy" decoding="async" src="img/logo-flor.png" alt="" class="answer-badge-icon" />
-                <span id="answerModeLabel">Información basada en documentos oficiales</span>
+                <span id="answerModeLabel">Consulta documental</span>
               </div>
               <div class="answer-header-actions">
-                <button type="button" id="btnSpeakAnswer" class="bt-btn bt-btn--ghost btn-close-answer bt-ans-action" title="Escuchar respuesta en voz alta (sin conexión)" aria-pressed="false">Escuchar</button>
+                <button type="button" id="btnSpeakAnswer" class="bt-btn bt-btn--ghost btn-close-answer bt-ans-action" title="Escuchar en voz alta" aria-pressed="false">Escuchar</button>
                 <button type="button" id="btnSpeakRate" class="bt-btn bt-btn--ghost btn-close-answer bt-ans-rate hidden" title="Cambiar velocidad de lectura">1x</button>
                 <button type="button" id="btnShareAnswerLink" class="bt-btn bt-btn--ghost btn-close-answer bt-ans-action" title="Copiar enlace directo o compartir por WhatsApp">Compartir enlace</button>
                 <button type="button" id="btnPrintAnswerPdf" class="bt-btn bt-btn--ghost btn-close-answer bt-ans-action" title="Imprimir o guardar respuesta como PDF">Imprimir / PDF</button>
@@ -403,14 +405,12 @@
 
             <div id="answerRelated" class="answer-related hidden">
               <h3>Preguntas relacionadas</h3>
-              <p>Sigue explorando este tema sin volver a escribir.</p>
               <div id="answerRelatedChips" class="quick-chips"></div>
             </div>
 
             <div class="answer-sources-footer">
               <div class="sources-footer-label">
-                <span>Documentos oficiales de donde se obtuvo esta información</span>
-                <small>Haz clic en cualquier documento para leerlo completo o descargarlo</small>
+                <span>Fuentes oficiales</span>
               </div>
               <div id="answerSourcesGrid" class="answer-sources-chips"></div>
             </div>
@@ -423,65 +423,68 @@
     <section id="btWorkspaceHub" class="bt-workspace-hub" data-bt-view="inicio" aria-label="Apartados de BiblioTech Scout">
       <div class="container">
         <div class="section-heading-row bt-workspace-hub-head">
-          <div class="section-heading-copy">
-            <h2 class="section-title">Apartados</h2>
+          <div class="bt-tools-diagonal-badge">
+            <img decoding="async" src="img/logo-flor.png" alt="" width="36" height="36" class="bt-tools-diagonal-logo" />
+            <div class="bt-tools-diagonal-text">
+              <h2 class="section-title">Herramientas y apartados</h2>
+            </div>
           </div>
         </div>
 
         <div class="bt-workspace-grid">
-          <button type="button" class="bt-workspace-card" data-bt-go-view="guia">
+          <button type="button" class="bt-workspace-card is-guia" data-bt-go-view="guia">
             <span class="bt-ws-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
             </span>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Guía</span>
-              <span class="bt-workspace-desc">Secciones por edad, temas frecuentes, trámites y vigencia documental.</span>
+              <span class="bt-workspace-desc">Secciones por edad, temas frecuentes, trámites y vigencia.</span>
             </div>
           </button>
 
-          <button type="button" class="bt-workspace-card" data-bt-go-view="biblioteca">
+          <button type="button" class="bt-workspace-card is-biblio" data-bt-go-view="biblioteca">
             <span class="bt-ws-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             </span>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Biblioteca</span>
-              <span class="bt-workspace-desc">883 publicaciones oficiales por colección, sección y formato.</span>
+              <span class="bt-workspace-desc">883 publicaciones por colección, sección y formato.</span>
             </div>
           </button>
 
-          <button type="button" class="bt-workspace-card" data-bt-go-view="ejes">
+          <button type="button" class="bt-workspace-card is-ejes" data-bt-go-view="ejes">
             <span class="bt-ws-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
             </span>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Ejes Temáticos</span>
-              <span class="bt-workspace-desc">Áreas transversales del PJOS y herramientas prácticas locales.</span>
+              <span class="bt-workspace-desc">Los 4 ejes del PJOS y actividades prácticas.</span>
             </div>
           </button>
 
-          <button type="button" class="bt-workspace-card" data-bt-go-view="skills">
+          <button type="button" class="bt-workspace-card is-skills" data-bt-go-view="skills">
             <span class="bt-ws-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
             </span>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Skills</span>
-              <span class="bt-workspace-desc">Claves, silbato, cabuyería, mochila, campismo y primeros auxilios.</span>
+              <span class="bt-workspace-desc">Claves, silbato, cabuyería, mochila, campismo y botiquín.</span>
             </div>
           </button>
 
-          <button type="button" class="bt-workspace-card" data-bt-go-view="formatos">
+          <button type="button" class="bt-workspace-card is-editor" data-bt-go-view="formatos">
             <span class="bt-ws-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
             </span>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Editor de archivos</span>
-              <span class="bt-workspace-desc">Llenado, firma digital y exportación PDF sobre 16 formatos oficiales.</span>
+              <span class="bt-workspace-desc">Llenado, firma digital y exportación PDF en 16 formatos.</span>
             </div>
           </button>
 
-          <button type="button" class="bt-workspace-card" data-bt-go-view="agentes">
-            <span class="bt-ws-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <button type="button" class="bt-workspace-card is-agentes" data-bt-go-view="agentes">
+            <span class="bt-ws-adc-ribbon" aria-hidden="true">
+              <img src="img/adc/logo.png" alt="" width="700" height="175" loading="lazy" decoding="async" />
             </span>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Agentes de Cambio</span>
@@ -489,7 +492,7 @@
             </div>
           </button>
 
-          <button type="button" class="bt-workspace-card" data-bt-go-view="fogata">
+          <button type="button" class="bt-workspace-card is-fogata" data-bt-go-view="fogata">
             <span class="bt-ws-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
             </span>
@@ -499,13 +502,13 @@
             </div>
           </button>
 
-          <button type="button" class="bt-workspace-card is-accent" data-bt-go-view="descarga" data-bt-web-only="1">
+          <button type="button" class="bt-workspace-card is-accent is-descarga" data-bt-go-view="descarga" data-bt-web-only="1">
             <span class="bt-ws-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             </span>
             <div class="bt-ws-body">
-              <span class="bt-workspace-title">Descarga y Offline</span>
-              <span class="bt-workspace-desc">Aplicación Android (.apk) y paquete de consulta sin conexión.</span>
+              <span class="bt-workspace-title">Descarga</span>
+              <span class="bt-workspace-desc">App Android (.apk) y acceso rápido en iOS para campo.</span>
             </div>
           </button>
         </div>
@@ -2504,9 +2507,9 @@
               <img src="img/adc/logo.png" alt="Agentes de Cambio.MX" width="700" height="175" class="adc-main-logo-glow" loading="lazy" decoding="async" />
               <span class="section-eyebrow">Comité Nacional de la Red de Caminantes (CNRC)</span>
             </div>
-            <h2 class="section-title">Agentes de Cambio</h2>
+            <h2 class="section-title adc-sub-headline">Red Nacional de Proyectos Scouts</h2>
             <p class="adc-lead-p">
-              Plataforma nacional de registro y seguimiento de proyectos comunitarios en los 4 Ejes Temáticos del Programa de Jóvenes.
+              Plataforma nacional para registrar y dar seguimiento a iniciativas comunitarias en los 4 Ejes Temáticos del Programa de Jóvenes.
             </p>
             <div class="adc-motto-box">
               <span class="adc-motto-pre">Es momento de</span>
@@ -2594,10 +2597,10 @@
       <div class="container">
         <div class="app-download-shell">
           <div class="app-download-copy">
-            <span class="app-download-eyebrow">Android (.apk) · Web App iOS · 5.2.0 Mobile · Web 11.2.0</span>
-            <h2 class="app-download-title">Descarga y uso sin conexión</h2>
+            <span class="app-download-eyebrow">Android (.apk) · Web App iOS · 5.3.0 Mobile · Web 11.3.0</span>
+            <h2 class="app-download-title">Descarga</h2>
             <p class="app-download-subtitle">
-              <strong>No requiere instalación obligatoria:</strong> todas las herramientas operan en el navegador. Para consultar archivos y banco de preguntas sin señal en campo, selecciona una plataforma:
+              Todas las herramientas funcionan directo en tu navegador. Si prefieres llevar la aplicación o el catálogo en tu teléfono, elige plataforma:
             </p>
             <p id="appDetectedOsBadge" class="app-detected-os-pill hidden" aria-live="polite"></p>
 
@@ -2750,9 +2753,9 @@
               <strong>BiblioTech Scout</strong> es una plataforma educativa, gratuita y de código abierto dedicada a centralizar y ordenar la documentación oficial vigente de la <strong>ASMAC</strong> y de <strong>World Scouting (WOSM)</strong> para integrantes de todas las secciones, familias y dirigentes.
             </p>
             <ul class="about-features-list">
-              <li><strong>Buscador documental (21,316 respuestas):</strong> consultas con cita literal de libro, ficha, circular o página oficial.</li>
+              <li><strong>Buscador documental:</strong> consultas con cita literal de libro, ficha, circular o página oficial.</li>
               <li><strong>Biblioteca y Guía (883 archivos):</strong> manuales, 220 fichas FAES, 82 especialidades FES, Colección del Centenario, tablas Excel y guías HTML con notas locales.</li>
-              <li><strong>Ejes Temáticos PJOS y Skills:</strong> herramientas prácticas locales, 20 claves, toques de silbato ASMAC, cabuyería, equipo de mochila y botiquín sin conexión.</li>
+              <li><strong>Ejes Temáticos y Skills:</strong> herramientas prácticas del PJOS, 20 claves, silbato ASMAC, nudos y amarres, mochila y botiquín.</li>
               <li><strong>Editor de archivos y Comunidad:</strong> llenado con firma digital sobre 16 formatos oficiales en PDF/PNG, portal de Agentes de Cambio y recomendaciones en La Fogata.</li>
             </ul>
             <div class="about-signature-box">
@@ -2969,7 +2972,7 @@
 
       <div class="footer-legal-disclaimer">
         <p class="footer-db-cutoff">
-          Base de datos: 15/12/2026 (883 documentos · 21,316 preguntas) · v11.2.0 Web - 5.2.0 Mobile (15/12/2026) ·
+          Base de datos: 15/12/2026 (883 documentos · 21,316 entradas) · v11.3.0 Web - 5.3.0 Mobile (15/12/2026) ·
           <button type="button" id="openConsentModalBtn" class="footer-privacy-btn">Privacidad y cookies</button> ·
           <button type="button" id="openSettingsFooterBtn" class="footer-privacy-btn" data-action-open-settings="1">Ajustes y versión</button>
         </p>
@@ -3165,7 +3168,7 @@
         <div class="bt-welcome-brand-row">
           <img src="img/logo-flor.png" alt="Logo BiblioTech Scout" class="bt-welcome-logo" decoding="async" />
           <div>
-            <span class="bt-consent-kicker">Siempre Listos · Guía rápida</span>
+            <span class="bt-consent-kicker">BiblioTech Scout · by Liam</span>
             <h3 id="welcomeModalTitle">Bienvenido a BiblioTech Scout</h3>
           </div>
         </div>
@@ -3178,54 +3181,54 @@
       </div>
 
       <div class="bt-welcome-stepper bt-tabs" role="tablist" aria-label="Páginas de bienvenida">
-        <button type="button" class="bt-welcome-step is-active" data-welcome-step="1" role="tab" aria-selected="true">1. ¿Qué es?</button>
-        <button type="button" class="bt-welcome-step" data-welcome-step="2" role="tab" aria-selected="false">2. Cómo se usa</button>
+        <button type="button" class="bt-welcome-step is-active" data-welcome-step="1" role="tab" aria-selected="true">1. ¿Qué puedes hacer?</button>
+        <button type="button" class="bt-welcome-step" data-welcome-step="2" role="tab" aria-selected="false">2. Cómo moverte</button>
         <button type="button" class="bt-welcome-step" data-welcome-step="3" role="tab" aria-selected="false">3. Tu dispositivo y QR</button>
       </div>
 
       <div class="bt-welcome-page" data-welcome-page="1">
         <p class="bt-welcome-lead">
-          BiblioTech Scout reúne los documentos oficiales ASMAC y herramientas prácticas sin señal para jóvenes, familias y Scouters.
+          Explora documentos oficiales de ASMAC y World Scouting, herramientas de campo y formatos editables en un solo lugar.
         </p>
 
         <div class="bt-welcome-grid">
-          <div class="bt-welcome-item">
+          <div class="bt-welcome-item is-violet">
             <span class="bt-welcome-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </span>
             <div>
-              <strong>Buscador con 21,316 respuestas</strong>
-              <p>Escribe dudas sobre secciones, insignias, claves, nudos, mochila, silbato o trámites y obtén respuesta con su fuente oficial.</p>
+              <strong>Buscador documental</strong>
+              <p>Consulta dudas de secciones, insignias, reglamentos o códigos como P9.2, JL304 y FES con su fuente exacta.</p>
             </div>
           </div>
 
-          <div class="bt-welcome-item">
+          <div class="bt-welcome-item is-blue">
             <span class="bt-welcome-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             </span>
             <div>
-              <strong>Biblioteca y Guía y Ejes</strong>
-              <p>883 documentos oficiales (FAES, FES, Centenario), secciones, trámites SISAS y los 4 Ejes Temáticos del PJOS.</p>
+              <strong>Biblioteca, Guía y Ejes</strong>
+              <p>883 manuales, FAES, FES, Colección del Centenario, trámites SISAS y actividades de los 4 Ejes Temáticos.</p>
             </div>
           </div>
 
-          <div class="bt-welcome-item">
+          <div class="bt-welcome-item is-green">
             <span class="bt-welcome-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
             </span>
             <div>
-              <strong>Skills sin señal</strong>
-              <p>20 Claves y toques oficiales de Silbato ASMAC, 10 Nudos y Amarres, Tu Mochila, Pistas/Fogatas y Botiquín + Reto.</p>
+              <strong>Skills de campo</strong>
+              <p>20 Claves interactivas, Silbato ASMAC, 10 láminas paso a paso de nudos, Mochila, Pistas/Fogatas y Botiquín.</p>
             </div>
           </div>
 
-          <div class="bt-welcome-item">
+          <div class="bt-welcome-item is-amber">
             <span class="bt-welcome-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
             </span>
             <div>
-              <strong>Editor de archivos y Comunidad</strong>
-              <p>Llena y firma Ficha Médica, JL304, FES y P9 directo a PDF y participa en La Fogata o Agentes de Cambio.</p>
+              <strong>Editor y Comunidad</strong>
+              <p>Llena y firma Ficha Médica, JL304, FES o P9 directo a PDF y participa en La Fogata o Agentes de Cambio.</p>
             </div>
           </div>
         </div>
@@ -3233,47 +3236,47 @@
 
       <div class="bt-welcome-page hidden" data-welcome-page="2">
         <p class="bt-welcome-lead">
-          8 apartados principales independientes (y Descarga / Acerca de dentro del Menú):
+          8 apartados independientes arriba (y Descarga o Acerca de en Menú):
         </p>
 
         <div class="bt-welcome-grid">
-          <div class="bt-welcome-item">
+          <div class="bt-welcome-item is-violet">
             <span class="bt-welcome-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
             </span>
             <div>
               <strong>Inicio y Buscador</strong>
-              <p>Consultas por tema o código oficial (P6.2, JL304, FES, SISAS) con lectura en voz alta e impresión.</p>
+              <p>Consultas directas con lectura en voz alta, compartir enlace o imprimir resumen en PDF.</p>
             </div>
           </div>
 
-          <div class="bt-welcome-item">
+          <div class="bt-welcome-item is-blue">
             <span class="bt-welcome-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             </span>
             <div>
-              <strong>Guía, Biblioteca y Ejes Temáticos</strong>
-              <p>883 archivos en Biblioteca, Secciones y Trámites en Guía, y herramientas del PJOS en Ejes Temáticos.</p>
+              <strong>Guía, Biblioteca y Ejes</strong>
+              <p>Filtra documentos por sección y edad, o arma proyectos SMART y listas preventivas.</p>
             </div>
           </div>
 
-          <div class="bt-welcome-item">
+          <div class="bt-welcome-item is-green">
             <span class="bt-welcome-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
             </span>
             <div>
-              <strong>Skills y Editor de archivos</strong>
-              <p>Claves, Silbato ASMAC, Nudos y amarres, Mochila y botiquín sin señal; llenado con firma digital sobre 16 formatos.</p>
+              <strong>Skills y Editor</strong>
+              <p>Traductor de claves, cabuyería con ampliación y llenado de 16 plantillas oficiales con firma.</p>
             </div>
           </div>
 
-          <div class="bt-welcome-item">
+          <div class="bt-welcome-item is-amber">
             <span class="bt-welcome-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
             </span>
             <div>
               <strong>Agentes de Cambio y La Fogata</strong>
-              <p>Apartados independientes para proyectos nacionales del CNRC y recomendaciones comunitarias.</p>
+              <p>Espacio para proyectos nacionales del CNRC y consejos compartidos de campismo.</p>
             </div>
           </div>
         </div>
@@ -3282,36 +3285,38 @@
       <div class="bt-welcome-page hidden" data-welcome-page="3">
         <div class="bt-welcome-plat-tabs bt-tabs" role="tablist" aria-label="Cómo usar BiblioTech en tu dispositivo">
           <button type="button" class="bt-welcome-plat-tab is-active" data-welcome-plat="ios" role="tab" aria-selected="true">iPhone / iPad</button>
-          <button type="button" class="bt-welcome-plat-tab" data-welcome-plat="apk" role="tab" aria-selected="false">App Android (APK)</button>
+          <button type="button" class="bt-welcome-plat-tab" data-welcome-plat="apk" role="tab" aria-selected="false">Android (.apk)</button>
           <button type="button" class="bt-welcome-plat-tab" data-welcome-plat="desktop" role="tab" aria-selected="false">Computadora</button>
         </div>
 
         <div class="bt-welcome-plat-card" data-welcome-plat-pane="ios">
-          <strong>App Web en iPhone y iPad (modo sin conexión)</strong>
-          <p>Desde Safari toca <strong>Compartir → Agregar a pantalla de inicio</strong> («Abrir como app web»). Luego entra a <strong>Menú → Descarga</strong> o <strong>Ajustes → App y Modo Offline</strong>.</p>
+          <strong>App Web en iPhone y iPad</strong>
+          <p>En Safari toca <strong>Compartir → Agregar a pantalla de inicio</strong> («Abrir como app web») y descarga el paquete desde <strong>Menú → Descarga</strong>.</p>
           <div class="bt-welcome-offline-tip">
-            <strong>Sin señal real:</strong> desactiva Wi-Fi y Datos móviles antes de abrir la App Web para que cargue al instante desde caché.
+            <strong>Tip en campo:</strong> si estás en zona sin cobertura, activa modo avión o apaga Wi-Fi y datos antes de abrir el ícono para cargar al instante.
           </div>
         </div>
 
         <div class="bt-welcome-plat-card hidden" data-welcome-plat-pane="apk">
-          <strong>App Android (.apk) con descargas para campamento</strong>
-          <p>Disponible en <strong>Menú → Descarga</strong> con todas las preguntas y Skills integradas sin internet.</p>
+          <strong>Aplicación Android (.apk)</strong>
+          <p>Disponible en <strong>Menú → Descarga</strong> con visor PDF nativo, biblioteca guardada en el teléfono y actualizaciones automáticas.</p>
         </div>
 
         <div class="bt-welcome-plat-card hidden" data-welcome-plat-pane="desktop">
           <strong>Versión de Escritorio</strong>
-          <p>Disfruta vista dividida completa en el Editor de Archivos, lector amplio de PDFs y navegación limpia en barra superior.</p>
+          <p>Disfruta vista dividida completa en el Editor de archivos, lector amplio de PDFs y navegación rápida en barra superior.</p>
         </div>
 
         <div class="bt-welcome-qr-box">
           <div class="bt-welcome-qr-frame">
             <img src="img/qr-bibliotech.png" alt="Código QR oficial de BiblioTech Scout para compartir" width="132" height="132" decoding="async" />
+            <span class="bt-welcome-qr-scan-hint">Escanear QR</span>
           </div>
           <div class="bt-welcome-qr-info">
             <span class="bt-welcome-qr-badge">Comparte con tu Grupo o Provincia</span>
-            <h4>Entre más scouts la usen, mejor será</h4>
-            <p>Comparte este QR o enlace. Puedes reabrir esta guía cuando quieras en <strong>Menú</strong> o <strong>Ajustes</strong>.</p>
+            <h4>Comparte BiblioTech con tu Grupo</h4>
+            <p>Escanea o envía el enlace directo a tu Patrulla, Comunidad, Clan o Scouters. Reabre esta guía cuando quieras en <strong>Menú</strong> o <strong>Ajustes</strong>.</p>
+            <code class="bt-welcome-qr-url">ey-liam.github.io/bibliotech-scouts</code>
             <div class="bt-welcome-qr-actions">
               <button type="button" id="shareWelcomeQrBtn" class="bt-btn bt-btn--primary bt-welcome-mini-btn is-primary">Compartir enlace</button>
               <a href="img/qr-bibliotech.png" download="QR-BiblioTech-Scout.png" id="downloadWelcomeQrBtn" class="bt-btn bt-btn--secondary bt-welcome-mini-btn">Descargar QR</a>
@@ -3354,7 +3359,7 @@
       </div>
 
       <div class="bt-whatsnew-meta-row">
-        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v11.2.0</span>
+        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v11.3.0</span>
         <span id="whatsNewDateLabel" class="bt-changelog-item-date">15/12/2026</span>
       </div>
 
@@ -3712,7 +3717,7 @@
           <div class="bt-setting-block bt-settings-update-card">
             <div class="bt-setting-block-head">
               <div>
-                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v11.0.0</span>
+                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v11.3.0</span>
                 <h4 style="margin-top:0.4rem;">Recargar y Buscar Actualización</h4>
                 <p id="settingsPlatformDesc">Limpia la caché local y recarga el sitio desde aquí.</p>
               </div>
@@ -3766,6 +3771,30 @@
     </div>
   </div>
 
-  <script src="app.js?v=56"></script>
+  <!-- MODAL DE AMPLIACIÓN PARA NUDOS Y AMARRES -->
+  <div id="btKnotZoomModal" class="bt-consent-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="btKnotZoomTitle">
+    <div class="bt-consent-card bt-knot-zoom-card">
+      <div class="bt-bug-head bt-settings-head">
+        <div>
+          <span id="btKnotZoomCat" class="bt-consent-kicker">Cabuyería</span>
+          <h3 id="btKnotZoomTitle">Nudo</h3>
+        </div>
+        <button type="button" id="closeKnotZoomBtn" class="bt-icon-btn bt-bug-close" aria-label="Cerrar vista ampliada">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="bt-knot-zoom-stage">
+        <img id="btKnotZoomImg" src="" alt="" decoding="async" />
+        <div id="btKnotZoomFocus" class="bt-knot-step-focus" data-step="0" aria-hidden="true"></div>
+      </div>
+      <div id="btKnotZoomSteps" class="bt-knot-steps-row" role="group" aria-label="Paso del nudo"></div>
+      <p id="btKnotZoomTip" class="bt-knot-tip"></p>
+    </div>
+  </div>
+
+  <script src="app.js?v=57"></script>
 </body>
 </html>

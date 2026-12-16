@@ -153,12 +153,19 @@ def run_e2e(test_webkit: bool = False):
             ans_solar = page.locator("#answerBody").inner_text()
             assert "Scouts Go Solar" in ans_solar and "P8.7" in ans_solar, "Go Solar no mostró P8.7"
 
-            # Verificar v11.1.0: barra superior con exactamente 8 espacios principales independientes y nombres cortos
+            # Verificar v11.3.0: barra superior con 8 espacios, identidad BiblioTech Scout by Liam, cintillo diagonal y logo ADC
             nav_items = page.evaluate(
                 "() => Array.from(document.querySelectorAll('.desktop-quick-nav a')).map(el => el.innerText.trim())"
             )
             expected_nav = ["Inicio", "Guía", "Biblioteca", "Ejes Temáticos", "Skills", "Editor de archivos", "Agentes de Cambio", "La Fogata"]
             assert nav_items == expected_nav, f"Barra superior v11.1.0 inesperada: {nav_items}"
+            hero_title_txt = page.locator(".hero-title").inner_text()
+            assert "bibliotech scout" in hero_title_txt.lower() and "by liam" in hero_title_txt.lower(), f"Falta 'BiblioTech Scout by Liam' en Hero: {hero_title_txt}"
+            inicio_lower = (page.locator("#inicio").inner_text() + " " + page.locator("#buscador").inner_text()).lower()
+            assert "respuestas verificadas" not in inicio_lower and "descargadas sin conexión" not in inicio_lower, "Quedó texto obvio en portada o buscador"
+            assert page.locator("#btWorkspaceHub .bt-tools-diagonal-badge").is_visible(), "Falta cintillo diagonal en #btWorkspaceHub"
+            assert page.locator("#btWorkspaceHub .bt-ws-adc-ribbon img").is_visible(), "Falta imagen oficial de Agentes de Cambio en Hub"
+            assert page.evaluate("() => { const im = document.querySelector('#btWorkspaceHub .bt-ws-adc-ribbon img'); return Boolean(im && im.complete && im.naturalWidth > 0); }"), "Logo ADC en Hub no cargó"
 
             # Navegar al espacio independiente Ejes Temáticos (#ejes-pjos) y medir rapidez de cambio
             guia_ms = page.evaluate(
@@ -294,6 +301,10 @@ def run_e2e(test_webkit: bool = False):
             # Navegar al espacio independiente Agentes de Cambio y a ¿Qué es BiblioTech? desde Menú
             page.click('.desktop-quick-nav [data-bt-go-view="agentes"]')
             assert page.locator("#agentes").is_visible(), "Apartado propio Agentes de Cambio no visible"
+            adc_photo_h = page.locator("#agentes .adc-hero-photo").evaluate("el => el.getBoundingClientRect().height")
+            assert 120 <= adc_photo_h <= 360, f"Proporción de fotografía hero en #agentes fuera de rango: {adc_photo_h}px"
+            adc_eje_cols = page.evaluate("() => Array.from(document.querySelectorAll('#agentes .adc-eje-item')).map(el => getComputedStyle(el).borderTopColor)")
+            assert len(adc_eje_cols) == 4 and len(set(adc_eje_cols)) == 4, f"Los 4 ejes en Agentes no muestran 4 colores distintos: {adc_eje_cols}"
             page.click("#navToggle")
             page.click('#navegacion-principal [data-bt-go-view="acerca"]')
             assert page.locator("#acerca").is_visible(), "Apartado propio ¿Qué es BiblioTech? no visible"
@@ -486,10 +497,17 @@ def run_e2e(test_webkit: bool = False):
             page.click('#btSkillsTabs [data-skills-tab="nudos"]')
             assert page.locator("#skills [data-open-doc], #skills [data-bt-go-view]").count() == 0, "Quedaron botones de salto cruzado dentro de #skills"
             assert page.locator("#btKnotsGrid .bt-knot-card").count() >= 10, "Faltan nudos en #skills"
-            assert page.locator('#btKnotsGrid svg[viewBox="0 0 280 150"]').count() >= 10, "Los nudos deben renderizar en viewBox 280x150"
-            assert page.evaluate("() => Array.from(document.querySelectorAll('#btKnotsGrid svg')).every(s => s.querySelectorAll('path, line').length >= 3)"), "Faltan trazos en los diagramas SVG de nudos"
+            page.wait_for_function("() => Array.from(document.querySelectorAll('#btKnotsGrid img.bt-knot-img')).length >= 10 && Array.from(document.querySelectorAll('#btKnotsGrid img.bt-knot-img')).every(img => img.complete && img.naturalWidth >= 400)", timeout=8000)
             page.locator('#btKnotsGrid [data-knot-step="rizo:1"]').click()
             assert page.locator('#btKnotsGrid [data-knot-step="rizo:1"]').evaluate("el => el.classList.contains('is-active')"), "Paso 2 de nudo no quedó activo"
+            assert page.locator('#btKnotsGrid .bt-knot-card[data-knot-id="rizo"] .bt-knot-step-focus').get_attribute("data-step") == "1", "Indicador visual de paso en rizo no cambió a 1"
+            page.locator('#btKnotsGrid [data-knot-zoom="rizo"]').click()
+            page.wait_for_selector("#btKnotZoomModal:not(.hidden)", timeout=3000)
+            assert page.locator("#btKnotZoomFocus").get_attribute("data-step") == "1", "Modal zoom de nudo no heredó paso activo"
+            page.click('#btKnotZoomSteps [data-knot-zoom-step="rizo:2"]')
+            assert page.locator("#btKnotZoomFocus").get_attribute("data-step") == "2", "Cambio de paso dentro de #btKnotZoomModal falló"
+            page.click("#closeKnotZoomBtn")
+            page.locator("#btKnotZoomModal").wait_for(state="hidden", timeout=3000)
 
             page.click('#btSkillsTabs [data-skills-tab="mochila"]')
             assert page.locator('#btPackZonePills [data-pack-zone-btn]').count() == 4, "Faltan botones de zona en Tu Mochila"
@@ -550,15 +568,15 @@ def run_e2e(test_webkit: bool = False):
             wn_ctx = browser.new_context(viewport={"width": 1440, "height": 900})
             wn_page = wn_ctx.new_page()
             wn_page.add_init_script(
-                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '11.1.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
+                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '11.2.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
             )
             wn_page.goto("http://127.0.0.1:18775/", wait_until="networkidle")
             wn_page.wait_for_selector("#whatsNewModal:not(.hidden)", timeout=4000)
             wn_txt = wn_page.locator("#whatsNewModal").inner_text()
-            assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
+            assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper() and "CAMBIADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
             wn_page.click("#whatsNewAcceptBtn")
             wn_page.locator("#whatsNewModal").wait_for(state="hidden", timeout=3000)
-            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "11.2.0", "No guardó versión vista tras cerrar #whatsNewModal"
+            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "11.3.0", "No guardó versión vista tras cerrar #whatsNewModal"
             wn_ctx.close()
 
             page.click('.desktop-quick-nav [data-bt-go-view="inicio"]')
