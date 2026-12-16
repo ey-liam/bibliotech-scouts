@@ -7647,13 +7647,13 @@ function setupIosExperience() {
   setupGlobalShortcuts();
 }
 
-const APP_WEB_VERSION = "11.3.0";
-const APP_MOBILE_VERSION = "5.3.0";
+const APP_WEB_VERSION = "11.4.0";
+const APP_MOBILE_VERSION = "5.4.0";
 const APP_COOKIE_SCHEMA = "9.7";
 const BT_SEEN_VERSION_KEY = "bt_seen_app_version_v1";
 const BT_COOKIE_SCHEMA_KEY = "bt_cookie_schema_v1";
 const BT_ACK_REMOTE_VER_KEY = "bt_ack_remote_version_v1";
-const WEB_OFFLINE_CACHE = "bibliotech-scout-v70";
+const WEB_OFFLINE_CACHE = "bibliotech-scout-v71";
 const WEB_OFFLINE_META_KEY = "bt_web_offline_meta_v1";
 
 function setupVersionAndUpdateChecker() {
@@ -18876,6 +18876,27 @@ function setupAutofillQrSharing() {
 }
 
 const BT_RELEASE_NOTES = [
+  {
+    id: "11.4.0",
+    version: "Web v11.4.0 / APK v5.4.0",
+    date: "15/12/2026",
+    sections: {
+      added: [
+        "Listón insignia diagonal en la cabecera principal para BiblioTech Scout con destello suave en Modo Estándar y adaptación compacta para teléfono.",
+        "Fondo atmosférico limpio (blanco puro en modo claro y negro obsidiana en modo oscuro) con sutiles degradados azul-morado en movimiento durante Modo Estándar y estáticos en Modo Lite."
+      ],
+      improved: [
+        "HUD translúcido en cabecera superior y dock móvil con indicador animado de pestaña activa, barra de progreso morado-cian y respuesta táctil en chips del buscador."
+      ],
+      changed: [],
+      removed: []
+    },
+    items: [
+      "Listón diagonal en cabecera para BiblioTech Scout estilo Agentes de Cambio.",
+      "Base blanca/negra limpia con degradados azul-morado sutiles (animados en Modo Estándar y estáticos en Modo Lite).",
+      "Cabecera, dock móvil, barra de progreso y chips del buscador pulidos."
+    ]
+  },
   {
     id: "11.3.0",
     version: "Web v11.3.0 / APK v5.3.0",

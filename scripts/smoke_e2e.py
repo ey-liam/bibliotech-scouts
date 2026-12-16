@@ -167,6 +167,19 @@ def run_e2e(test_webkit: bool = False):
             assert page.locator("#btWorkspaceHub .bt-ws-adc-ribbon img").is_visible(), "Falta imagen oficial de Agentes de Cambio en Hub"
             assert page.evaluate("() => { const im = document.querySelector('#btWorkspaceHub .bt-ws-adc-ribbon img'); return Boolean(im && im.complete && im.naturalWidth > 0); }"), "Logo ADC en Hub no cargó"
 
+            # Verificar v11.4.0: listón insignia diagonal en cabecera y orbes de fondo animados en Estándar / estáticos en Lite
+            brand_clip = page.locator(".brand-logo").evaluate("el => getComputedStyle(el).clipPath")
+            assert "polygon" in str(brand_clip), f"Falta clip-path diagonal en .brand-logo: {brand_clip}"
+            assert page.locator(".bt-ambient-bg .bt-ambient-orb").count() == 3, "Faltan 3 orbes en .bt-ambient-bg"
+            prev_perf = page.evaluate("document.documentElement.getAttribute('data-bt-perf') || 'standard'")
+            page.evaluate("document.documentElement.setAttribute('data-bt-perf', 'standard')")
+            std_orb = page.evaluate("() => { const s = getComputedStyle(document.querySelector('.bt-ambient-bg .bt-ambient-orb.is-purple')); return { display: s.display, anim: s.animationName }; }")
+            assert std_orb["display"] != "none" and std_orb["anim"] != "none", f"El degradado ambiental debe animarse en Modo Estándar: {std_orb}"
+            page.evaluate("document.documentElement.setAttribute('data-bt-perf', 'lite')")
+            lite_orb = page.evaluate("() => { const s = getComputedStyle(document.querySelector('.bt-ambient-bg .bt-ambient-orb.is-purple')); return { display: s.display, anim: s.animationName }; }")
+            assert lite_orb["display"] != "none" and lite_orb["anim"] == "none", f"El degradado ambiental debe quedar visible y estático en Modo Lite: {lite_orb}"
+            page.evaluate("(v) => document.documentElement.setAttribute('data-bt-perf', v)", prev_perf)
+
             # Navegar al espacio independiente Ejes Temáticos (#ejes-pjos) y medir rapidez de cambio
             guia_ms = page.evaluate(
                 "() => { const t0 = performance.now(); window.__btSwitchView('guia'); return performance.now() - t0; }"
@@ -568,15 +581,15 @@ def run_e2e(test_webkit: bool = False):
             wn_ctx = browser.new_context(viewport={"width": 1440, "height": 900})
             wn_page = wn_ctx.new_page()
             wn_page.add_init_script(
-                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '11.2.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
+                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '11.3.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
             )
             wn_page.goto("http://127.0.0.1:18775/", wait_until="networkidle")
             wn_page.wait_for_selector("#whatsNewModal:not(.hidden)", timeout=4000)
             wn_txt = wn_page.locator("#whatsNewModal").inner_text()
-            assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper() and "CAMBIADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
+            assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
             wn_page.click("#whatsNewAcceptBtn")
             wn_page.locator("#whatsNewModal").wait_for(state="hidden", timeout=3000)
-            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "11.3.0", "No guardó versión vista tras cerrar #whatsNewModal"
+            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "11.4.0", "No guardó versión vista tras cerrar #whatsNewModal"
             wn_ctx.close()
 
             page.click('.desktop-quick-nav [data-bt-go-view="inicio"]')
@@ -1024,7 +1037,10 @@ def run_e2e(test_webkit: bool = False):
             ab_text = mpage.locator("#answerBody").inner_text()
             assert "JL308" in ab_text and "tinta azul" in ab_text.lower(), f"Respuesta Abandono incompleta: {ab_text[:200]}"
 
-            # Probar Modo oscuro visible en móvil y detección automática de sistema (prefers-color-scheme)
+            # Probar Modo oscuro visible en móvil, detección automática y ausencia de desbordamiento con listón diagonal
+            mob_clip = mpage.locator(".brand-logo").evaluate("el => getComputedStyle(el).clipPath")
+            assert "polygon" in str(mob_clip), f"Falta clip-path diagonal móvil en .brand-logo: {mob_clip}"
+            assert mpage.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Mobile overflow tras listón diagonal v11.4.0"
             assert mpage.locator("#btnToggleCampMode").is_visible(), "Botón Modo oscuro oculto en móvil"
             mpage.emulate_media(color_scheme="dark")
             mpage.wait_for_function("() => document.documentElement.getAttribute('data-camp-mode') === 'true'", timeout=3000)
