@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=58" />
+  <link rel="stylesheet" href="styles.css?v=59" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -271,8 +271,22 @@
       <div class="container">
         <div id="buscador" class="search-hub-card">
           <div class="search-hub-head">
-            <div>
-              <h2 class="search-hub-title">Buscador</h2>
+            <h2 class="search-hub-title">Buscador</h2>
+            <div class="search-action-toolbar">
+              <button type="button" id="toggleAskSectionBtn" class="bt-btn bt-btn--secondary btn-ask-tool" aria-expanded="false" aria-controls="askSectionDrawer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                <span>Sección:</span>
+                <strong id="askSectionActiveBadge">Todas</strong>
+              </button>
+              <button type="button" id="randomPoolBtn" class="bt-btn bt-btn--secondary btn-shuffle-questions" title="Mostrar y recargar preguntas al azar">
+                <svg class="ico-reload" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                  <path d="M16 16h5v5" />
+                </svg>
+                <span>Preguntas al azar</span>
+              </button>
             </div>
           </div>
 
@@ -289,7 +303,7 @@
               <button type="button" id="clearAskBtn" class="clear-input-btn hidden" title="Limpiar consulta" aria-label="Limpiar consulta">✕</button>
               <button type="submit" id="askSubmitBtn" class="bt-btn bt-btn--primary ask-submit-btn">
                 <span>Consultar</span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="m12 5 7 7-7 7"></path>
                 </svg>
@@ -297,23 +311,6 @@
             </div>
             <div id="askAutocomplete" class="ask-autocomplete-dropdown hidden"></div>
           </form>
-
-          <div class="search-action-toolbar">
-            <button type="button" id="toggleAskSectionBtn" class="bt-btn bt-btn--secondary btn-ask-tool" aria-expanded="false" aria-controls="askSectionDrawer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-              <span>Sección:</span>
-              <strong id="askSectionActiveBadge">Todas</strong>
-            </button>
-            <button type="button" id="randomPoolBtn" class="bt-btn bt-btn--secondary btn-shuffle-questions" title="Mostrar y recargar preguntas al azar">
-              <svg class="ico-reload" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                <path d="M3 3v5h5" />
-                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-                <path d="M16 16h5v5" />
-              </svg>
-              <span>Preguntas al azar</span>
-            </button>
-          </div>
 
           <div id="askSectionDrawer" class="search-section-pills hidden" role="group" aria-label="Filtrar por sección scout">
             <button type="button" class="sec-pill active" data-section="all" data-short="Todas">Todas</button>
@@ -2130,7 +2127,125 @@
           </details>
         </div>
 
-        <details id="btTemplatesGridDetails" class="bt-disclosure" open>
+        <div id="smartFormWorkspace" class="bt-sf-workspace" aria-label="Editor interactivo de formatos Scout">
+          <div class="bt-sf-toolbar">
+            <div class="bt-sf-toolbar-left">
+              <label for="sfTemplateSelect" class="bt-sf-select-label">Formato activo:</label>
+              <select id="sfTemplateSelect" class="bt-sf-template-select">
+                <option value="salud">1. Ficha Médica y de Salud Scout</option>
+                <option value="jl304">2. Permiso de Actividad y Salida (JL304)</option>
+                <option value="fes">3. Especialidad FES y Seguimiento RECME</option>
+                <option value="smart">4. Cédula de Proyecto SMART e Insignias Mundiales</option>
+                <option value="programa">5. Convocatoria y Programa de Campamento</option>
+                <option value="acta">6. Acta de Consejo, Corte de Honor y MASC</option>
+                <option value="p1">7. Diagnóstico Inicial NNAJ (RECME P1.0.1)</option>
+                <option value="p2">8. Cédula de Evaluación Manada (RECME P2.1)</option>
+                <option value="p8">9. Solicitud Champions for Nature (RECME P8.1)</option>
+                <option value="p8_mop">10. Solicitud Mensajeros de la Paz (RECME P8.3)</option>
+                <option value="p8_solar">11. Solicitud Scouts Go Solar (RECME P8.7)</option>
+                <option value="p9_alfa">12. Solicitud Insignia Alfa Manada (RECME P9.1)</option>
+                <option value="p9">13. Solicitud Insignia Águila Real Tropa (RECME P9.2)</option>
+                <option value="p9_everest">14. Solicitud Insignia Everest Comunidad (RECME P9.3)</option>
+                <option value="p9_bp">15. Solicitud Horquilla Baden-Powell Clan (RECME P9.4)</option>
+                <option value="vales">16. Vales Provisionales de Caja y Recibo (NO 3)</option>
+              </select>
+              <button type="button" id="btnSfJumpCatalog" class="bt-btn bt-btn--ghost bt-sf-btn" title="Ir al catálogo de las 16 plantillas oficiales">Catálogo (16) ↓</button>
+              <span id="sfSaveStatus" class="bt-sf-save-status" aria-live="polite">Autoguardado local activo</span>
+            </div>
+            <div class="bt-sf-toolbar-actions">
+              <button type="button" id="btnSfApplyProfile" class="bt-btn bt-btn--primary bt-sf-btn is-accent">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Rellenar con mi Perfil Local</span>
+              </button>
+              <button type="button" id="btnSfSaveNamedDraft" class="bt-btn bt-btn--secondary bt-sf-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                <span>Guardar borrador</span>
+              </button>
+              <button type="button" id="btnSfResetForm" class="bt-btn bt-btn--ghost bt-sf-btn is-subtle">Limpiar campos</button>
+            </div>
+          </div>
+
+          <div id="sfSavedDraftsWrap" class="bt-sf-drafts-strip hidden" aria-live="polite">
+            <span class="bt-sf-drafts-title">Mis borradores guardados:</span>
+            <div id="sfSavedDraftsList" class="bt-sf-drafts-list"></div>
+          </div>
+
+          <div id="sfMobileModeTabs" class="bt-sf-mobile-tabs bt-tabs" role="tablist" aria-label="Cambiar entre edición y vista previa">
+            <button type="button" class="bt-sf-mob-tab active" data-sf-mob-pane="edit" role="tab" aria-selected="true">1. Llenar datos</button>
+            <button type="button" class="bt-sf-mob-tab" data-sf-mob-pane="preview" role="tab" aria-selected="false">2. Vista previa y exportar</button>
+          </div>
+
+          <div id="sfSplitLayout" class="bt-sf-split" data-sf-active-pane="edit">
+            <div id="sfFieldsPane" class="bt-sf-fields-pane">
+              <div id="btSignatureControl" class="bt-sig-control">
+                <div class="bt-sig-head">
+                  <div>
+                    <strong id="btSigTitle">Firma opcional en documento</strong>
+                    <span id="btSigStatusText" class="bt-sig-status">En blanco para firmar en físico</span>
+                  </div>
+                </div>
+                <div id="btSigSlotTabs" class="bt-sig-slot-tabs bt-tabs hidden" role="tablist" aria-label="Espacio de firma en el documento"></div>
+                <div class="bt-sig-mode-row bt-tabs" role="group" aria-label="Modo de firma">
+                  <button type="button" class="bt-sig-mode-btn is-active" data-sig-mode="blank">Dejar en blanco</button>
+                  <button type="button" class="bt-sig-mode-btn" data-sig-mode="draw">Dibujar firma</button>
+                  <button type="button" class="bt-sig-mode-btn" data-sig-mode="upload">Subir imagen</button>
+                </div>
+                <div id="btSigDrawWrap" class="bt-sig-draw-wrap hidden">
+                  <div class="bt-sig-ink-row" role="group" aria-label="Color de tinta">
+                    <span id="btSigInkLabel" class="bt-sig-ink-label">Tinta:</span>
+                    <button type="button" class="bt-sig-ink-btn is-active" data-sig-ink="#1d4ed8" aria-pressed="true"><span class="bt-sig-ink-dot is-blue" aria-hidden="true"></span><span>Azul oficial</span></button>
+                    <button type="button" class="bt-sig-ink-btn" data-sig-ink="#0f172a" aria-pressed="false"><span class="bt-sig-ink-dot is-black" aria-hidden="true"></span><span>Negro</span></button>
+                  </div>
+                  <canvas id="btSigPadCanvas" width="520" height="160" class="bt-sig-canvas" aria-label="Área para dibujar firma digital"></canvas>
+                  <div class="bt-sig-pad-actions">
+                    <button type="button" id="btSigClearBtn" class="bt-btn bt-btn--ghost bt-sf-btn is-subtle">Limpiar trazo</button>
+                    <button type="button" id="btSigSavePadBtn" class="bt-btn bt-btn--primary bt-sf-btn is-accent">Aplicar firma</button>
+                  </div>
+                </div>
+                <div id="btSigUploadWrap" class="bt-sig-upload-wrap hidden">
+                  <label class="bt-sig-upload-label">
+                    <span id="btSigUploadHint">Selecciona PNG, JPG o WEBP (se vuelve transparente el fondo claro):</span>
+                    <input type="file" id="btSigUploadInput" accept="image/png,image/jpeg,image/webp" />
+                  </label>
+                  <div id="btSigUploadPreviewWrap" class="bt-sig-preview-wrap hidden">
+                    <img id="btSigUploadPreviewImg" alt="Vista previa de firma" class="bt-sig-preview-img" />
+                    <button type="button" id="btSigRemoveUploadBtn" class="bt-btn bt-btn--ghost bt-sf-btn is-subtle">Quitar firma</button>
+                  </div>
+                </div>
+              </div>
+              <form id="smartFormDynamicForm" class="bt-sf-dynamic-form" novalidate>
+                <div id="sfFormFieldsContainer" class="bt-sf-fields-grid"></div>
+              </form>
+            </div>
+
+            <div id="sfPreviewPane" class="bt-sf-preview-pane">
+              <div class="bt-sf-preview-bar">
+                <span class="bt-sf-preview-label">Documento oficial de base con tus datos</span>
+                <div class="bt-sf-export-btns">
+                  <button type="button" id="btnSfPrintPdf" class="bt-btn bt-btn--primary bt-sf-export-btn is-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <span>Descargar PDF Oficial (.pdf)</span>
+                  </button>
+                  <button type="button" id="btnSfDownloadOfficialPng" class="bt-btn bt-btn--secondary bt-sf-export-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>Descargar Imagen (.png)</span>
+                  </button>
+                  <button type="button" id="btnSfDownloadDoc" class="bt-btn bt-btn--secondary bt-sf-export-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    <span>Imprimir</span>
+                  </button>
+                  <button type="button" id="btnSfOpenBaseDoc" class="bt-btn bt-btn--ghost bt-sf-export-btn" title="Abrir el archivo oficial original en blanco">Ver base original</button>
+                  <button type="button" id="btnSfReportFormat" class="bt-btn bt-btn--ghost bt-sf-export-btn is-report" title="Reportar algún error o detalle de alineación en este formato">Reportar detalle</button>
+                </div>
+              </div>
+              <div class="bt-sf-sheet-scroll">
+                <div id="sfDocumentSheet" class="bt-sf-sheet"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details id="btTemplatesGridDetails" class="bt-disclosure bt-templates-catalog-details" open>
           <summary class="bt-disclosure-summary">Catálogo rápido de los 16 formatos oficiales editables</summary>
           <div class="bt-disclosure-body">
             <div class="bt-editor-filter-bar bt-tabs" id="btEditorFormatFilterBar" role="tablist" aria-label="Filtrar formatos editables por categoría">
@@ -2289,123 +2404,6 @@
             </div>
           </div>
         </details>
-
-        <div id="smartFormWorkspace" class="bt-sf-workspace" aria-label="Editor interactivo de formatos Scout">
-          <div class="bt-sf-toolbar">
-            <div class="bt-sf-toolbar-left">
-              <label for="sfTemplateSelect" class="bt-sf-select-label">Formato activo:</label>
-              <select id="sfTemplateSelect" class="bt-sf-template-select">
-                <option value="salud">1. Ficha Médica y de Salud Scout</option>
-                <option value="jl304">2. Permiso de Actividad y Salida (JL304)</option>
-                <option value="fes">3. Especialidad FES y Seguimiento RECME</option>
-                <option value="smart">4. Cédula de Proyecto SMART e Insignias Mundiales</option>
-                <option value="programa">5. Convocatoria y Programa de Campamento</option>
-                <option value="acta">6. Acta de Consejo, Corte de Honor y MASC</option>
-                <option value="p1">7. Diagnóstico Inicial NNAJ (RECME P1.0.1)</option>
-                <option value="p2">8. Cédula de Evaluación Manada (RECME P2.1)</option>
-                <option value="p8">9. Solicitud Champions for Nature (RECME P8.1)</option>
-                <option value="p8_mop">10. Solicitud Mensajeros de la Paz (RECME P8.3)</option>
-                <option value="p8_solar">11. Solicitud Scouts Go Solar (RECME P8.7)</option>
-                <option value="p9_alfa">12. Solicitud Insignia Alfa Manada (RECME P9.1)</option>
-                <option value="p9">13. Solicitud Insignia Águila Real Tropa (RECME P9.2)</option>
-                <option value="p9_everest">14. Solicitud Insignia Everest Comunidad (RECME P9.3)</option>
-                <option value="p9_bp">15. Solicitud Horquilla Baden-Powell Clan (RECME P9.4)</option>
-                <option value="vales">16. Vales Provisionales de Caja y Recibo (NO 3)</option>
-              </select>
-              <span id="sfSaveStatus" class="bt-sf-save-status" aria-live="polite">Autoguardado local activo</span>
-            </div>
-            <div class="bt-sf-toolbar-actions">
-              <button type="button" id="btnSfApplyProfile" class="bt-btn bt-btn--primary bt-sf-btn is-accent">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                <span>Rellenar con mi Perfil Local</span>
-              </button>
-              <button type="button" id="btnSfSaveNamedDraft" class="bt-btn bt-btn--secondary bt-sf-btn">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-                <span>Guardar borrador</span>
-              </button>
-              <button type="button" id="btnSfResetForm" class="bt-btn bt-btn--ghost bt-sf-btn is-subtle">Limpiar campos</button>
-            </div>
-          </div>
-
-          <div id="sfSavedDraftsWrap" class="bt-sf-drafts-strip hidden" aria-live="polite">
-            <span class="bt-sf-drafts-title">Mis borradores guardados:</span>
-            <div id="sfSavedDraftsList" class="bt-sf-drafts-list"></div>
-          </div>
-
-          <div id="sfMobileModeTabs" class="bt-sf-mobile-tabs bt-tabs" role="tablist" aria-label="Cambiar entre edición y vista previa">
-            <button type="button" class="bt-sf-mob-tab active" data-sf-mob-pane="edit" role="tab" aria-selected="true">1. Llenar datos</button>
-            <button type="button" class="bt-sf-mob-tab" data-sf-mob-pane="preview" role="tab" aria-selected="false">2. Vista previa y exportar</button>
-          </div>
-
-          <div id="sfSplitLayout" class="bt-sf-split" data-sf-active-pane="edit">
-            <div id="sfFieldsPane" class="bt-sf-fields-pane">
-              <div id="btSignatureControl" class="bt-sig-control">
-                <div class="bt-sig-head">
-                  <div>
-                    <strong id="btSigTitle">Firma opcional en documento</strong>
-                    <span id="btSigStatusText" class="bt-sig-status">En blanco para firmar en físico</span>
-                  </div>
-                </div>
-                <div id="btSigSlotTabs" class="bt-sig-slot-tabs bt-tabs hidden" role="tablist" aria-label="Espacio de firma en el documento"></div>
-                <div class="bt-sig-mode-row bt-tabs" role="group" aria-label="Modo de firma">
-                  <button type="button" class="bt-sig-mode-btn is-active" data-sig-mode="blank">Dejar en blanco</button>
-                  <button type="button" class="bt-sig-mode-btn" data-sig-mode="draw">Dibujar firma</button>
-                  <button type="button" class="bt-sig-mode-btn" data-sig-mode="upload">Subir imagen</button>
-                </div>
-                <div id="btSigDrawWrap" class="bt-sig-draw-wrap hidden">
-                  <div class="bt-sig-ink-row" role="group" aria-label="Color de tinta">
-                    <span id="btSigInkLabel" class="bt-sig-ink-label">Tinta:</span>
-                    <button type="button" class="bt-sig-ink-btn is-active" data-sig-ink="#1d4ed8" aria-pressed="true"><span class="bt-sig-ink-dot is-blue" aria-hidden="true"></span><span>Azul oficial</span></button>
-                    <button type="button" class="bt-sig-ink-btn" data-sig-ink="#0f172a" aria-pressed="false"><span class="bt-sig-ink-dot is-black" aria-hidden="true"></span><span>Negro</span></button>
-                  </div>
-                  <canvas id="btSigPadCanvas" width="520" height="160" class="bt-sig-canvas" aria-label="Área para dibujar firma digital"></canvas>
-                  <div class="bt-sig-pad-actions">
-                    <button type="button" id="btSigClearBtn" class="bt-btn bt-btn--ghost bt-sf-btn is-subtle">Limpiar trazo</button>
-                    <button type="button" id="btSigSavePadBtn" class="bt-btn bt-btn--primary bt-sf-btn is-accent">Aplicar firma</button>
-                  </div>
-                </div>
-                <div id="btSigUploadWrap" class="bt-sig-upload-wrap hidden">
-                  <label class="bt-sig-upload-label">
-                    <span id="btSigUploadHint">Selecciona PNG, JPG o WEBP (se vuelve transparente el fondo claro):</span>
-                    <input type="file" id="btSigUploadInput" accept="image/png,image/jpeg,image/webp" />
-                  </label>
-                  <div id="btSigUploadPreviewWrap" class="bt-sig-preview-wrap hidden">
-                    <img id="btSigUploadPreviewImg" alt="Vista previa de firma" class="bt-sig-preview-img" />
-                    <button type="button" id="btSigRemoveUploadBtn" class="bt-btn bt-btn--ghost bt-sf-btn is-subtle">Quitar firma</button>
-                  </div>
-                </div>
-              </div>
-              <form id="smartFormDynamicForm" class="bt-sf-dynamic-form" novalidate>
-                <div id="sfFormFieldsContainer" class="bt-sf-fields-grid"></div>
-              </form>
-            </div>
-
-            <div id="sfPreviewPane" class="bt-sf-preview-pane">
-              <div class="bt-sf-preview-bar">
-                <span class="bt-sf-preview-label">Documento oficial de base con tus datos</span>
-                <div class="bt-sf-export-btns">
-                  <button type="button" id="btnSfPrintPdf" class="bt-btn bt-btn--primary bt-sf-export-btn is-primary">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    <span>Descargar PDF Oficial (.pdf)</span>
-                  </button>
-                  <button type="button" id="btnSfDownloadOfficialPng" class="bt-btn bt-btn--secondary bt-sf-export-btn">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                    <span>Descargar Imagen (.png)</span>
-                  </button>
-                  <button type="button" id="btnSfDownloadDoc" class="bt-btn bt-btn--secondary bt-sf-export-btn">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-                    <span>Imprimir</span>
-                  </button>
-                  <button type="button" id="btnSfOpenBaseDoc" class="bt-btn bt-btn--ghost bt-sf-export-btn" title="Abrir el archivo oficial original en blanco">Ver base original</button>
-                  <button type="button" id="btnSfReportFormat" class="bt-btn bt-btn--ghost bt-sf-export-btn is-report" title="Reportar algún error o detalle de alineación en este formato">Reportar detalle</button>
-                </div>
-              </div>
-              <div class="bt-sf-sheet-scroll">
-                <div id="sfDocumentSheet" class="bt-sf-sheet"></div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -2602,7 +2600,7 @@
       <div class="container">
         <div class="app-download-shell">
           <div class="app-download-copy">
-            <span class="app-download-eyebrow">Android (.apk) · Web App iOS · 5.4.0 Mobile · Web 11.4.0</span>
+            <span class="app-download-eyebrow">Android (.apk) · Web App iOS · 5.5.0 Mobile · Web 11.5.0</span>
             <h2 class="app-download-title">Descarga</h2>
             <p class="app-download-subtitle">
               Todas las herramientas funcionan directo en tu navegador. Si prefieres llevar la aplicación o el catálogo en tu teléfono, elige plataforma:
@@ -2977,7 +2975,7 @@
 
       <div class="footer-legal-disclaimer">
         <p class="footer-db-cutoff">
-          Base de datos: 15/12/2026 (883 documentos · 21,316 entradas) · v11.4.0 Web - 5.4.0 Mobile (15/12/2026) ·
+          Base de datos: 15/12/2026 (883 documentos · 21,316 entradas) · v11.5.0 Web - 5.5.0 Mobile (15/12/2026) ·
           <button type="button" id="openConsentModalBtn" class="footer-privacy-btn">Privacidad y cookies</button> ·
           <button type="button" id="openSettingsFooterBtn" class="footer-privacy-btn" data-action-open-settings="1">Ajustes y versión</button>
         </p>
@@ -3364,7 +3362,7 @@
       </div>
 
       <div class="bt-whatsnew-meta-row">
-        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v11.4.0</span>
+        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v11.5.0</span>
         <span id="whatsNewDateLabel" class="bt-changelog-item-date">15/12/2026</span>
       </div>
 
@@ -3722,7 +3720,7 @@
           <div class="bt-setting-block bt-settings-update-card">
             <div class="bt-setting-block-head">
               <div>
-                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v11.4.0</span>
+                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v11.5.0</span>
                 <h4 style="margin-top:0.4rem;">Recargar y Buscar Actualización</h4>
                 <p id="settingsPlatformDesc">Limpia la caché local y recarga el sitio desde aquí.</p>
               </div>
@@ -3800,6 +3798,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=58"></script>
+  <script src="app.js?v=59"></script>
 </body>
 </html>

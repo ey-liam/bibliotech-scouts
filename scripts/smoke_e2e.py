@@ -21,16 +21,17 @@ def start_server(port: int = 18775):
 
 
 def dismiss_consent(page):
+    if page.evaluate("localStorage.getItem('bt_welcome_seen_v1') !== '1'"):
+        page.wait_for_selector("#welcomeModal:not(.hidden)", timeout=4000)
+        page.wait_for_timeout(140)
+    if page.locator("#welcomeModal:not(.hidden)").count() > 0:
+        page.locator("#startWelcomeModalBtn").click(timeout=5000)
+        page.locator("#welcomeModal").wait_for(state="hidden", timeout=3000)
     try:
-        wbtn = page.locator("#startWelcomeModalBtn")
-        if wbtn.is_visible(timeout=2500):
-            wbtn.click()
-            page.locator("#welcomeModal").wait_for(state="hidden", timeout=2000)
-    except Exception:
-        pass
-    try:
+        if page.evaluate("localStorage.getItem('bt_cookie_consent_v1') !== 'accepted'"):
+            page.wait_for_selector("#cookieConsentBanner:not(.hidden)", timeout=1500)
         btn = page.locator("#consentAcceptBtn")
-        if btn.is_visible(timeout=1000):
+        if btn.is_visible():
             btn.click()
             page.locator("#cookieConsentBanner").wait_for(state="hidden", timeout=2000)
     except Exception:
@@ -180,6 +181,13 @@ def run_e2e(test_webkit: bool = False):
             assert lite_orb["display"] != "none" and lite_orb["anim"] == "none", f"El degradado ambiental debe quedar visible y estático en Modo Lite: {lite_orb}"
             page.evaluate("(v) => document.documentElement.setAttribute('data-bt-perf', v)", prev_perf)
 
+            # Verificar v11.5.0: controles del Buscador integrados en .search-hub-head y funcionando
+            assert page.locator(".search-hub-head #toggleAskSectionBtn").is_visible(), "#toggleAskSectionBtn debe vivir en .search-hub-head"
+            assert page.locator(".search-hub-head #randomPoolBtn").is_visible(), "#randomPoolBtn debe vivir en .search-hub-head"
+            page.click("#toggleAskSectionBtn")
+            assert page.locator("#askSectionDrawer").is_visible(), "#askSectionDrawer no abrió desde .search-hub-head"
+            page.click("#toggleAskSectionBtn")
+
             # Navegar al espacio independiente Ejes Temáticos (#ejes-pjos) y medir rapidez de cambio
             guia_ms = page.evaluate(
                 "() => { const t0 = performance.now(); window.__btSwitchView('guia'); return performance.now() - t0; }"
@@ -242,8 +250,17 @@ def run_e2e(test_webkit: bool = False):
             assert "12 h" in page.locator("#btMopTotalHoursBadge").inner_text(), "Bitácora MoP no registró 12 horas"
             page.click("#btMopCopySummaryBtn")
 
-            # Laboratorio 4 (cajón desplegable): Habilidades (Constructor Guiado SMART con copia local sin salir de la sección)
+            # Laboratorio 4 (cajón desplegable): Habilidades (Constructor Guiado SMART con copia local y píldoras ODS estilizadas)
             page.click("#btLabSmartDetails > summary")
+            first_ods = page.locator("#btLabSmartDetails .bt-smart-ods-pill").first
+            ods_inactive_bg = first_ods.evaluate("el => getComputedStyle(el).backgroundColor")
+            first_ods.click()
+            assert first_ods.evaluate("el => el.classList.contains('is-active')"), "Click en .bt-smart-ods-pill no activó .is-active"
+            ods_style = first_ods.evaluate(
+                "el => { const s = getComputedStyle(el); return { cur: s.cursor, bs: s.borderTopStyle, bg: s.backgroundColor, bi: s.backgroundImage }; }"
+            )
+            assert ods_style["cur"] == "pointer" and ods_style["bs"] != "outset" and ods_style["bg"] != "rgb(240, 240, 240)", f".bt-smart-ods-pill sin estilo correcto: {ods_style}"
+            assert ods_style["bg"] != ods_inactive_bg or (ods_style["bi"] and ods_style["bi"] != "none"), f".bt-smart-ods-pill.is-active no cambió apariencia: {ods_style}"
             page.click('[data-smart-example="s"]')
             page.click('[data-smart-example="m"]')
             page.click('[data-smart-example="a"]')
@@ -373,11 +390,26 @@ def run_e2e(test_webkit: bool = False):
             page.wait_for_selector("#bugReportStatus.is-ok", state="attached", timeout=4000)
             page.locator("#bugReportModal").wait_for(state="hidden", timeout=6000)
 
-            # Navegar al espacio Editor de archivos y abrir Bóveda Local de Autollenado
+            # Navegar al espacio Editor de archivos, comprobar orden superior del Workspace y probar Asistente + Bóveda
             page.click('.desktop-quick-nav [data-bt-go-view="formatos"]')
             assert page.locator("#editor-formatos").is_visible(), "Espacio Editor de archivos no visible"
             assert page.locator("#editorFormatosTitle").inner_text().strip() == "Editor de archivos", "Título de Editor de archivos incorrecto"
             assert "HERRAMIENTA ACTIVA" not in page.locator("#editor-formatos").inner_text(), "Leyenda HERRAMIENTA ACTIVA no se eliminó"
+            ws_box = page.locator("#smartFormWorkspace").bounding_box()
+            tpl_box = page.locator("#btTemplatesGridDetails").bounding_box()
+            assert ws_box and tpl_box and ws_box["y"] < tpl_box["y"], f"#smartFormWorkspace debe ir arriba de #btTemplatesGridDetails ({ws_box} vs {tpl_box})"
+            assert page.locator("#btnSfJumpCatalog").is_visible(), "Falta botón rápido #btnSfJumpCatalog en barra del Editor"
+            page.click("#btWizardDetails > summary")
+            page.click('#btWizardSecPills [data-wiz-sec="tropa"]')
+            page.click('#btWizardGoalPills [data-wiz-goal="insignia_final"]')
+            wiz_btn_bad = page.evaluate(
+                """() => Array.from(document.querySelectorAll('#btWizardResult .bt-wiz-action')).filter(el => {
+                  const s = getComputedStyle(el);
+                  return s.borderTopStyle === 'outset' || s.backgroundColor === 'rgb(240, 240, 240)' || s.cursor !== 'pointer';
+                }).length"""
+            )
+            assert wiz_btn_bad == 0, f"Hay {wiz_btn_bad} botones .bt-wiz-action sin estilo en Asistente de trámites"
+            page.click("#btWizardDetails > summary")
             page.click("#btAutofillVaultDetails > summary")
             page.fill("#afName", "Liam Durán Prueba")
             page.fill("#afAge", "16")
@@ -411,6 +443,21 @@ def run_e2e(test_webkit: bool = False):
             page.click("#btForumTagsDisclosure > summary")
             page.click('#forumTagBar [data-forum-tag="#meztitla"]')
             assert page.locator("#forumPostsGrid .forum-post-card").count() >= 1, "Filtro hashtag meztitla falló"
+            tag_check = page.evaluate(
+                """() => {
+                  const active = document.querySelector('#forumTagBar .forum-tag-pill.active');
+                  const idle = document.querySelector('#forumTagBar .forum-tag-pill:not(.active)');
+                  if (!active || !idle) return { ok: false, reason: 'missing pill' };
+                  const sa = getComputedStyle(active), si = getComputedStyle(idle);
+                  return {
+                    ok: sa.borderTopStyle !== 'outset' && si.borderTopStyle !== 'outset' && sa.cursor === 'pointer' && (sa.backgroundColor !== si.backgroundColor || sa.backgroundImage !== si.backgroundImage),
+                    saBg: sa.backgroundColor,
+                    saBi: sa.backgroundImage,
+                    siBg: si.backgroundColor
+                  };
+                }"""
+            )
+            assert tag_check["ok"], f".forum-tag-pill.active sin contraste/estilo correcto: {tag_check}"
             page.click("#resetForumFiltersBtn")
 
             # Abrir compositor y comprobar validación de campos obligatorios (si quitamos el nombre real)
@@ -449,7 +496,18 @@ def run_e2e(test_webkit: bool = False):
             edited_card = page.locator('#forumPostsGrid .forum-post-card:has-text("Botiquín compacto de Patrulla Editado E2E")')
             assert "Editado" in edited_card.inner_text(), "Insignia Editado ausente"
 
-            # Comentar y dar like en comentario
+            # Auditar botones visibles en La Fogata (.forum-like-btn, .forum-flag-btn, .forum-tag-chip)
+            bad_forum_btns = page.evaluate(
+                """() => Array.from(document.querySelectorAll('#foro .forum-like-btn, #foro .forum-flag-btn, #foro .forum-tag-chip')).filter(el => {
+                  const r = el.getBoundingClientRect();
+                  if (r.width === 0 || r.height === 0) return false;
+                  const s = getComputedStyle(el);
+                  return s.borderTopStyle === 'outset' || s.backgroundColor === 'rgb(240, 240, 240)' || s.cursor !== 'pointer';
+                }).map(el => el.className)"""
+            )
+            assert not bad_forum_btns, f"Botones sin estilo detectados en La Fogata: {bad_forum_btns}"
+
+            # Comentar y dar like en comentario y publicación
             edited_card.locator("[data-toggle-comments]").click()
             edited_card.locator(".forum-comment-form .forum-comment-input").fill("Buen consejo para campamentos largos.")
             edited_card.locator(".forum-comment-form .forum-comment-submit").click()
@@ -581,7 +639,7 @@ def run_e2e(test_webkit: bool = False):
             wn_ctx = browser.new_context(viewport={"width": 1440, "height": 900})
             wn_page = wn_ctx.new_page()
             wn_page.add_init_script(
-                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '11.3.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
+                "localStorage.setItem('bt_welcome_seen_v1', '1'); localStorage.setItem('bt_last_seen_version_v1', '11.4.0'); localStorage.setItem('bt_cookie_consent_v1', 'accepted');"
             )
             wn_page.goto("http://127.0.0.1:18775/", wait_until="networkidle")
             wn_page.wait_for_selector("#whatsNewModal:not(.hidden)", timeout=4000)
@@ -589,7 +647,7 @@ def run_e2e(test_webkit: bool = False):
             assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
             wn_page.click("#whatsNewAcceptBtn")
             wn_page.locator("#whatsNewModal").wait_for(state="hidden", timeout=3000)
-            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "11.4.0", "No guardó versión vista tras cerrar #whatsNewModal"
+            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "11.5.0", "No guardó versión vista tras cerrar #whatsNewModal"
             wn_ctx.close()
 
             page.click('.desktop-quick-nav [data-bt-go-view="inicio"]')

@@ -7647,13 +7647,13 @@ function setupIosExperience() {
   setupGlobalShortcuts();
 }
 
-const APP_WEB_VERSION = "11.4.0";
-const APP_MOBILE_VERSION = "5.4.0";
+const APP_WEB_VERSION = "11.5.0";
+const APP_MOBILE_VERSION = "5.5.0";
 const APP_COOKIE_SCHEMA = "9.7";
 const BT_SEEN_VERSION_KEY = "bt_seen_app_version_v1";
 const BT_COOKIE_SCHEMA_KEY = "bt_cookie_schema_v1";
 const BT_ACK_REMOTE_VER_KEY = "bt_ack_remote_version_v1";
-const WEB_OFFLINE_CACHE = "bibliotech-scout-v71";
+const WEB_OFFLINE_CACHE = "bibliotech-scout-v72";
 const WEB_OFFLINE_META_KEY = "bt_web_offline_meta_v1";
 
 function setupVersionAndUpdateChecker() {
@@ -11839,7 +11839,8 @@ function setupSmartFormsEngine(readFormProfileFn) {
     updatePreviewSheet();
     if (statusEl) statusEl.textContent = "Documento oficial listo para llenar";
     if (scrollWorkspace) {
-      workspace.scrollIntoView({ behavior: "smooth", block: "start" });
+      const liteMode = document.documentElement.getAttribute("data-bt-perf") === "lite";
+      workspace.scrollIntoView({ behavior: liteMode ? "auto" : "smooth", block: "start" });
     }
   };
 
@@ -12019,6 +12020,16 @@ function setupSmartFormsEngine(readFormProfileFn) {
   selectEl.addEventListener("change", () => {
     loadTemplate(selectEl.value, false);
   });
+
+  const jumpCatalogBtn = document.getElementById("btnSfJumpCatalog");
+  const templatesGridDetails = document.getElementById("btTemplatesGridDetails");
+  if (jumpCatalogBtn && templatesGridDetails) {
+    jumpCatalogBtn.addEventListener("click", () => {
+      templatesGridDetails.open = true;
+      const liteMode = document.documentElement.getAttribute("data-bt-perf") === "lite";
+      templatesGridDetails.scrollIntoView({ behavior: liteMode ? "auto" : "smooth", block: "start" });
+    });
+  }
 
   document.querySelectorAll("[data-open-template]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -18876,6 +18887,28 @@ function setupAutofillQrSharing() {
 }
 
 const BT_RELEASE_NOTES = [
+  {
+    id: "11.5.0",
+    version: "Web v11.5.0 / APK v5.5.0",
+    date: "15/12/2026",
+    sections: {
+      added: [
+        "Acceso directo «Catálogo (16)» en la barra del Editor de archivos para desplazarse rápido entre el editor activo y la galería de plantillas.",
+        "Estilos interactivos completos para los 17 botones ODS del Constructor SMART, reacciones/reportes/etiquetas de La Fogata, botones de acción del Asistente de trámites y marcadores de página en el visor PDF."
+      ],
+      improved: [
+        "Reestructuración visual arriba del pliegue: Editor interactivo y vista previa colocados primero en Editor de archivos, acciones del Buscador integradas en su cabecera y barra compacta de Subcategorías en Biblioteca.",
+        "Sistema universal de botones, píldoras e iconos con respuesta táctil uniforme, rieles segmentados con mayor contraste en claro/oscuro, tira de aportes compacta y cero botones grises heredados."
+      ],
+      changed: [],
+      removed: []
+    },
+    items: [
+      "Corrección integral de botones en La Fogata, ODS SMART, Visor PDF y Asistente de trámites.",
+      "Editor de archivos reorganizado para mostrar el lienzo editable y vista previa de inmediato.",
+      "Botones, pestañas, animaciones y cabecera del Buscador/Biblioteca refinados en claro y oscuro."
+    ]
+  },
   {
     id: "11.4.0",
     version: "Web v11.4.0 / APK v5.4.0",

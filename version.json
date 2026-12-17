@@ -1,8 +1,8 @@
 {
-  "version": "11.4.0",
-  "mobileVersion": "5.4.0",
-  "cache": "bibliotech-scout-v71",
+  "version": "11.5.0",
+  "mobileVersion": "5.5.0",
+  "cache": "bibliotech-scout-v72",
   "releasedAt": "2026-12-15",
   "schemaCookieVersion": "9.7",
-  "notes": "Versión 11.4.0 / Mobile 5.4.0: Listón insignia diagonal en cabecera para BiblioTech Scout, fondo blanco puro en modo claro y negro obsidiana en modo oscuro con sutiles degradados atmosféricos azul-morado animados en Modo Estándar y estáticos en Modo Lite, además de mejoras de HUD, barra de navegación con indicador animado y micro-interacciones táctiles."
+  "notes": "Versión 11.5.0 / Mobile 5.5.0: Pulido integral de botones, pestañas y micro-animaciones; corrección de controles en La Fogata, ODS SMART, Visor PDF y Asistente; y reestructuración visual en Editor de archivos, Buscador y Biblioteca."
 }
