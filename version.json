@@ -1,8 +1,8 @@
 {
-  "version": "12.0.0",
-  "mobileVersion": "6.0.0",
-  "cache": "bibliotech-scout-v73",
+  "version": "12.1.0",
+  "mobileVersion": "6.1.0",
+  "cache": "bibliotech-scout-v74",
   "releasedAt": "2026-12-24",
   "schemaCookieVersion": "9.7",
-  "notes": "Versión 12.0.0 / Mobile 6.0.0: Rediseño estructural completo Scout Atelier con portada editorial abierta, Buscador Spotlight, Bento Grid asimétrico para los 8 apartados, cápsula de navegación, botones píldora y dock móvil isla flotante."
+  "notes": "Versión 12.1.0 / Mobile 6.1.0: Corrección de botones rotos (Ocultar preguntas del lector, cuadrícula, impresión), pestañas propias de ancho completo en Editor de archivos y Skills, lector sin duplicados y modales 100% opacos sin recortes."
 }

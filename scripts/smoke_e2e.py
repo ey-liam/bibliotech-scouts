@@ -304,6 +304,14 @@ def run_e2e(test_webkit: bool = False):
             assert page.locator("#modalDocInfoDrawer").evaluate("el => el.classList.contains('hidden')"), "Cajón Info debe iniciar oculto"
             page.click("#btnToggleDocInfo")
             assert not page.locator("#modalDocInfoDrawer").evaluate("el => el.classList.contains('hidden')"), "Cajón Info no se desplegó"
+            # Comprobar que Ocultar/Mostrar preguntas relacionadas realmente oculta y vuelve a mostrar la lista
+            page.wait_for_selector("#modalRelatedQuestionsBar:not(.hidden)", timeout=5000)
+            assert page.locator("#modalRelatedQuestionsList").is_visible(), "Lista de preguntas relacionadas debe iniciar visible"
+            page.click("#btnToggleModalRelated")
+            assert not page.locator("#modalRelatedQuestionsList").is_visible(), "Botón Ocultar no ocultó #modalRelatedQuestionsList"
+            assert page.locator("#btnToggleModalRelated").inner_text().strip() == "Mostrar", "Etiqueta de #btnToggleModalRelated no cambió a Mostrar"
+            page.click("#btnToggleModalRelated")
+            assert page.locator("#modalRelatedQuestionsList").is_visible(), "Botón Mostrar no volvió a mostrar #modalRelatedQuestionsList"
             page.click("#btnPinDoc")
             page.click("#btnReportDoc")
             page.wait_for_selector("#bugReportModal:not(.hidden)", timeout=4000)
@@ -399,7 +407,7 @@ def run_e2e(test_webkit: bool = False):
             tpl_box = page.locator("#btTemplatesGridDetails").bounding_box()
             assert ws_box and tpl_box and ws_box["y"] < tpl_box["y"], f"#smartFormWorkspace debe ir arriba de #btTemplatesGridDetails ({ws_box} vs {tpl_box})"
             assert page.locator("#btnSfJumpCatalog").is_visible(), "Falta botón rápido #btnSfJumpCatalog en barra del Editor"
-            page.click("#btWizardDetails > summary")
+            page.click('#btEditorModeTabs [data-editor-tab="asistente"]')
             page.click('#btWizardSecPills [data-wiz-sec="tropa"]')
             page.click('#btWizardGoalPills [data-wiz-goal="insignia_final"]')
             wiz_btn_bad = page.evaluate(
@@ -409,8 +417,7 @@ def run_e2e(test_webkit: bool = False):
                 }).length"""
             )
             assert wiz_btn_bad == 0, f"Hay {wiz_btn_bad} botones .bt-wiz-action sin estilo en Asistente de trámites"
-            page.click("#btWizardDetails > summary")
-            page.click("#btAutofillVaultDetails > summary")
+            page.click('#btEditorModeTabs [data-editor-tab="perfil"]')
             page.fill("#afName", "Liam Durán Prueba")
             page.fill("#afAge", "16")
             page.fill("#afGroup", "Grupo 53")
@@ -420,6 +427,7 @@ def run_e2e(test_webkit: bool = False):
             page.click("#btnPreviewAutofillDemo")
             page.wait_for_selector("#autofillDemoPreview:not(.hidden)", timeout=3000)
             assert "Liam Durán Prueba" in page.locator("#autofillDemoPreview").inner_text(), "Demo autofill sin datos"
+            page.click('#btEditorModeTabs [data-editor-tab="editor"]')
             assert page.locator("#sfDocumentSheet .bt-sf-official-page").count() >= 1, "No se renderizó la página oficial de base en el Editor"
             page.wait_for_selector("#sfDocumentSheet canvas.bt-sf-preview-canvas", timeout=4000)
             canvas_ready = page.wait_for_function(
@@ -610,21 +618,16 @@ def run_e2e(test_webkit: bool = False):
             assert "225°" in page.locator("#btCompassBackText").inner_text(), "Contra-azimut inicial incorrecto"
             page.click('#btCompassPresets [data-compass-deg="90"]')
             assert "270°" in page.locator("#btCompassBackText").inner_text(), "Botón rápido E 90° no calculó regreso 270°"
-            if not page.locator("#btFiresDisclosure").evaluate("el => el.open"):
-                page.click("#btFiresDisclosure > summary")
             assert page.locator("#btFiresGrid .bt-knot-card").count() == 5, "Faltan 5 tipos de fogata"
 
-            page.click('#btSkillsTabs [data-skills-tab="claves"]')
-            if not page.locator("#btWhistleDisclosure").evaluate("el => el.open"):
-                page.click("#btWhistleDisclosure > summary")
+            page.click('#btSkillsTabs [data-skills-tab="silbato"]')
             wh_txt = page.locator("#btWhistlesList").inner_text()
             assert "CC" in wh_txt and "QQ" in wh_txt and "RR" in wh_txt and "Pistas de Aventura" in wh_txt and "Carnet de Aventuras" in wh_txt, "Faltan toques o citas oficiales ASMAC en Silbato"
             assert page.locator("#btFormationDiagram svg").count() == 1, "Falta diagrama de formación"
 
             page.click('#btSkillsTabs [data-skills-tab="botiquin"]')
             assert page.locator("#btFirstAidGrid .bt-firstaid-card").count() >= 5, "Faltan tarjetas de primeros auxilios"
-            if not page.locator("#btQuizDisclosure").evaluate("el => el.open"):
-                page.click("#btQuizDisclosure > summary")
+            page.click('#btSkillsTabs [data-skills-tab="practica"]')
             page.locator("#btQuizArea [data-quiz-pick]").first.click()
             assert page.locator("#btQuizArea .bt-quiz-exp").count() == 1, "Reto no mostró retroalimentación al responder"
 
@@ -647,7 +650,7 @@ def run_e2e(test_webkit: bool = False):
             assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
             wn_page.click("#whatsNewAcceptBtn")
             wn_page.locator("#whatsNewModal").wait_for(state="hidden", timeout=3000)
-            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "12.0.0", "No guardó versión vista tras cerrar #whatsNewModal"
+            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "12.1.0", "No guardó versión vista tras cerrar #whatsNewModal"
             wn_ctx.close()
 
             page.click('.desktop-quick-nav [data-bt-go-view="inicio"]')
@@ -847,8 +850,7 @@ def run_e2e(test_webkit: bool = False):
             }"""
 
             page.click('.desktop-quick-nav [data-bt-go-view="formatos"]')
-            if not page.locator("#btWizardDetails").evaluate("el => el.open"):
-                page.click("#btWizardDetails > summary")
+            page.click('#btEditorModeTabs [data-editor-tab="asistente"]')
             page.click('#btWizardSecPills [data-wiz-sec="manada"]')
             page.wait_for_timeout(380)
             wiz_check = page.evaluate(dark_check_js, ["#btProcedureWizard", "#btProcedureWizard h3", "#btProcedureWizard .bt-wiz-pill", "#btProcedureWizard .bt-wiz-pill.is-active"])
@@ -918,18 +920,16 @@ def run_e2e(test_webkit: bool = False):
             assert mpage.locator("#smartFormWorkspace").is_visible(), "Editor Inteligente de Formatos no visible"
             assert mpage.locator("#sfTemplateSelect option").count() == 16, "Se esperaban 16 plantillas en sfTemplateSelect"
 
-            # Probar Asistente en 3 pasos (abriendo cajón #btWizardDetails) y apertura directa de plantilla P9
-            if not mpage.locator("#btWizardDetails").evaluate("el => el.open"):
-                mpage.click("#btWizardDetails > summary")
+            # Probar Asistente en 3 pasos (pestaña dedicada) y apertura directa de plantilla P9
+            mpage.click('#btEditorModeTabs [data-editor-tab="asistente"]')
             mpage.click('[data-wiz-sec="tropa"]')
             mpage.click('[data-wiz-goal="insignia_final"]')
             assert "Águila Real" in mpage.locator("#btWizardResult").inner_text(), "Wizard no generó paquete de Tropa"
             mpage.click('[data-wiz-open-tpl="p9"]')
             assert mpage.locator("#sfTemplateSelect").input_value() == "p9", "Wizard no seleccionó plantilla p9"
 
-            # Probar Checklist de Progresión (abriendo cajón #btProgDetails) + balance de 4 Ejes PJOS + paso en 1 clic
-            if not mpage.locator("#btProgDetails").evaluate("el => el.open"):
-                mpage.click("#btProgDetails > summary")
+            # Probar Checklist de Progresión (pestaña dedicada) + balance de 4 Ejes PJOS + paso en 1 clic
+            mpage.click('#btEditorModeTabs [data-editor-tab="progresion"]')
             assert mpage.locator("#btProgressionChecker").is_visible(), "Falta Checklist de Progresión"
             mpage.click('[data-prog-sec="tropa"]')
             assert "Rumbo Tortuga Lora" in mpage.locator("#btProgAxisBalance").inner_text(), "Balance de 4 Ejes en Tropa no mostró Rumbo Tortuga Lora"
@@ -953,9 +953,8 @@ def run_e2e(test_webkit: bool = False):
             assert mpage.locator("#btSigPadCanvas").is_visible(), "Lienzo de firma táctil no se mostró"
             mpage.click('[data-sig-mode="blank"]')
 
-            # Probar QR Offline de Autollenado (abriendo cajón #btAutofillVaultDetails) y su enlace ?af=
-            if not mpage.locator("#btAutofillVaultDetails").evaluate("el => el.open"):
-                mpage.click("#btAutofillVaultDetails > summary")
+            # Probar QR Offline de Autollenado (pestaña Perfil local) y su enlace ?af=
+            mpage.click('#btEditorModeTabs [data-editor-tab="perfil"]')
             mpage.fill("#afName", "Scout Prueba QR")
             mpage.fill("#afGroup", "Grupo 15")
             mpage.click("#btnQrAutofillProfile")
@@ -965,6 +964,7 @@ def run_e2e(test_webkit: bool = False):
             assert "?af=" in qr_url, "URL QR de perfil no contiene ?af="
             mpage.click("#btnCloseAutofillQrModal")
             mpage.locator("#btAutofillQrModal").wait_for(state="hidden", timeout=3000)
+            mpage.click('#btEditorModeTabs [data-editor-tab="editor"]')
 
             mpage.select_option("#sfTemplateSelect", "jl304")
             mpage.click("#btnSfApplyProfile")

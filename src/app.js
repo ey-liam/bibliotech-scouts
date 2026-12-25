@@ -5025,9 +5025,7 @@ async function openDocumentModal(docId, shelfIndex = -1, targetPage = null) {
               <button type="button" class="btn-pdf-toggle-mode" data-target-mode="pdfjs">Visor por Página (HD)</button>
               ${mode === "direct" && canUseGDocs ? `<button type="button" class="btn-pdf-toggle-mode" data-target-mode="gdocs">Google Docs</button>` : ""}
               ${mode === "gdocs" && !isMobileUa ? `<button type="button" class="btn-pdf-toggle-mode" data-target-mode="direct">Visor Nativo</button>` : ""}
-              <a href="${streamPdfUrl}" target="_blank" rel="noopener">Abrir PDF en pestaña</a>
               ${canWebShare ? `<button type="button" class="btn-pdf-share">Compartir</button>` : ""}
-              <button type="button" class="btn-pdf-switch-text">Cambiar a Texto</button>
             </div>
           </div>
           <iframe id="gDocsIframe" src="${targetSrc}" title="${escapeHtml(doc.title)}" class="doc-viewer-iframe" style="width:100%;height:calc(100% - 44px);min-height:540px;border:none;background:#ffffff;" allowfullscreen></iframe>
@@ -5104,9 +5102,7 @@ async function openDocumentModal(docId, shelfIndex = -1, targetPage = null) {
           <div class="pdf-quick-actions">
             ${!isMobileUa ? `<button type="button" class="btn-pdf-toggle-mode" data-target-mode="direct" title="Abrir en el visor PDF integrado del navegador">Visor Nativo</button>` : ""}
             ${canUseGDocs ? `<button type="button" class="btn-pdf-toggle-mode" data-target-mode="gdocs" title="Abrir con Google Docs Viewer">Google Docs</button>` : ""}
-            <a href="${streamPdfUrl}" target="_blank" rel="noopener">Abrir en pestaña</a>
             ${canWebShare ? `<button type="button" class="btn-pdf-share">Compartir</button>` : ""}
-            <button type="button" class="btn-pdf-switch-text">Texto</button>
           </div>
         </div>
         <div class="bt-pdfjs-stage" id="btPdfStage">
@@ -5115,14 +5111,12 @@ async function openDocumentModal(docId, shelfIndex = -1, targetPage = null) {
             <div class="bt-pdfjs-status-body">
               <span class="bt-pdfjs-status-kicker">VISTA PREVIA POR STREAMING · ${escapeHtml(sizeLabel)}</span>
               <h4 class="bt-pdfjs-status-title">${escapeHtml(doc.title)}</h4>
-              <p class="bt-pdfjs-status-msg" id="btPdfStatusMsg">Cargando la primera página en alta definición sin descargar el archivo completo...</p>
+              <p class="bt-pdfjs-status-msg" id="btPdfStatusMsg">Cargando la primera página en alta definición...</p>
               <div class="bt-pdfjs-progress-track" id="btPdfProgressTrack">
                 <div class="bt-pdfjs-progress-fill" id="btPdfProgressFill" style="width: 18%;"></div>
               </div>
               <div class="bt-pdfjs-status-actions">
-                <button type="button" class="btn-modal-secondary bt-pdfjs-instant-text">Leer Texto Completo ahora</button>
-                <a href="${streamPdfUrl}" target="_blank" rel="noopener" class="btn-modal-secondary">Abrir PDF en pestaña</a>
-                <a href="${dlUrl}" download="${escapeHtml(cleanDownloadFilename(doc))}" data-dl-doc="${escapeHtml(doc.id)}" class="btn-modal-primary">Descargar PDF (${escapeHtml(sizeLabel)})</a>
+                <button type="button" class="btn-modal-secondary bt-pdfjs-instant-text">Leer en texto rápido</button>
               </div>
             </div>
           </div>
@@ -7647,13 +7641,13 @@ function setupIosExperience() {
   setupGlobalShortcuts();
 }
 
-const APP_WEB_VERSION = "12.0.0";
-const APP_MOBILE_VERSION = "6.0.0";
+const APP_WEB_VERSION = "12.1.0";
+const APP_MOBILE_VERSION = "6.1.0";
 const APP_COOKIE_SCHEMA = "9.7";
 const BT_SEEN_VERSION_KEY = "bt_seen_app_version_v1";
 const BT_COOKIE_SCHEMA_KEY = "bt_cookie_schema_v1";
 const BT_ACK_REMOTE_VER_KEY = "bt_ack_remote_version_v1";
-const WEB_OFFLINE_CACHE = "bibliotech-scout-v73";
+const WEB_OFFLINE_CACHE = "bibliotech-scout-v74";
 const WEB_OFFLINE_META_KEY = "bt_web_offline_meta_v1";
 
 function setupVersionAndUpdateChecker() {
@@ -12732,12 +12726,37 @@ function setupSmartFormsEngine(readFormProfileFn) {
     syncSigUi();
   }
 
+  const editorTabBtns = Array.from(document.querySelectorAll("#btEditorModeTabs [data-editor-tab]"));
+  const editorPanes = Array.from(document.querySelectorAll("#editor-formatos [data-editor-pane]"));
+  const selectEditorTab = (tabId) => {
+    const safe = ["editor", "asistente", "progresion", "perfil"].includes(tabId) ? tabId : "editor";
+    let activeBtn = null;
+    editorTabBtns.forEach((b) => {
+      const on = b.getAttribute("data-editor-tab") === safe;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", String(on));
+      if (on) activeBtn = b;
+    });
+    editorPanes.forEach((p) => {
+      p.classList.toggle("hidden", p.getAttribute("data-editor-pane") !== safe);
+    });
+    if (activeBtn && typeof btCenterTabInBar === "function") btCenterTabInBar(activeBtn);
+  };
+  editorTabBtns.forEach((b) => {
+    b.addEventListener("click", () => {
+      selectEditorTab(b.getAttribute("data-editor-tab"));
+      if (typeof BtSoundEngine !== "undefined") BtSoundEngine.play("click");
+    });
+  });
+  window.__btSelectEditorTab = selectEditorTab;
+
   renderNamedDrafts();
   loadTemplate("salud", false);
   window.__btSelectSmartTemplate = (tplId, scroll = true, prefillMap = null) => {
     if (STATE.activeWorkspaceView !== "formatos") {
       btSwitchView("formatos", { scrollTop: false });
     }
+    selectEditorTab("editor");
     loadTemplate(tplId, Boolean(scroll));
     if (prefillMap && typeof prefillMap === "object") {
       Object.entries(prefillMap).forEach(([k, val]) => {
@@ -15145,6 +15164,7 @@ function setupProcedureWizard() {
       return;
     }
 
+    const fmtWiz = (s) => escapeHtml(s).replace(/`([^`]+)`/g, "<code>$1</code>");
     const baseGoal = PKG_BUILDERS[curGoal];
     const pkg = curGoal === "insignia_final" ? baseGoal[curSec] : baseGoal;
     const rowsHtml = pkg.steps
@@ -15160,7 +15180,7 @@ function setupProcedureWizard() {
           <li class="bt-wizard-pkg-item">
             <div class="bt-wizard-pkg-info">
               <span class="bt-wiz-code">${idx + 1}. ${escapeHtml(st.code)}</span>
-              <span>${escapeHtml(st.desc)}</span>
+              <span>${fmtWiz(st.desc)}</span>
             </div>
             <div class="bt-wizard-pkg-btns">${fillBtn}${openDocBtn}</div>
           </li>
@@ -15170,11 +15190,11 @@ function setupProcedureWizard() {
 
     resultEl.innerHTML = `
       <div class="bt-wizard-pkg-head">
-        <strong>${escapeHtml(pkg.title)}</strong>
+        <strong>${fmtWiz(pkg.title)}</strong>
         <span class="bt-wizard-sec-tag">${escapeHtml(SEC_LABEL[curSec] || "")}</span>
       </div>
       <ol class="bt-wizard-pkg-list">${rowsHtml}</ol>
-      <p class="bt-wizard-tip">${escapeHtml(pkg.tip)}</p>
+      <p class="bt-wizard-tip">${fmtWiz(pkg.tip)}</p>
     `;
   };
 
@@ -16358,11 +16378,10 @@ function setupScoutSkillsHub() {
   const sectionEl = document.getElementById("skills");
   if (!sectionEl) return;
 
-  const SKILL_TABS = ["claves", "nudos", "mochila", "pistas", "botiquin"];
+  const SKILL_TABS = ["claves", "silbato", "nudos", "mochila", "pistas", "botiquin", "practica"];
   const SKILL_TAB_ALIASES = {
-    silbato: { tab: "claves", detailsId: "btWhistleDisclosure" },
-    fogatas: { tab: "pistas", detailsId: "btFiresDisclosure" },
-    reto: { tab: "botiquin", detailsId: "btQuizDisclosure" }
+    fogatas: { tab: "pistas" },
+    reto: { tab: "practica" }
   };
   const tabBtns = Array.from(sectionEl.querySelectorAll("#btSkillsTabs [data-skills-tab]"));
   const panes = Array.from(sectionEl.querySelectorAll("[data-skills-pane]"));
@@ -18887,6 +18906,28 @@ function setupAutofillQrSharing() {
 }
 
 const BT_RELEASE_NOTES = [
+  {
+    id: "12.1.0",
+    version: "Web v12.1.0 / APK v6.1.0",
+    date: "24/12/2026",
+    sections: {
+      added: [
+        "Pestañas propias de ancho completo en Editor de archivos (Editor, Asistente, Progresión y Perfil local) y en Skills (Claves, Silbato, Nudos, Mochila, Campismo, Botiquín y Práctica), eliminando cajones apretados o herramientas escondidas."
+      ],
+      improved: [
+        "Corrección de botones e indicadores rotos en toda la app: Ocultar/Mostrar preguntas relacionadas en el lector, Fondo cuadrícula en visor de imágenes, estado activo de lectura en voz alta, alertas de peso en Mochila e impresión limpia de respuestas y hojas de claves.",
+        "Lector de documentos más limpio sin botones duplicados (Abrir en pestaña, Texto y Descargar aparecen una sola vez en su lugar) y modales 100% opacos sin transparencias de fondo.",
+        "Ajustes, Guía, Descarga y Acerca simplificados con etiquetas cortas sin cortes ni texto redundante."
+      ],
+      changed: [],
+      removed: []
+    },
+    items: [
+      "Corrección de botones rotos (Ocultar preguntas del lector, cuadrícula de imágenes, impresión y alertas de mochila).",
+      "Pestañas amplias y propias en Editor de archivos y Skills sin botones cortados ni acordeones apretados.",
+      "Lector sin controles repetidos, modales sólidos opacos y textos más breves y directos."
+    ]
+  },
   {
     id: "12.0.0",
     version: "Web v12.0.0 / APK v6.0.0",

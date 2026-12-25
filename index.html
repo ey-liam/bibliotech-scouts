@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=60" />
+  <link rel="stylesheet" href="styles.css?v=61" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -1715,25 +1715,27 @@
         <div class="section-heading-row bt-skills-head">
           <div class="section-heading-copy">
             <h2 id="skillsSectionTitle" class="section-title">Skills</h2>
-            <p class="section-subtitle">Guías técnicas de comunicación, cabuyería, equipo de campamento, orientación y primeros auxilios.</p>
+            <p class="section-subtitle">Herramientas interactivas de campo, comunicación y técnica scout.</p>
           </div>
         </div>
 
         <div id="btSkillsTabs" class="bt-skills-tabs bt-tabs" role="tablist" aria-label="Herramientas de Skills">
-          <button type="button" class="bt-skills-tab active" data-skills-tab="claves" role="tab" aria-selected="true">Claves y silbato</button>
-          <button type="button" class="bt-skills-tab" data-skills-tab="nudos" role="tab" aria-selected="false">Nudos y amarres</button>
+          <button type="button" class="bt-skills-tab active" data-skills-tab="claves" role="tab" aria-selected="true">Claves</button>
+          <button type="button" class="bt-skills-tab" data-skills-tab="silbato" role="tab" aria-selected="false">Silbato</button>
+          <button type="button" class="bt-skills-tab" data-skills-tab="nudos" role="tab" aria-selected="false">Nudos</button>
           <button type="button" class="bt-skills-tab" data-skills-tab="mochila" role="tab" aria-selected="false">Mochila</button>
-          <button type="button" class="bt-skills-tab" data-skills-tab="pistas" role="tab" aria-selected="false">Orientación y campismo</button>
-          <button type="button" class="bt-skills-tab" data-skills-tab="botiquin" role="tab" aria-selected="false">Botiquín y práctica</button>
+          <button type="button" class="bt-skills-tab" data-skills-tab="pistas" role="tab" aria-selected="false">Campismo</button>
+          <button type="button" class="bt-skills-tab" data-skills-tab="botiquin" role="tab" aria-selected="false">Botiquín</button>
+          <button type="button" class="bt-skills-tab" data-skills-tab="practica" role="tab" aria-selected="false">Práctica</button>
         </div>
 
-        <!-- PESTAÑA 1: CLAVES + SILBATO ASMAC -->
+        <!-- PESTAÑA 1: CLAVES -->
         <div class="bt-skills-pane" data-skills-pane="claves">
           <div class="bt-skill-card">
             <div class="bt-skill-card-head">
               <div>
                 <h3>Claves y cifrados</h3>
-                <p>Codificación y decodificación en 20 claves tradicionales (Semáforo, Morse, Murciélago, Gato, Pigpen y Criptógrafo).</p>
+                <p>20 claves tradicionales interactivas con vista visual y audio Morse.</p>
               </div>
               <div class="bt-ejes-inline-actions" style="margin-top:0;">
                 <button type="button" id="btCipherCopyBtn" class="bt-btn bt-btn--secondary bt-sf-btn bt-skills-no-print">Copiar</button>
@@ -1780,41 +1782,39 @@
             <div id="btCipherMasterDiagram" class="bt-cipher-master-box hidden"></div>
             <div id="btCipherRefArea" class="bt-cipher-ref-strip"></div>
           </div>
-
-          <details id="btWhistleDisclosure" class="bt-disclosure bt-skill-merged-details" open>
-            <summary class="bt-disclosure-summary">Silbato Oficial ASMAC y Formaciones</summary>
-            <div class="bt-disclosure-body">
-              <div class="bt-skill-card">
-                <div class="bt-skill-card-head">
-                  <div>
-                    <h3>Silbato y formaciones</h3>
-                    <p>Toques reglamentarios ASMAC con referencia de manual y formaciones de sección.</p>
-                  </div>
-                </div>
-                <div class="bt-skill-split">
-                  <div class="bt-skill-subbox">
-                    <h4>Toques Oficiales ASMAC</h4>
-                    <div id="btWhistlesList" class="bt-skill-col-list"></div>
-                  </div>
-                  <div class="bt-skill-subbox">
-                    <h4>Formaciones</h4>
-                    <div id="btFormationPills" class="bt-skill-pill-row bt-tabs" role="tablist"></div>
-                    <div id="btFormationDiagram" class="bt-knot-svg-stage"></div>
-                    <p id="btFormationDesc" class="bt-ejes-helper-note"></p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
         </div>
 
-        <!-- PESTAÑA 2: NUDOS Y AMARRES -->
+        <!-- PESTAÑA 2: SILBATO Y FORMACIONES -->
+        <div class="bt-skills-pane hidden" data-skills-pane="silbato">
+          <div class="bt-skill-card">
+            <div class="bt-skill-card-head">
+              <div>
+                <h3>Silbato y formaciones</h3>
+                <p>Toques oficiales ASMAC con sonido y esquemas de formación.</p>
+              </div>
+            </div>
+            <div class="bt-skill-split">
+              <div class="bt-skill-subbox">
+                <h4>Toques Oficiales ASMAC</h4>
+                <div id="btWhistlesList" class="bt-skill-col-list"></div>
+              </div>
+              <div class="bt-skill-subbox">
+                <h4>Formaciones</h4>
+                <div id="btFormationPills" class="bt-skill-pill-row bt-tabs" role="tablist"></div>
+                <div id="btFormationDiagram" class="bt-knot-svg-stage"></div>
+                <p id="btFormationDesc" class="bt-ejes-helper-note"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA 3: NUDOS Y AMARRES -->
         <div class="bt-skills-pane hidden" data-skills-pane="nudos">
           <div class="bt-skill-card">
             <div class="bt-skill-card-head">
               <div>
                 <h3>Nudos y amarres</h3>
-                <p>Secuencia de elaboración paso a paso con representación de cruces sobre y bajo cuerda.</p>
+                <p>Paso a paso visual por tipo de uso.</p>
               </div>
             </div>
             <div id="btKnotFilterPills" class="bt-skill-pill-row bt-tabs" role="group" aria-label="Filtrar nudos por uso">
@@ -1828,13 +1828,13 @@
           </div>
         </div>
 
-        <!-- PESTAÑA 3: MOCHILA -->
+        <!-- PESTAÑA 4: MOCHILA -->
         <div class="bt-skills-pane hidden" data-skills-pane="mochila">
           <div class="bt-skill-card">
             <div class="bt-skill-card-head">
               <div>
                 <h3>Mochila y equipo</h3>
-                <p>Distribución anatómica de carga y lista de verificación por modalidad y clima.</p>
+                <p>Acomodo de peso y lista interactiva por modalidad y clima.</p>
               </div>
               <span id="btPackCountBadge" class="bt-prog-badge">0 / 0</span>
             </div>
@@ -1864,7 +1864,7 @@
                 </div>
                 <p id="btPackZoneInfo" class="bt-ejes-helper-note"></p>
                 <div class="bt-pack-weight-row">
-                  <label for="btUserWeightKg"><strong>Peso corporal de referencia (kg):</strong></label>
+                  <label for="btUserWeightKg"><strong>Peso corporal (kg):</strong></label>
                   <input type="number" id="btUserWeightKg" min="15" max="150" value="55" />
                   <span id="btPackMaxWeightLabel">Carga ideal: 8.3 – 11.0 kg</span>
                 </div>
@@ -1877,7 +1877,7 @@
               <div class="bt-skill-subbox">
                 <div class="bt-pack-list-head">
                   <h4 id="btPackListTitle">Lista de equipo</h4>
-                  <button type="button" id="btPackResetBtn" class="bt-btn bt-btn--ghost bt-sf-btn is-subtle">Limpiar marcas</button>
+                  <button type="button" id="btPackResetBtn" class="bt-btn bt-btn--ghost bt-sf-btn is-subtle">Limpiar</button>
                 </div>
                 <div id="btPackChecklist" class="bt-safe-check-list"></div>
               </div>
@@ -1885,13 +1885,13 @@
           </div>
         </div>
 
-        <!-- PESTAÑA 4: ORIENTACIÓN Y CAMPISMO -->
+        <!-- PESTAÑA 5: CAMPISMO Y ORIENTACIÓN -->
         <div class="bt-skills-pane hidden" data-skills-pane="pistas">
           <div class="bt-skill-card">
             <div class="bt-skill-card-head">
               <div>
                 <h3>Brújula y pistas</h3>
-                <p>Cálculo de contra-azimut y trazado de señales de pista de bajo impacto.</p>
+                <p>Rumbo, contra-azimut y señales de pista.</p>
               </div>
             </div>
             <div class="bt-skill-split">
@@ -1919,33 +1919,28 @@
             </div>
           </div>
 
-          <details id="btFiresDisclosure" class="bt-disclosure bt-skill-merged-details" open>
-            <summary class="bt-disclosure-summary">Fogatas y Principios No Dejar Rastro</summary>
-            <div class="bt-disclosure-body">
-              <div class="bt-skill-card">
-                <div class="bt-skill-card-head">
-                  <div>
-                    <h3>Fogatas y No Dejar Rastro</h3>
-                    <p>Tipos de fogón y los 7 principios de mínimo impacto ambiental.</p>
-                  </div>
-                </div>
-                <div id="btFiresGrid" class="bt-skill-grid-cards"></div>
-                <div class="bt-skill-subbox bt-lnt-subbox">
-                  <h4>Los 7 Principios No Dejar Rastro</h4>
-                  <div id="btLntList" class="bt-lnt-grid"></div>
-                </div>
+          <div class="bt-skill-card bt-skill-stack-card">
+            <div class="bt-skill-card-head">
+              <div>
+                <h3>Fogatas y No Dejar Rastro</h3>
+                <p>Tipos de fogón y los 7 principios de mínimo impacto.</p>
               </div>
             </div>
-          </details>
+            <div id="btFiresGrid" class="bt-skill-grid-cards"></div>
+            <div class="bt-skill-subbox bt-lnt-subbox">
+              <h4>Los 7 Principios No Dejar Rastro</h4>
+              <div id="btLntList" class="bt-lnt-grid"></div>
+            </div>
+          </div>
         </div>
 
-        <!-- PESTAÑA 5: BOTIQUÍN Y PRÁCTICA -->
+        <!-- PESTAÑA 6: BOTIQUÍN -->
         <div class="bt-skills-pane hidden" data-skills-pane="botiquin">
           <div class="bt-skill-card">
             <div class="bt-skill-card-head">
               <div>
                 <h3>Botiquín y primeros auxilios</h3>
-                <p>Equipamiento recomendado y protocolo rápido ante incidencias leves.</p>
+                <p>Lista base y protocolo rápido PAS.</p>
               </div>
             </div>
             <div class="bt-skill-split">
@@ -1962,25 +1957,23 @@
               </div>
             </div>
           </div>
+        </div>
 
-          <details id="btQuizDisclosure" class="bt-disclosure bt-skill-merged-details" open>
-            <summary class="bt-disclosure-summary">Práctica rápida (5 preguntas técnicas)</summary>
-            <div class="bt-disclosure-body">
-              <div class="bt-skill-card">
-                <div class="bt-skill-card-head">
-                  <div>
-                    <h3>Cuestionario de campo</h3>
-                    <p>Evaluación aleatoria de conocimientos prácticos antes de actividad.</p>
-                  </div>
-                  <div class="bt-quiz-head-actions">
-                    <span id="btQuizScoreBadge" class="bt-prog-badge">0 / 5</span>
-                    <button type="button" id="btQuizRestartBtn" class="bt-btn bt-btn--primary bt-sf-btn is-accent">Nuevo reto</button>
-                  </div>
-                </div>
-                <div id="btQuizArea"></div>
+        <!-- PESTAÑA 7: PRÁCTICA RÁPIDA -->
+        <div class="bt-skills-pane hidden" data-skills-pane="practica">
+          <div class="bt-skill-card">
+            <div class="bt-skill-card-head">
+              <div>
+                <h3>Práctica rápida</h3>
+                <p>5 preguntas técnicas al azar para repasar antes de campamento.</p>
+              </div>
+              <div class="bt-quiz-head-actions">
+                <span id="btQuizScoreBadge" class="bt-prog-badge">0 / 5</span>
+                <button type="button" id="btQuizRestartBtn" class="bt-btn bt-btn--primary bt-sf-btn is-accent">Nuevo reto</button>
               </div>
             </div>
-          </details>
+            <div id="btQuizArea"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1993,167 +1986,159 @@
         <div class="section-heading-row editor-coming-head">
           <div class="section-heading-copy">
             <h2 id="editorFormatosTitle" class="section-title">Editor de archivos</h2>
-            <p class="section-subtitle">
-              Llenado, firma digital y exportación en PDF o imagen sobre 16 formatos oficiales.
-            </p>
+            <p class="section-subtitle">16 formatos oficiales con firma digital y exportación PDF o PNG.</p>
           </div>
         </div>
 
-        <div class="bt-editor-drawers-row" aria-label="Herramientas auxiliares del Editor">
-          <details id="btWizardDetails" class="bt-disclosure">
-            <summary class="bt-disclosure-summary">Asistente de trámites</summary>
-            <div class="bt-disclosure-body">
-              <section id="btProcedureWizard" class="bt-wizard-card" aria-label="Asistente de trámites y requisitos en 3 pasos">
-                <div class="bt-wizard-head">
-                  <div>
-                    <h3 id="btWizardTitle">Solicitud de trámite o insignia</h3>
-                    <p id="btWizardSub" class="bt-ejes-helper-note">Selección de sección y trámite para consultar el paquete oficial.</p>
-                  </div>
-                  <button type="button" id="btWizardResetBtn" class="bt-btn bt-btn--ghost bt-wizard-reset hidden">Reiniciar pasos</button>
-                </div>
-
-                <div class="bt-wizard-steps-row">
-                  <div class="bt-wizard-step">
-                    <span class="bt-wizard-step-label">1. Sección o área</span>
-                    <div class="bt-wizard-pills bt-tabs" id="btWizardSecPills" role="group" aria-label="Paso 1: Sección">
-                      <button type="button" class="bt-wiz-pill" data-wiz-sec="manada">Manada</button>
-                      <button type="button" class="bt-wiz-pill" data-wiz-sec="tropa">Tropa</button>
-                      <button type="button" class="bt-wiz-pill" data-wiz-sec="comunidad">Comunidad</button>
-                      <button type="button" class="bt-wiz-pill" data-wiz-sec="clan">Clan</button>
-                      <button type="button" class="bt-wiz-pill" data-wiz-sec="grupo">Grupo / Scouters</button>
-                    </div>
-                  </div>
-
-                  <div class="bt-wizard-step">
-                    <span class="bt-wizard-step-label">2. Elige el trámite o meta</span>
-                    <div class="bt-wizard-pills bt-tabs" id="btWizardGoalPills" role="group" aria-label="Paso 2: Trámite">
-                      <button type="button" class="bt-wiz-pill" data-wiz-goal="insignia_final">Insignia Final / Terminal (P9)</button>
-                      <button type="button" class="bt-wiz-pill" data-wiz-goal="mundo_mejor">Insignias Mundo Mejor (P8)</button>
-                      <button type="button" class="bt-wiz-pill" data-wiz-goal="especialidad">Especialidades FES (P5)</button>
-                      <button type="button" class="bt-wiz-pill" data-wiz-goal="diagnostico">Diagnóstico y Evaluación (P1/P2)</button>
-                      <button type="button" class="bt-wiz-pill" data-wiz-goal="salida_salud">Salida, Salud y Tesorería</button>
-                    </div>
-                  </div>
-                </div>
-
-                <div id="btWizardResult" class="bt-wizard-result" aria-live="polite">
-                  <p class="bt-wizard-placeholder">Selecciona una sección y el tipo de trámite para obtener tu paquete exacto de documentos oficiales y abrir los formatos listos para llenar.</p>
-                </div>
-              </section>
-            </div>
-          </details>
-
-          <details id="btProgDetails" class="bt-disclosure">
-            <summary class="bt-disclosure-summary">Progresión por sección</summary>
-            <div class="bt-disclosure-body">
-              <section id="btProgressionChecker" class="bt-prog-checker" aria-label="Checklist de progresión personal e insignia terminal">
-                <div class="bt-prog-head">
-                  <div>
-                    <h3 id="btProgTitle">Checklist de progresión e insignia final</h3>
-                    <p id="btProgSubtitle">Registro local de avances por etapa con traspaso directo a solicitud P9.1 a P9.4.</p>
-                  </div>
-                  <span id="btProgProgressBadge" class="bt-prog-badge">0 / 4 · 0%</span>
-                </div>
-                <div class="bt-prog-tabs bt-tabs" role="tablist" aria-label="Sección de progresión">
-                  <button type="button" class="bt-prog-sec-btn active" data-prog-sec="manada" role="tab" aria-selected="true">Manada (Alfa P9.1)</button>
-                  <button type="button" class="bt-prog-sec-btn" data-prog-sec="tropa" role="tab" aria-selected="false">Tropa (Águila P9.2)</button>
-                  <button type="button" class="bt-prog-sec-btn" data-prog-sec="comunidad" role="tab" aria-selected="false">Comunidad (Everest P9.3)</button>
-                  <button type="button" class="bt-prog-sec-btn" data-prog-sec="clan" role="tab" aria-selected="false">Clan (Baden-Powell P9.4)</button>
-                </div>
-                <div id="btProgAxisBalance" class="bt-prog-axis-balance" aria-label="Equilibrio en los 4 Ejes Temáticos PJOS"></div>
-                <div id="btProgChecklistBody" class="bt-prog-list"></div>
-                <div class="bt-prog-actions">
-                  <button type="button" id="btProgOpenFormBtn" class="bt-btn bt-btn--primary bt-sf-btn is-accent">Pasar fechas a solicitud P9.1</button>
-                  <button type="button" id="btProgResetBtn" class="bt-btn bt-btn--ghost bt-sf-btn is-subtle">Reiniciar sección</button>
-                </div>
-              </section>
-            </div>
-          </details>
-
-          <details id="btAutofillVaultDetails" class="bt-disclosure">
-            <summary class="bt-disclosure-summary">Datos de autollenado y QR</summary>
-            <div class="bt-disclosure-body">
-              <div class="autofill-vault-card">
-                <div class="autofill-vault-head">
-                  <div>
-                    <h3>Datos locales de autollenado</h3>
-                  </div>
-                  <span id="autofillStatusBadge" class="autofill-status-badge">Sin datos guardados</span>
-                </div>
-
-                <p class="autofill-vault-desc">
-                  Almacenamiento exclusivo en este dispositivo para agilizar el llenado de formatos y el registro comunitario.
-                </p>
-
-                <form id="autofillProfileForm" class="autofill-profile-form" novalidate>
-                  <div class="autofill-fields-grid">
-                    <label class="autofill-field">
-                      <span>Nombre completo</span>
-                      <input type="text" id="afName" maxlength="80" placeholder="Escribe aquí tu nombre completo" />
-                    </label>
-                    <label class="autofill-field">
-                      <span>CUM</span>
-                      <input type="text" id="afCum" maxlength="24" placeholder="Escribe aquí tu CUM" />
-                    </label>
-                    <label class="autofill-field">
-                      <span>Fecha de nacimiento (Día/Mes/Año)</span>
-                      <input type="text" id="afAge" maxlength="30" placeholder="Día / Mes / Año" />
-                    </label>
-                    <label class="autofill-field">
-                      <span>Sección</span>
-                      <select id="afSection">
-                        <option value="">Selecciona tu sección...</option>
-                        <option value="Manada">Manada</option>
-                        <option value="Tropa">Tropa</option>
-                        <option value="Comunidad">Comunidad</option>
-                        <option value="Clan">Clan</option>
-                        <option value="Scouters o Dirigentes">Scouters o Dirigentes</option>
-                        <option value="Otro">Otro</option>
-                      </select>
-                    </label>
-                    <label class="autofill-field">
-                      <span>Grupo Scout</span>
-                      <input type="text" id="afGroup" maxlength="60" placeholder="Escribe aquí tu Grupo Scout" />
-                    </label>
-                    <label class="autofill-field">
-                      <span>Provincia Scout</span>
-                      <input type="text" id="afProvince" maxlength="60" list="officialProvincesDatalist" placeholder="Selecciona o escribe tu Provincia" />
-                    </label>
-                    <label class="autofill-field">
-                      <span>Tipo de sangre (Grupo y Rh)</span>
-                      <input type="text" id="afBlood" maxlength="20" placeholder="Escribe aquí tu tipo de sangre (ej. O+)" />
-                    </label>
-                    <label class="autofill-field">
-                      <span>Contacto de emergencia</span>
-                      <input type="text" id="afEmergency" maxlength="80" placeholder="Escribe aquí tu contacto de emergencia" />
-                    </label>
-                    <label class="autofill-field">
-                      <span>Scouter o Adulto responsable</span>
-                      <input type="text" id="afScouter" maxlength="80" placeholder="Escribe aquí el nombre del adulto responsable" />
-                    </label>
-                  </div>
-
-                  <div class="autofill-actions-row">
-                    <button type="submit" id="btnSaveAutofillProfile" class="bt-btn bt-btn--primary bt-consent-btn is-primary">Guardar mis datos en este dispositivo</button>
-                    <button type="button" id="btnPreviewAutofillDemo" class="bt-btn bt-btn--secondary btn-autofill-demo">Ver demostración</button>
-                    <button type="button" id="btnExportAutofillProfile" class="bt-btn bt-btn--secondary btn-autofill-demo" title="Descargar respaldo local .json">Exportar .json</button>
-                    <button type="button" id="btnImportAutofillProfile" class="bt-btn bt-btn--secondary btn-autofill-demo" title="Restaurar respaldo local .json">Importar .json</button>
-                    <button type="button" id="btnQrAutofillProfile" class="bt-btn bt-btn--secondary btn-autofill-demo" title="Generar código QR offline">Compartir con QR</button>
-                    <button type="button" id="btnClearAutofillProfile" class="bt-btn bt-btn--ghost bt-consent-btn is-secondary">Borrar datos locales</button>
-                    <input type="file" id="inputImportAutofillProfile" accept=".json,application/json" class="hidden" aria-label="Importar archivo JSON de autollenado" />
-                  </div>
-                </form>
-
-                <div id="autofillDemoPreview" class="autofill-demo-preview hidden" aria-live="polite"></div>
-              </div>
-            </div>
-          </details>
+        <div id="btEditorModeTabs" class="bt-editor-mode-tabs bt-tabs" role="tablist" aria-label="Apartados del Editor de archivos">
+          <button type="button" class="bt-editor-mode-tab active" data-editor-tab="editor" role="tab" aria-selected="true">Editor (16)</button>
+          <button type="button" class="bt-editor-mode-tab" data-editor-tab="asistente" role="tab" aria-selected="false">Asistente</button>
+          <button type="button" class="bt-editor-mode-tab" data-editor-tab="progresion" role="tab" aria-selected="false">Progresión</button>
+          <button type="button" class="bt-editor-mode-tab" data-editor-tab="perfil" role="tab" aria-selected="false">Perfil local</button>
         </div>
 
+        <div class="bt-editor-pane hidden" data-editor-pane="asistente">
+          <section id="btProcedureWizard" class="bt-wizard-card bt-editor-panel-card" aria-label="Asistente de trámites y requisitos en 3 pasos">
+            <div class="bt-wizard-head">
+              <div>
+                <h3 id="btWizardTitle">Asistente de trámites</h3>
+                <p id="btWizardSub" class="bt-ejes-helper-note">Elige tu sección y meta para ver los formatos oficiales.</p>
+              </div>
+              <button type="button" id="btWizardResetBtn" class="bt-btn bt-btn--ghost bt-wizard-reset hidden">Reiniciar</button>
+            </div>
+
+            <div class="bt-wizard-steps-row">
+              <div class="bt-wizard-step">
+                <span class="bt-wizard-step-label">1. Sección</span>
+                <div class="bt-wizard-pills bt-tabs" id="btWizardSecPills" role="group" aria-label="Paso 1: Sección">
+                  <button type="button" class="bt-wiz-pill" data-wiz-sec="manada">Manada</button>
+                  <button type="button" class="bt-wiz-pill" data-wiz-sec="tropa">Tropa</button>
+                  <button type="button" class="bt-wiz-pill" data-wiz-sec="comunidad">Comunidad</button>
+                  <button type="button" class="bt-wiz-pill" data-wiz-sec="clan">Clan</button>
+                  <button type="button" class="bt-wiz-pill" data-wiz-sec="grupo">Grupo / Scouters</button>
+                </div>
+              </div>
+
+              <div class="bt-wizard-step">
+                <span class="bt-wizard-step-label">2. Trámite o meta</span>
+                <div class="bt-wizard-pills bt-tabs" id="btWizardGoalPills" role="group" aria-label="Paso 2: Trámite">
+                  <button type="button" class="bt-wiz-pill" data-wiz-goal="insignia_final">Insignia Final (P9)</button>
+                  <button type="button" class="bt-wiz-pill" data-wiz-goal="mundo_mejor">Mundo Mejor (P8)</button>
+                  <button type="button" class="bt-wiz-pill" data-wiz-goal="especialidad">Especialidades FES (P5)</button>
+                  <button type="button" class="bt-wiz-pill" data-wiz-goal="diagnostico">Diagnóstico (P1/P2)</button>
+                  <button type="button" class="bt-wiz-pill" data-wiz-goal="salida_salud">Salida, Salud y Caja</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="btWizardResult" class="bt-wizard-result" aria-live="polite">
+              <p class="bt-wizard-placeholder">Selecciona una sección y un trámite para ver tu paquete de formatos.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="bt-editor-pane hidden" data-editor-pane="progresion">
+          <section id="btProgressionChecker" class="bt-prog-checker bt-editor-panel-card" aria-label="Checklist de progresión personal e insignia terminal">
+            <div class="bt-prog-head">
+              <div>
+                <h3 id="btProgTitle">Progresión por sección</h3>
+                <p id="btProgSubtitle">Registra tus fechas y pásalas directo a tu solicitud P9.1 a P9.4.</p>
+              </div>
+              <span id="btProgProgressBadge" class="bt-prog-badge">0 / 4 · 0%</span>
+            </div>
+            <div class="bt-prog-tabs bt-tabs" role="tablist" aria-label="Sección de progresión">
+              <button type="button" class="bt-prog-sec-btn active" data-prog-sec="manada" role="tab" aria-selected="true">Manada (Alfa P9.1)</button>
+              <button type="button" class="bt-prog-sec-btn" data-prog-sec="tropa" role="tab" aria-selected="false">Tropa (Águila P9.2)</button>
+              <button type="button" class="bt-prog-sec-btn" data-prog-sec="comunidad" role="tab" aria-selected="false">Comunidad (Everest P9.3)</button>
+              <button type="button" class="bt-prog-sec-btn" data-prog-sec="clan" role="tab" aria-selected="false">Clan (Baden-Powell P9.4)</button>
+            </div>
+            <div id="btProgAxisBalance" class="bt-prog-axis-balance" aria-label="Equilibrio en los 4 Ejes Temáticos PJOS"></div>
+            <div id="btProgChecklistBody" class="bt-prog-list"></div>
+            <div class="bt-prog-actions">
+              <button type="button" id="btProgOpenFormBtn" class="bt-btn bt-btn--primary bt-sf-btn is-accent">Pasar fechas a solicitud P9.1</button>
+              <button type="button" id="btProgResetBtn" class="bt-btn bt-btn--ghost bt-sf-btn is-subtle">Reiniciar</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="bt-editor-pane hidden" data-editor-pane="perfil">
+          <div class="autofill-vault-card bt-editor-panel-card">
+            <div class="autofill-vault-head">
+              <div>
+                <h3>Perfil local de autollenado</h3>
+                <p class="autofill-vault-desc">Guardado solo en este dispositivo para llenar formatos en 1 toque.</p>
+              </div>
+              <span id="autofillStatusBadge" class="autofill-status-badge">Sin datos guardados</span>
+            </div>
+
+            <form id="autofillProfileForm" class="autofill-profile-form" novalidate>
+              <div class="autofill-fields-grid">
+                <label class="autofill-field">
+                  <span>Nombre completo</span>
+                  <input type="text" id="afName" maxlength="80" placeholder="Nombre completo" />
+                </label>
+                <label class="autofill-field">
+                  <span>CUM</span>
+                  <input type="text" id="afCum" maxlength="24" placeholder="Clave CUM" />
+                </label>
+                <label class="autofill-field">
+                  <span>Fecha de nacimiento</span>
+                  <input type="text" id="afAge" maxlength="30" placeholder="DD / MM / AAAA" />
+                </label>
+                <label class="autofill-field">
+                  <span>Sección</span>
+                  <select id="afSection">
+                    <option value="">Selecciona sección...</option>
+                    <option value="Manada">Manada</option>
+                    <option value="Tropa">Tropa</option>
+                    <option value="Comunidad">Comunidad</option>
+                    <option value="Clan">Clan</option>
+                    <option value="Scouters o Dirigentes">Scouters o Dirigentes</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </label>
+                <label class="autofill-field">
+                  <span>Grupo Scout</span>
+                  <input type="text" id="afGroup" maxlength="60" placeholder="Grupo Scout" />
+                </label>
+                <label class="autofill-field">
+                  <span>Provincia Scout</span>
+                  <input type="text" id="afProvince" maxlength="60" list="officialProvincesDatalist" placeholder="Provincia Scout" />
+                </label>
+                <label class="autofill-field">
+                  <span>Tipo de sangre</span>
+                  <input type="text" id="afBlood" maxlength="20" placeholder="Ej. O+" />
+                </label>
+                <label class="autofill-field">
+                  <span>Contacto de emergencia</span>
+                  <input type="text" id="afEmergency" maxlength="80" placeholder="Nombre y teléfono" />
+                </label>
+                <label class="autofill-field">
+                  <span>Adulto responsable</span>
+                  <input type="text" id="afScouter" maxlength="80" placeholder="Scouter o tutor" />
+                </label>
+              </div>
+
+              <div class="autofill-actions-row">
+                <button type="submit" id="btnSaveAutofillProfile" class="bt-btn bt-btn--primary bt-consent-btn is-primary">Guardar perfil</button>
+                <button type="button" id="btnPreviewAutofillDemo" class="bt-btn bt-btn--secondary btn-autofill-demo">Vista previa</button>
+                <button type="button" id="btnExportAutofillProfile" class="bt-btn bt-btn--secondary btn-autofill-demo" title="Descargar respaldo local .json">Exportar .json</button>
+                <button type="button" id="btnImportAutofillProfile" class="bt-btn bt-btn--secondary btn-autofill-demo" title="Restaurar respaldo local .json">Importar .json</button>
+                <button type="button" id="btnQrAutofillProfile" class="bt-btn bt-btn--secondary btn-autofill-demo" title="Generar código QR offline">Compartir QR</button>
+                <button type="button" id="btnClearAutofillProfile" class="bt-btn bt-btn--ghost bt-consent-btn is-secondary">Borrar</button>
+                <input type="file" id="inputImportAutofillProfile" accept=".json,application/json" class="hidden" aria-label="Importar archivo JSON de autollenado" />
+              </div>
+            </form>
+
+            <div id="autofillDemoPreview" class="autofill-demo-preview hidden" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="bt-editor-pane" data-editor-pane="editor">
         <div id="smartFormWorkspace" class="bt-sf-workspace" aria-label="Editor interactivo de formatos Scout">
           <div class="bt-sf-toolbar">
             <div class="bt-sf-toolbar-left">
-              <label for="sfTemplateSelect" class="bt-sf-select-label">Formato activo:</label>
+              <label for="sfTemplateSelect" class="bt-sf-select-label">Formato:</label>
               <select id="sfTemplateSelect" class="bt-sf-template-select">
                 <option value="salud">1. Ficha Médica y de Salud Scout</option>
                 <option value="jl304">2. Permiso de Actividad y Salida (JL304)</option>
@@ -2172,19 +2157,19 @@
                 <option value="p9_bp">15. Solicitud Horquilla Baden-Powell Clan (RECME P9.4)</option>
                 <option value="vales">16. Vales Provisionales de Caja y Recibo (NO 3)</option>
               </select>
-              <button type="button" id="btnSfJumpCatalog" class="bt-btn bt-btn--ghost bt-sf-btn" title="Ir al catálogo de las 16 plantillas oficiales">Catálogo (16) ↓</button>
-              <span id="sfSaveStatus" class="bt-sf-save-status" aria-live="polite">Autoguardado local activo</span>
+              <button type="button" id="btnSfJumpCatalog" class="bt-btn bt-btn--ghost bt-sf-btn" title="Ir al catálogo de las 16 plantillas oficiales">Catálogo ↓</button>
+              <span id="sfSaveStatus" class="bt-sf-save-status" aria-live="polite">Autoguardado activo</span>
             </div>
             <div class="bt-sf-toolbar-actions">
-              <button type="button" id="btnSfApplyProfile" class="bt-btn bt-btn--primary bt-sf-btn is-accent">
+              <button type="button" id="btnSfApplyProfile" class="bt-btn bt-btn--primary bt-sf-btn is-accent" title="Rellenar con tu Perfil Local">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                <span>Rellenar con mi Perfil Local</span>
+                <span>Autollenar</span>
               </button>
               <button type="button" id="btnSfSaveNamedDraft" class="bt-btn bt-btn--secondary bt-sf-btn">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-                <span>Guardar borrador</span>
+                <span>Borrador</span>
               </button>
-              <button type="button" id="btnSfResetForm" class="bt-btn bt-btn--ghost bt-sf-btn is-subtle">Limpiar campos</button>
+              <button type="button" id="btnSfResetForm" class="bt-btn bt-btn--ghost bt-sf-btn is-subtle">Limpiar</button>
             </div>
           </div>
 
@@ -2194,8 +2179,8 @@
           </div>
 
           <div id="sfMobileModeTabs" class="bt-sf-mobile-tabs bt-tabs" role="tablist" aria-label="Cambiar entre edición y vista previa">
-            <button type="button" class="bt-sf-mob-tab active" data-sf-mob-pane="edit" role="tab" aria-selected="true">1. Llenar datos</button>
-            <button type="button" class="bt-sf-mob-tab" data-sf-mob-pane="preview" role="tab" aria-selected="false">2. Vista previa y exportar</button>
+            <button type="button" class="bt-sf-mob-tab active" data-sf-mob-pane="edit" role="tab" aria-selected="true">1. Llenar</button>
+            <button type="button" class="bt-sf-mob-tab" data-sf-mob-pane="preview" role="tab" aria-selected="false">2. Vista previa</button>
           </div>
 
           <div id="sfSplitLayout" class="bt-sf-split" data-sf-active-pane="edit">
@@ -2203,14 +2188,14 @@
               <div id="btSignatureControl" class="bt-sig-control">
                 <div class="bt-sig-head">
                   <div>
-                    <strong id="btSigTitle">Firma opcional en documento</strong>
+                    <strong id="btSigTitle">Firma opcional</strong>
                     <span id="btSigStatusText" class="bt-sig-status">En blanco para firmar en físico</span>
                   </div>
                 </div>
                 <div id="btSigSlotTabs" class="bt-sig-slot-tabs bt-tabs hidden" role="tablist" aria-label="Espacio de firma en el documento"></div>
                 <div class="bt-sig-mode-row bt-tabs" role="group" aria-label="Modo de firma">
-                  <button type="button" class="bt-sig-mode-btn is-active" data-sig-mode="blank">Dejar en blanco</button>
-                  <button type="button" class="bt-sig-mode-btn" data-sig-mode="draw">Dibujar firma</button>
+                  <button type="button" class="bt-sig-mode-btn is-active" data-sig-mode="blank">En blanco</button>
+                  <button type="button" class="bt-sig-mode-btn" data-sig-mode="draw">Dibujar</button>
                   <button type="button" class="bt-sig-mode-btn" data-sig-mode="upload">Subir imagen</button>
                 </div>
                 <div id="btSigDrawWrap" class="bt-sig-draw-wrap hidden">
@@ -2227,7 +2212,7 @@
                 </div>
                 <div id="btSigUploadWrap" class="bt-sig-upload-wrap hidden">
                   <label class="bt-sig-upload-label">
-                    <span id="btSigUploadHint">Selecciona PNG, JPG o WEBP (se vuelve transparente el fondo claro):</span>
+                    <span id="btSigUploadHint">PNG, JPG o WEBP (quita el fondo claro):</span>
                     <input type="file" id="btSigUploadInput" accept="image/png,image/jpeg,image/webp" />
                   </label>
                   <div id="btSigUploadPreviewWrap" class="bt-sig-preview-wrap hidden">
@@ -2243,22 +2228,22 @@
 
             <div id="sfPreviewPane" class="bt-sf-preview-pane">
               <div class="bt-sf-preview-bar">
-                <span class="bt-sf-preview-label">Documento oficial de base con tus datos</span>
+                <span class="bt-sf-preview-label">Vista previa oficial</span>
                 <div class="bt-sf-export-btns">
                   <button type="button" id="btnSfPrintPdf" class="bt-btn bt-btn--primary bt-sf-export-btn is-primary">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    <span>Descargar PDF Oficial (.pdf)</span>
+                    <span>PDF (.pdf)</span>
                   </button>
                   <button type="button" id="btnSfDownloadOfficialPng" class="bt-btn bt-btn--secondary bt-sf-export-btn">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                    <span>Descargar Imagen (.png)</span>
+                    <span>Imagen (.png)</span>
                   </button>
                   <button type="button" id="btnSfDownloadDoc" class="bt-btn bt-btn--secondary bt-sf-export-btn">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                     <span>Imprimir</span>
                   </button>
-                  <button type="button" id="btnSfOpenBaseDoc" class="bt-btn bt-btn--ghost bt-sf-export-btn" title="Abrir el archivo oficial original en blanco">Ver base original</button>
-                  <button type="button" id="btnSfReportFormat" class="bt-btn bt-btn--ghost bt-sf-export-btn is-report" title="Reportar algún error o detalle de alineación en este formato">Reportar detalle</button>
+                  <button type="button" id="btnSfOpenBaseDoc" class="bt-btn bt-btn--ghost bt-sf-export-btn" title="Abrir el archivo oficial original en blanco">Original</button>
+                  <button type="button" id="btnSfReportFormat" class="bt-btn bt-btn--ghost bt-sf-export-btn is-report" title="Reportar algún error o detalle de alineación en este formato">Reportar</button>
                 </div>
               </div>
               <div class="bt-sf-sheet-scroll">
@@ -2269,7 +2254,7 @@
         </div>
 
         <details id="btTemplatesGridDetails" class="bt-disclosure bt-templates-catalog-details" open>
-          <summary class="bt-disclosure-summary">Catálogo rápido de los 16 formatos oficiales editables</summary>
+          <summary class="bt-disclosure-summary">Catálogo de formatos (16)</summary>
           <div class="bt-disclosure-body">
             <div class="bt-editor-filter-bar bt-tabs" id="btEditorFormatFilterBar" role="tablist" aria-label="Filtrar formatos editables por categoría">
               <button type="button" class="bt-editor-filter-pill is-active" data-tpl-filter="all" role="tab" aria-selected="true">Todos (16)</button>
@@ -2427,6 +2412,7 @@
             </div>
           </div>
         </details>
+        </div>
       </div>
     </section>
 
@@ -2623,7 +2609,7 @@
       <div class="container">
         <div class="app-download-shell">
           <div class="app-download-copy">
-            <span class="app-download-eyebrow">Android (.apk) · Web App iOS · 6.0.0 Mobile · Web 12.0.0</span>
+            <span class="app-download-eyebrow">Android (.apk) · Web App iOS · 6.1.0 Mobile · Web 12.1.0</span>
             <h2 class="app-download-title">Descarga</h2>
             <p class="app-download-subtitle">
               Todas las herramientas funcionan directo en tu navegador. Si prefieres llevar la aplicación o el catálogo en tu teléfono, elige plataforma:
@@ -2776,17 +2762,17 @@
             <span class="section-eyebrow">Proyecto sin fines de lucro</span>
             <h2>Acerca de BiblioTech Scout</h2>
             <p>
-              <strong>BiblioTech Scout</strong> es una plataforma educativa, gratuita y de código abierto dedicada a centralizar y ordenar la documentación oficial vigente de la <strong>ASMAC</strong> y de <strong>World Scouting (WOSM)</strong> para integrantes de todas las secciones, familias y dirigentes.
+              Plataforma gratuita y de código abierto para consultar documentación oficial vigente de <strong>ASMAC</strong> y <strong>World Scouting (WOSM)</strong>.
             </p>
             <ul class="about-features-list">
-              <li><strong>Buscador documental:</strong> consultas con cita literal de libro, ficha, circular o página oficial.</li>
-              <li><strong>Biblioteca y Guía (883 archivos):</strong> manuales, 220 fichas FAES, 82 especialidades FES, Colección del Centenario, tablas Excel y guías HTML con notas locales.</li>
-              <li><strong>Ejes Temáticos y Skills:</strong> herramientas prácticas del PJOS, 20 claves, silbato ASMAC, nudos y amarres, mochila y botiquín.</li>
-              <li><strong>Editor de archivos y Comunidad:</strong> llenado con firma digital sobre 16 formatos oficiales en PDF/PNG, portal de Agentes de Cambio y recomendaciones en La Fogata.</li>
+              <li><strong>Buscador:</strong> 21,316 respuestas con cita de documento o página.</li>
+              <li><strong>Biblioteca y Guía:</strong> 883 archivos, 220 FAES, 82 FES, Centenario y guías por sección.</li>
+              <li><strong>Ejes y Skills:</strong> 4 Ejes PJOS, 20 claves, silbato, nudos, mochila y botiquín.</li>
+              <li><strong>Editor y Comunidad:</strong> 16 formatos editables con firma digital, Agentes de Cambio y La Fogata.</li>
             </ul>
             <div class="about-signature-box">
               <p class="signature-main">Creador: <strong>Liam Durán</strong></p>
-              <p class="signature-sub">Sección: <strong>Comunidad de Caminantes</strong> · Provincia: <strong>Tláhuac-Xochimilco</strong></p>
+              <p class="signature-sub">Comunidad de Caminantes · Provincia Tláhuac-Xochimilco</p>
               <div class="creator-social-row">
                 <a href="https://www.instagram.com/liaadurg3/" target="_blank" rel="noopener noreferrer" class="bt-btn bt-btn--secondary btn-creator-instagram">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2804,7 +2790,7 @@
                   <span>rdc.tlxh@gmail.com</span>
                 </a>
               </div>
-              <p class="signature-help-note">Si detectas algún error o archivo faltante, repórtalo a <strong>rdc.tlxh@gmail.com</strong> o desde el botón Reportar; atiendo cada reporte en aproximadamente <strong>2 a 7 días como máximo</strong>.</p>
+              <p class="signature-help-note">Reportes y aportes en <strong>rdc.tlxh@gmail.com</strong> (respuesta en 2 a 7 días).</p>
             </div>
           </div>
         </div>
@@ -2998,7 +2984,7 @@
 
       <div class="footer-legal-disclaimer">
         <p class="footer-db-cutoff">
-          Base de datos: 24/12/2026 (883 documentos · 21,316 entradas) · v12.0.0 Web - 6.0.0 Mobile (24/12/2026) ·
+          Base de datos: 24/12/2026 (883 documentos · 21,316 entradas) · v12.1.0 Web - 6.1.0 Mobile (24/12/2026) ·
           <button type="button" id="openConsentModalBtn" class="footer-privacy-btn">Privacidad y cookies</button> ·
           <button type="button" id="openSettingsFooterBtn" class="footer-privacy-btn" data-action-open-settings="1">Ajustes y versión</button>
         </p>
@@ -3385,7 +3371,7 @@
       </div>
 
       <div class="bt-whatsnew-meta-row">
-        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v12.0.0</span>
+        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v12.1.0</span>
         <span id="whatsNewDateLabel" class="bt-changelog-item-date">24/12/2026</span>
       </div>
 
@@ -3550,10 +3536,10 @@
       </div>
 
       <div class="bt-settings-tabs bt-tabs" role="tablist" aria-label="Categorías de ajustes">
-        <button type="button" class="bt-settings-tab active" data-settings-tab="visual" role="tab" aria-selected="true">Apariencia y Sonido</button>
-        <button type="button" class="bt-settings-tab" data-settings-tab="offline" role="tab" aria-selected="false">App y Modo Offline</button>
-        <button type="button" class="bt-settings-tab" data-settings-tab="datos" role="tab" aria-selected="false">Mis Datos y Guardados</button>
-        <button type="button" class="bt-settings-tab" data-settings-tab="version" role="tab" aria-selected="false">Actualizaciones y Avisos</button>
+        <button type="button" class="bt-settings-tab active" data-settings-tab="visual" role="tab" aria-selected="true">Apariencia</button>
+        <button type="button" class="bt-settings-tab" data-settings-tab="offline" role="tab" aria-selected="false">Offline</button>
+        <button type="button" class="bt-settings-tab" data-settings-tab="datos" role="tab" aria-selected="false">Datos</button>
+        <button type="button" class="bt-settings-tab" data-settings-tab="version" role="tab" aria-selected="false">Actualizaciones</button>
       </div>
 
       <div class="bt-settings-body">
@@ -3585,8 +3571,8 @@
 
           <div class="bt-setting-row">
             <div class="bt-setting-row-copy">
-              <strong id="settingsFontScaleLabel">Tamaño de letra (Lectura cómoda)</strong>
-              <span id="settingsFontScaleSub">Amplía la tipografía en respuestas y documentos.</span>
+              <strong id="settingsFontScaleLabel">Tamaño de letra</strong>
+              <span id="settingsFontScaleSub">Escala del texto en toda la app.</span>
             </div>
             <div class="bt-setting-row-controls bt-font-scale-group bt-tabs" role="group" aria-label="Tamaño de letra">
               <button type="button" class="bt-seg-btn is-active" data-font-scale="100">Normal</button>
@@ -3597,8 +3583,8 @@
 
           <div class="bt-setting-row">
             <div class="bt-setting-row-copy">
-              <strong id="settingsSoundLabel">Efectos de sonido interactivos</strong>
-              <span id="settingsSoundSub">Sonidos suaves al pulsar controles (Web Audio local).</span>
+              <strong id="settingsSoundLabel">Sonidos</strong>
+              <span id="settingsSoundSub">Respuesta táctil suave al pulsar botones.</span>
             </div>
             <div class="bt-setting-row-controls">
               <button type="button" id="btnTestBtSound" class="bt-btn bt-btn--secondary bt-mini-action-btn">Probar</button>
@@ -3611,8 +3597,8 @@
 
           <div class="bt-setting-row">
             <div class="bt-setting-row-copy">
-              <strong id="settingsContrastLabel">Modo de Alto Contraste</strong>
-              <span id="settingsContrastSub">Refuerza bordes y textos para baja visión o sol directo.</span>
+              <strong id="settingsContrastLabel">Alto contraste</strong>
+              <span id="settingsContrastSub">Refuerza bordes y textos.</span>
             </div>
             <div class="bt-setting-row-controls">
               <label class="bt-switch">
@@ -3624,8 +3610,8 @@
 
           <div class="bt-setting-row">
             <div class="bt-setting-row-copy">
-              <strong id="settingsLangLabel">Idioma de la interfaz</strong>
-              <span id="settingsLangSub">Alterna menús y controles entre Español e Inglés.</span>
+              <strong id="settingsLangLabel">Idioma</strong>
+              <span id="settingsLangSub">Español o English.</span>
             </div>
             <div class="bt-setting-row-controls bt-lang-pills bt-tabs" role="group" aria-label="Elegir idioma">
               <button type="button" id="btnLangEs" class="bt-lang-btn active" data-lang-choice="es">Español</button>
@@ -3635,11 +3621,11 @@
 
           <div class="bt-setting-row">
             <div class="bt-setting-row-copy">
-              <strong id="settingsWelcomeLabel">Guía de bienvenida y QR</strong>
-              <span id="settingsWelcomeSub">Abre la introducción de 3 páginas y el código QR.</span>
+              <strong id="settingsWelcomeLabel">Bienvenida y QR</strong>
+              <span id="settingsWelcomeSub">Guía inicial y código QR.</span>
             </div>
             <div class="bt-setting-row-controls">
-              <button type="button" id="btnSettingsOpenWelcome" class="bt-btn bt-btn--primary bt-mini-action-btn is-primary">Abrir bienvenida</button>
+              <button type="button" id="btnSettingsOpenWelcome" class="bt-btn bt-btn--primary bt-mini-action-btn is-primary">Abrir</button>
             </div>
           </div>
         </div>
@@ -3743,7 +3729,7 @@
           <div class="bt-setting-block bt-settings-update-card">
             <div class="bt-setting-block-head">
               <div>
-                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v12.0.0</span>
+                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v12.1.0</span>
                 <h4 style="margin-top:0.4rem;">Recargar y Buscar Actualización</h4>
                 <p id="settingsPlatformDesc">Limpia la caché local y recarga el sitio desde aquí.</p>
               </div>
@@ -3821,6 +3807,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=60"></script>
+  <script src="app.js?v=61"></script>
 </body>
 </html>
