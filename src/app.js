@@ -7647,13 +7647,13 @@ function setupIosExperience() {
   setupGlobalShortcuts();
 }
 
-const APP_WEB_VERSION = "11.5.0";
-const APP_MOBILE_VERSION = "5.5.0";
+const APP_WEB_VERSION = "12.0.0";
+const APP_MOBILE_VERSION = "6.0.0";
 const APP_COOKIE_SCHEMA = "9.7";
 const BT_SEEN_VERSION_KEY = "bt_seen_app_version_v1";
 const BT_COOKIE_SCHEMA_KEY = "bt_cookie_schema_v1";
 const BT_ACK_REMOTE_VER_KEY = "bt_ack_remote_version_v1";
-const WEB_OFFLINE_CACHE = "bibliotech-scout-v72";
+const WEB_OFFLINE_CACHE = "bibliotech-scout-v73";
 const WEB_OFFLINE_META_KEY = "bt_web_offline_meta_v1";
 
 function setupVersionAndUpdateChecker() {
@@ -18887,6 +18887,29 @@ function setupAutofillQrSharing() {
 }
 
 const BT_RELEASE_NOTES = [
+  {
+    id: "12.0.0",
+    version: "Web v12.0.0 / APK v6.0.0",
+    date: "24/12/2026",
+    sections: {
+      added: [
+        "Arquitectura visual reimaginada desde cero (Scout Atelier): portada editorial abierta sobre el lienzo blanco/obsidiana, Buscador estilo Spotlight Command Bar y Hub asimétrico tipo Bento Grid de 12 columnas.",
+        "Barra de navegación encapsulada en cabecera, menú lateral flotante redondeado y dock móvil tipo isla flotante translúcida."
+      ],
+      improved: [
+        "Sistema de botones e iconos completamente renovado en geometría píldora y circular, con bisel luminoso superior en primarios, alto contraste en modo oscuro y física táctil uniforme.",
+        "Rediseño transversal en Biblioteca, Guía, Ejes Temáticos (con corrección de estilos en tarjetas de ejes), Skills, Editor de archivos con lienzo de escritorio técnico, Agentes de Cambio y La Fogata.",
+        "Conserva intactos el listón diagonal BiblioTech Scout, los sutiles degradados azul-morado animados en Modo Estándar y estáticos en Modo Lite, las animaciones de ASMAC/World Scouting y los 4 colores PJOS."
+      ],
+      changed: [],
+      removed: []
+    },
+    items: [
+      "Rediseño estructural completo v12.0.0: portada abierta, Buscador Spotlight y Bento Grid de 8 apartados.",
+      "Cabecera con cápsula de navegación, botones píldora/circulares renovados y dock isla flotante en móvil.",
+      "Estética fresca y unificada en todas las vistas manteniendo el fondo blanco/obsidiana y degradados sutiles."
+    ]
+  },
   {
     id: "11.5.0",
     version: "Web v11.5.0 / APK v5.5.0",

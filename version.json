@@ -1,8 +1,8 @@
 {
-  "version": "11.5.0",
-  "mobileVersion": "5.5.0",
-  "cache": "bibliotech-scout-v72",
-  "releasedAt": "2026-12-15",
+  "version": "12.0.0",
+  "mobileVersion": "6.0.0",
+  "cache": "bibliotech-scout-v73",
+  "releasedAt": "2026-12-24",
   "schemaCookieVersion": "9.7",
-  "notes": "Versión 11.5.0 / Mobile 5.5.0: Pulido integral de botones, pestañas y micro-animaciones; corrección de controles en La Fogata, ODS SMART, Visor PDF y Asistente; y reestructuración visual en Editor de archivos, Buscador y Biblioteca."
+  "notes": "Versión 12.0.0 / Mobile 6.0.0: Rediseño estructural completo Scout Atelier con portada editorial abierta, Buscador Spotlight, Bento Grid asimétrico para los 8 apartados, cápsula de navegación, botones píldora y dock móvil isla flotante."
 }

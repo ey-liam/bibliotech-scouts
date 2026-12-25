@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=59" />
+  <link rel="stylesheet" href="styles.css?v=60" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -435,19 +435,25 @@
 
         <div class="bt-workspace-grid">
           <button type="button" class="bt-workspace-card is-guia" data-bt-go-view="guia">
-            <span class="bt-ws-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-            </span>
+            <div class="bt-ws-top">
+              <span class="bt-ws-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+              </span>
+              <span class="bt-ws-chip">Secciones y trámites</span>
+            </div>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Guía</span>
               <span class="bt-workspace-desc">Secciones por edad, temas frecuentes, trámites y vigencia.</span>
             </div>
           </button>
 
-          <button type="button" class="bt-workspace-card is-biblio" data-bt-go-view="biblioteca">
-            <span class="bt-ws-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            </span>
+          <button type="button" class="bt-workspace-card is-biblio is-featured" data-bt-go-view="biblioteca">
+            <div class="bt-ws-top">
+              <span class="bt-ws-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              </span>
+              <span class="bt-ws-chip">883 documentos</span>
+            </div>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Biblioteca</span>
               <span class="bt-workspace-desc">883 publicaciones por colección, sección y formato.</span>
@@ -455,9 +461,12 @@
           </button>
 
           <button type="button" class="bt-workspace-card is-ejes" data-bt-go-view="ejes">
-            <span class="bt-ws-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
-            </span>
+            <div class="bt-ws-top">
+              <span class="bt-ws-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+              </span>
+              <span class="bt-ws-pjos-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Ejes Temáticos</span>
               <span class="bt-workspace-desc">Los 4 ejes del PJOS y actividades prácticas.</span>
@@ -465,9 +474,12 @@
           </button>
 
           <button type="button" class="bt-workspace-card is-skills" data-bt-go-view="skills">
-            <span class="bt-ws-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-            </span>
+            <div class="bt-ws-top">
+              <span class="bt-ws-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              </span>
+              <span class="bt-ws-chip">Campo y técnicas</span>
+            </div>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Skills</span>
               <span class="bt-workspace-desc">Claves, silbato, cabuyería, mochila, campismo y botiquín.</span>
@@ -475,9 +487,12 @@
           </button>
 
           <button type="button" class="bt-workspace-card is-editor" data-bt-go-view="formatos">
-            <span class="bt-ws-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-            </span>
+            <div class="bt-ws-top">
+              <span class="bt-ws-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              </span>
+              <span class="bt-ws-chip">16 formatos</span>
+            </div>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Editor de archivos</span>
               <span class="bt-workspace-desc">Llenado, firma digital y exportación PDF en 16 formatos.</span>
@@ -485,29 +500,37 @@
           </button>
 
           <button type="button" class="bt-workspace-card is-agentes" data-bt-go-view="agentes">
-            <span class="bt-ws-adc-ribbon" aria-hidden="true">
-              <img src="img/adc/logo.png" alt="" width="700" height="175" loading="lazy" decoding="async" />
-            </span>
+            <div class="bt-ws-top">
+              <span class="bt-ws-adc-ribbon" aria-hidden="true">
+                <img src="img/adc/logo.png" alt="" width="700" height="175" loading="lazy" decoding="async" />
+              </span>
+            </div>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Agentes de Cambio</span>
               <span class="bt-workspace-desc">Portal y guía para proyectos comunitarios del CNRC.</span>
             </div>
           </button>
 
-          <button type="button" class="bt-workspace-card is-fogata" data-bt-go-view="fogata">
-            <span class="bt-ws-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-            </span>
+          <button type="button" class="bt-workspace-card is-fogata is-wide-row" data-bt-go-view="fogata">
+            <div class="bt-ws-top">
+              <span class="bt-ws-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              </span>
+              <span class="bt-ws-chip">Comunidad</span>
+            </div>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">La Fogata</span>
               <span class="bt-workspace-desc">Recomendaciones comunitarias sobre campismo y operación.</span>
             </div>
           </button>
 
-          <button type="button" class="bt-workspace-card is-accent is-descarga" data-bt-go-view="descarga" data-bt-web-only="1">
-            <span class="bt-ws-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            </span>
+          <button type="button" class="bt-workspace-card is-accent is-descarga is-wide-row" data-bt-go-view="descarga" data-bt-web-only="1">
+            <div class="bt-ws-top">
+              <span class="bt-ws-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              </span>
+              <span class="bt-ws-chip">Android · iOS</span>
+            </div>
             <div class="bt-ws-body">
               <span class="bt-workspace-title">Descarga</span>
               <span class="bt-workspace-desc">App Android (.apk) y acceso rápido en iOS para campo.</span>
@@ -2600,7 +2623,7 @@
       <div class="container">
         <div class="app-download-shell">
           <div class="app-download-copy">
-            <span class="app-download-eyebrow">Android (.apk) · Web App iOS · 5.5.0 Mobile · Web 11.5.0</span>
+            <span class="app-download-eyebrow">Android (.apk) · Web App iOS · 6.0.0 Mobile · Web 12.0.0</span>
             <h2 class="app-download-title">Descarga</h2>
             <p class="app-download-subtitle">
               Todas las herramientas funcionan directo en tu navegador. Si prefieres llevar la aplicación o el catálogo en tu teléfono, elige plataforma:
@@ -2975,7 +2998,7 @@
 
       <div class="footer-legal-disclaimer">
         <p class="footer-db-cutoff">
-          Base de datos: 15/12/2026 (883 documentos · 21,316 entradas) · v11.5.0 Web - 5.5.0 Mobile (15/12/2026) ·
+          Base de datos: 24/12/2026 (883 documentos · 21,316 entradas) · v12.0.0 Web - 6.0.0 Mobile (24/12/2026) ·
           <button type="button" id="openConsentModalBtn" class="footer-privacy-btn">Privacidad y cookies</button> ·
           <button type="button" id="openSettingsFooterBtn" class="footer-privacy-btn" data-action-open-settings="1">Ajustes y versión</button>
         </p>
@@ -3362,8 +3385,8 @@
       </div>
 
       <div class="bt-whatsnew-meta-row">
-        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v11.5.0</span>
-        <span id="whatsNewDateLabel" class="bt-changelog-item-date">15/12/2026</span>
+        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v12.0.0</span>
+        <span id="whatsNewDateLabel" class="bt-changelog-item-date">24/12/2026</span>
       </div>
 
       <div id="whatsNewBody" class="bt-whatsnew-body"></div>
@@ -3720,7 +3743,7 @@
           <div class="bt-setting-block bt-settings-update-card">
             <div class="bt-setting-block-head">
               <div>
-                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v11.5.0</span>
+                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v12.0.0</span>
                 <h4 style="margin-top:0.4rem;">Recargar y Buscar Actualización</h4>
                 <p id="settingsPlatformDesc">Limpia la caché local y recarga el sitio desde aquí.</p>
               </div>
@@ -3798,6 +3821,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=59"></script>
+  <script src="app.js?v=60"></script>
 </body>
 </html>
