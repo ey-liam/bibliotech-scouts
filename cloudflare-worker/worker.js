@@ -1,5 +1,5 @@
 // ============================================================================
-// BiblioTech Scout — Cloudflare Worker v2.3 (Exclusión de dispositivos propios, Telemetría, La Fogata y Streaming PDF)
+// BiblioTech Scout — Cloudflare Worker v2.4 (Exclusión de dispositivos propios, Telemetría, La Fogata y Streaming PDF)
 // - Worker en Cloudflare: bibliotech-telemetry
 // - Binding KV: FORUM_KV -> bibliotech_fogata_kv
 // - Opcional para moderación remota: Variable secreta ADMIN_TOKEN
@@ -7,9 +7,9 @@
 // - Streaming PDF por rangos (HTTP 206) estrictamente limitado a releases oficiales
 // ============================================================================
 
-const WORKER_VERSION = "2.3";
-const OWNER_DEVICE_IDS = new Set(["BT-DWUMYA", "BT-P2FK6W"]);
-const OWNER_IP_HASHES = new Set(["08e022360927", "1fcd354a0d8f", "ffb7bcf3cd1e", "8beadd087d76"]);
+const WORKER_VERSION = "2.4";
+const OWNER_DEVICE_IDS = new Set(["BT-DWUMYA", "BT-P2FK6W", "BT-53QTAT"]);
+const OWNER_IP_HASHES = new Set(["08e022360927", "1fcd354a0d8f", "ffb7bcf3cd1e", "8beadd087d76", "0fa959d042d4"]);
 const GITHUB_RELEASE_PDF_BASE =
   "https://github.com/ey-liam/bibliotech-scouts/releases/download/v1.0/";
 const FORUM_CACHE_KEY = "https://bibliotech-forum-cache.internal/v1/posts.json";

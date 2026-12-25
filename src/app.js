@@ -315,61 +315,60 @@ function loadQuestionBank() {
     loadJsonBank("data/faq_v4.json"),
   ])
     .then(async ([baseData, v3Data, v4Data]) => {
-      const base = (baseData && baseData.questions) || [];
-      const extra = ((v3Data && v3Data.questions) || []).concat((v4Data && v4Data.questions) || []);
+      const rawAll = ((baseData && baseData.questions) || [])
+        .concat((v3Data && v3Data.questions) || [])
+        .concat((v4Data && v4Data.questions) || []);
       const seen = new Set();
-      for (const item of base) {
-        const key = normalizeQuestionKey(item.q || "");
-        if (key) seen.add(key);
-      }
-      const merged = base.slice();
-      for (const item of extra) {
-        const key = normalizeQuestionKey(item.q || "");
-        if (!key || seen.has(key)) continue;
-        seen.add(key);
-        merged.push(item);
-      }
+      const merged = [];
+      const qBankByNorm = {};
+      const qBankByDocId = {};
+      const qBankByRelatedDocId = {};
+      const qBankByTopicId = {};
 
-      STATE.questionBank = merged;
-      STATE.qBankByNorm = {};
-      STATE.qBankByDocId = {};
-      STATE.qBankByRelatedDocId = {};
-      STATE.qBankByTopicId = {};
-
-      // Indexación incremental por bloques para evitar bloqueos del hilo principal
-      const totalQ = STATE.questionBank.length;
-      const SLICE_SIZE = 3500;
-      for (let offset = 0; offset < totalQ; offset += SLICE_SIZE) {
+      // Deduplicación e indexación en una sola pasada por bloques para mantener fluida la UI (iOS/WebKit y móvil)
+      const totalRaw = rawAll.length;
+      const SLICE_SIZE = 1200;
+      for (let offset = 0; offset < totalRaw; offset += SLICE_SIZE) {
         const sliceStart = typeof performance !== "undefined" ? performance.now() : 0;
-        const limit = Math.min(totalQ, offset + SLICE_SIZE);
+        const limit = Math.min(totalRaw, offset + SLICE_SIZE);
         for (let idx = offset; idx < limit; idx++) {
-          const qObj = STATE.questionBank[idx];
+          const qObj = rawAll[idx];
+          if (!qObj) continue;
           const nk = normalizeQuestionKey(qObj.q || "");
-          if (nk) STATE.qBankByNorm[nk] = qObj;
+          if (!nk || seen.has(nk)) continue;
+          seen.add(nk);
+          merged.push(qObj);
+          qBankByNorm[nk] = qObj;
           const did = (qObj.doc_id || "").trim();
           if (did) {
-            if (!STATE.qBankByDocId[did]) STATE.qBankByDocId[did] = [];
-            STATE.qBankByDocId[did].push(qObj);
+            if (!qBankByDocId[did]) qBankByDocId[did] = [];
+            qBankByDocId[did].push(qObj);
           }
           if (Array.isArray(qObj.related_doc_ids) && qObj.related_doc_ids.length) {
             for (const rid of qObj.related_doc_ids) {
               if (!rid || rid === did) continue;
-              if (!STATE.qBankByRelatedDocId[rid]) STATE.qBankByRelatedDocId[rid] = [];
-              if (STATE.qBankByRelatedDocId[rid].length < 40) {
-                STATE.qBankByRelatedDocId[rid].push(qObj);
+              if (!qBankByRelatedDocId[rid]) qBankByRelatedDocId[rid] = [];
+              if (qBankByRelatedDocId[rid].length < 40) {
+                qBankByRelatedDocId[rid].push(qObj);
               }
             }
           }
           const tid = (qObj.topic_id || "").trim();
           if (tid) {
-            if (!STATE.qBankByTopicId[tid]) STATE.qBankByTopicId[tid] = [];
-            STATE.qBankByTopicId[tid].push(qObj);
+            if (!qBankByTopicId[tid]) qBankByTopicId[tid] = [];
+            qBankByTopicId[tid].push(qObj);
           }
         }
-        if (limit < totalQ && typeof performance !== "undefined" && performance.now() - sliceStart > 12) {
+        if (limit < totalRaw && typeof performance !== "undefined" && performance.now() - sliceStart > 10) {
           await new Promise((resolve) => setTimeout(resolve, 0));
         }
       }
+
+      STATE.questionBank = merged;
+      STATE.qBankByNorm = qBankByNorm;
+      STATE.qBankByDocId = qBankByDocId;
+      STATE.qBankByRelatedDocId = qBankByRelatedDocId;
+      STATE.qBankByTopicId = qBankByTopicId;
 
       const badge = document.getElementById("totalQuestionsCount");
       if (badge && STATE.questionBank.length) {
@@ -975,7 +974,7 @@ function btSwitchView(viewName, options = {}) {
         targetEl.scrollIntoView({ behavior: options.instant ? "instant" : "smooth", block: "start" });
       });
     }
-  } else if (options.scrollTop !== false) {
+  } else if (options.scrollTop !== false && (window.scrollY || document.documentElement.scrollTop || 0) > 0) {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 }
@@ -2357,7 +2356,7 @@ function isGenericDocQuestion(question) {
 let bankIndexCache = [];
 let bankIndexCursor = 0;
 let bankIndexWarmupTimer = null;
-const BANK_INDEX_CHUNK_SIZE = 2500;
+const BANK_INDEX_CHUNK_SIZE = 300;
 const corpusVocabulary = new Map();
 let corpusVocabDocsBuilt = false;
 
@@ -2414,18 +2413,24 @@ function ensureCorpusVocabulary() {
 
 function scheduleBankIndexWarmup() {
   if (bankIndexCursor >= STATE.questionBank.length) return;
-  const runChunk = () => {
+  const runChunk = (deadline) => {
     bankIndexWarmupTimer = null;
     if (!STATE.questionBank.length || bankIndexCursor >= STATE.questionBank.length) return;
-    indexBankSlice(bankIndexCursor, bankIndexCursor + BANK_INDEX_CHUNK_SIZE);
+    const t0 = typeof performance !== "undefined" ? performance.now() : 0;
+    do {
+      indexBankSlice(bankIndexCursor, bankIndexCursor + BANK_INDEX_CHUNK_SIZE);
+      const elapsed = typeof performance !== "undefined" ? performance.now() - t0 : 99;
+      const hasIdleTime = deadline && typeof deadline.timeRemaining === "function" ? deadline.timeRemaining() > 6 : elapsed < 10;
+      if (!hasIdleTime) break;
+    } while (bankIndexCursor < STATE.questionBank.length);
     if (bankIndexCursor < STATE.questionBank.length) {
       scheduleBankIndexWarmup();
     }
   };
   if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
-    window.requestIdleCallback(() => runChunk(), { timeout: 600 });
+    window.requestIdleCallback((deadline) => runChunk(deadline), { timeout: 600 });
   } else {
-    bankIndexWarmupTimer = setTimeout(runChunk, 12);
+    bankIndexWarmupTimer = setTimeout(() => runChunk(null), 24);
   }
 }
 
@@ -7641,13 +7646,13 @@ function setupIosExperience() {
   setupGlobalShortcuts();
 }
 
-const APP_WEB_VERSION = "12.1.0";
-const APP_MOBILE_VERSION = "6.1.0";
+const APP_WEB_VERSION = "12.1.1";
+const APP_MOBILE_VERSION = "6.1.1";
 const APP_COOKIE_SCHEMA = "9.7";
 const BT_SEEN_VERSION_KEY = "bt_seen_app_version_v1";
 const BT_COOKIE_SCHEMA_KEY = "bt_cookie_schema_v1";
 const BT_ACK_REMOTE_VER_KEY = "bt_ack_remote_version_v1";
-const WEB_OFFLINE_CACHE = "bibliotech-scout-v74";
+const WEB_OFFLINE_CACHE = "bibliotech-scout-v75";
 const WEB_OFFLINE_META_KEY = "bt_web_offline_meta_v1";
 
 function setupVersionAndUpdateChecker() {
@@ -18906,6 +18911,28 @@ function setupAutofillQrSharing() {
 }
 
 const BT_RELEASE_NOTES = [
+  {
+    id: "12.1.1",
+    version: "Web v12.1.1 / APK v6.1.1",
+    date: "24/12/2026",
+    sections: {
+      added: [
+        "Respuesta oficial completa para participación de menores en eventos y actividades Scouts cubriendo toda la serie JL302–JL306 (JL306 eventos de menores registrados, JL304 ingreso, JL302 menores no asociados, JL305 mayores registrados y JL303 adultos invitados).",
+        "Respuestas individuales exactas para los 4 Ejes Temáticos en Agentes de Cambio (Salud y Bienestar, Habilidades para la Vida, Medio Ambiente y Sustentabilidad, y Paz y Participación Comunitaria), elevando el banco a 21,321 consultas."
+      ],
+      improved: [
+        "Corrección del color y etapa de Manada en la ficha de Paz y Participación Comunitaria (rosa / magenta y Cazadero Baloo) y limpieza de formato en las fichas generales de los 4 Ejes PJOS.",
+        "Actualización de telemetría en Cloudflare Worker v2.4 para depurar el conteo de dispositivos externos y fortalecimiento del compilador Android APK."
+      ],
+      changed: [],
+      removed: []
+    },
+    items: [
+      "Guía oficial completa para «participacion menores» y toda la serie de permisos JL302–JL306.",
+      "Respuestas exactas por separado para los 4 Ejes Temáticos en Agentes de Cambio (colores y etapas PJOS corregidos).",
+      "Banco ampliado a 21,321 preguntas y Worker v2.4 actualizado."
+    ]
+  },
   {
     id: "12.1.0",
     version: "Web v12.1.0 / APK v6.1.0",

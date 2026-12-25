@@ -1,8 +1,8 @@
 {
-  "version": "12.1.0",
-  "mobileVersion": "6.1.0",
-  "cache": "bibliotech-scout-v74",
+  "version": "12.1.1",
+  "mobileVersion": "6.1.1",
+  "cache": "bibliotech-scout-v75",
   "releasedAt": "2026-12-24",
   "schemaCookieVersion": "9.7",
-  "notes": "Versión 12.1.0 / Mobile 6.1.0: Corrección de botones rotos (Ocultar preguntas del lector, cuadrícula, impresión), pestañas propias de ancho completo en Editor de archivos y Skills, lector sin duplicados y modales 100% opacos sin recortes."
+  "notes": "Versión 12.1.1 / Mobile 6.1.1: Respuesta oficial completa para participación de menores y serie JL302–JL306, respuestas individuales corregidas para los 4 Ejes Temáticos en Agentes de Cambio (21,321 consultas) y Worker v2.4."
 }

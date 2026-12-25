@@ -1,10 +1,10 @@
 // ============================================================================
 // BiblioTech Scout — Service Worker PWA (Soporte Offline & Cache Resiliente)
 // Creador: Liam Durán - Provincia TLXH (ey-liam)
-// Versión: 12.1.0
+// Versión: 12.1.1
 // ============================================================================
 
-const CACHE_NAME = "bibliotech-scout-v74";
+const CACHE_NAME = "bibliotech-scout-v75";
 const STATIC_ASSETS = [
   "./",
   "index.html",

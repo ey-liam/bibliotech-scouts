@@ -650,7 +650,7 @@ def run_e2e(test_webkit: bool = False):
             assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
             wn_page.click("#whatsNewAcceptBtn")
             wn_page.locator("#whatsNewModal").wait_for(state="hidden", timeout=3000)
-            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "12.1.0", "No guardó versión vista tras cerrar #whatsNewModal"
+            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "12.1.1", "No guardó versión vista tras cerrar #whatsNewModal"
             wn_ctx.close()
 
             page.click('.desktop-quick-nav [data-bt-go-view="inicio"]')
@@ -1094,6 +1094,16 @@ def run_e2e(test_webkit: bool = False):
             )
             ab_text = mpage.locator("#answerBody").inner_text()
             assert "JL308" in ab_text and "tinta azul" in ab_text.lower(), f"Respuesta Abandono incompleta: {ab_text[:200]}"
+
+            # Probar consulta real de telemetría (22 dic): participacion menores (JL306 + JL302 + JL304)
+            mpage.fill("#askInput", "participacion menores")
+            mpage.click("#askForm button[type='submit']")
+            mpage.wait_for_function(
+                "() => { const el = document.getElementById('answerBody'); return Boolean(el && el.innerText.includes('JL306')); }",
+                timeout=5000,
+            )
+            pm_text = mpage.locator("#answerBody").inner_text()
+            assert "JL306" in pm_text and "JL302" in pm_text and "JL304" in pm_text, f"Respuesta participacion menores incompleta: {pm_text[:220]}"
 
             # Probar Modo oscuro visible en móvil, detección automática y ausencia de desbordamiento con listón diagonal
             mob_clip = mpage.locator(".brand-logo").evaluate("el => getComputedStyle(el).clipPath")
