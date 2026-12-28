@@ -21,9 +21,15 @@ def start_server(port: int = 18775):
 
 
 def dismiss_consent(page):
-    if page.evaluate("localStorage.getItem('bt_welcome_seen_v1') !== '1'"):
-        page.wait_for_selector("#welcomeModal:not(.hidden)", timeout=4000)
-        page.wait_for_timeout(140)
+    try:
+        is_direct = page.evaluate(
+            "() => { const sp = new URLSearchParams(location.search); const h = (location.hash||'').replace(/^#/, '').toLowerCase(); return Boolean(sp.get('q') || sp.get('doc') || sp.get('vista') || sp.get('seccion') || sp.get('autofill') || (h && !['inicio','buscador','seccion-buscador'].includes(h))); }"
+        )
+        if not is_direct and page.evaluate("localStorage.getItem('bt_welcome_seen_v1') !== '1'"):
+            page.wait_for_selector("#welcomeModal:not(.hidden)", timeout=4000)
+            page.wait_for_timeout(140)
+    except Exception:
+        pass
     if page.locator("#welcomeModal:not(.hidden)").count() > 0:
         page.locator("#startWelcomeModalBtn").click(timeout=5000)
         page.locator("#welcomeModal").wait_for(state="hidden", timeout=3000)
@@ -650,7 +656,7 @@ def run_e2e(test_webkit: bool = False):
             assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
             wn_page.click("#whatsNewAcceptBtn")
             wn_page.locator("#whatsNewModal").wait_for(state="hidden", timeout=3000)
-            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "12.1.1", "No guardó versión vista tras cerrar #whatsNewModal"
+            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "12.2.0", "No guardó versión vista tras cerrar #whatsNewModal"
             wn_ctx.close()
 
             page.click('.desktop-quick-nav [data-bt-go-view="inicio"]')
@@ -1104,6 +1110,43 @@ def run_e2e(test_webkit: bool = False):
             )
             pm_text = mpage.locator("#answerBody").inner_text()
             assert "JL306" in pm_text and "JL302" in pm_text and "JL304" in pm_text, f"Respuesta participacion menores incompleta: {pm_text[:220]}"
+
+            # Verificar pestaña oficial Foros y Red + Estudio de Compartir WhatsApp/Instagram + deep-link sin modal bloqueante
+            mpage.goto("http://127.0.0.1:18775/?vista=guia&tab=foros", wait_until="load")
+            mpage.wait_for_selector("#foros:not(.bt-view-hidden):not(.bt-subpanel-hidden)", timeout=5000)
+            assert "NO se les dice «foristas»" in mpage.locator("#foros").inner_text(), "Falta aclaración oficial de no decir foristas"
+            mpage.locator("#btForosSubTabs [data-foros-tab='evaluacion']").click()
+            assert "95 pts" in mpage.locator("#foros [data-foros-pane='evaluacion']").inner_text(), "Faltan criterios de evaluación en Foros"
+            mpage.locator("#btForosShareBtn").click()
+            mpage.wait_for_selector("#btShareStudioModal:not(.hidden)", timeout=4000)
+            assert mpage.locator("#btSharePreviewCanvas").evaluate("el => el.width === 1080 && el.height === 1920"), "Canvas 9:16 no tiene dimensión esperada"
+            mpage.locator("#btShareFormatTabs [data-share-format='square']").click()
+            assert mpage.locator("#btSharePreviewCanvas").evaluate("el => el.width === 1080 && el.height === 1080"), "Canvas 1:1 no cambió dimensión"
+            mpage.locator("#closeShareStudioBtn").click()
+            mpage.locator("#btShareStudioModal").wait_for(state="hidden", timeout=3000)
+
+            # Deep link frío (?q=...) en contexto nuevo NO debe mostrar modal bloqueante de bienvenida
+            dl_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+            dl_ctx.route("**/formsubmit.co/**", trap_telemetry)
+            dl_ctx.route("**/workers.dev/**", trap_telemetry)
+            dl_page = dl_ctx.new_page()
+            dl_page.goto("http://127.0.0.1:18775/?q=se+les+dice+foristas", wait_until="load")
+            dl_page.wait_for_selector("#answerContainer:not(.hidden)", timeout=8000)
+            assert dl_page.locator("#welcomeModal:not(.hidden)").count() == 0, "El modal de bienvenida bloqueó un enlace directo ?q="
+            dl_page.wait_for_function(
+                "() => { const el = document.getElementById('answerBody'); return Boolean(el && !el.innerText.includes('Consultando') && el.innerText.includes('Representantes Juveniles')); }",
+                timeout=12000,
+            )
+            dl_ans = dl_page.locator("#answerBody").inner_text()
+            assert "Representantes Juveniles" in dl_ans and "CPRC" in dl_ans, f"Respuesta Foros incompleta: {dl_ans[:220]}"
+            seo_res = dl_page.goto("http://127.0.0.1:18775/guias/foros-provinciales-coordinadores/", wait_until="load")
+            assert seo_res and seo_res.status == 200, "Página SEO de Foros no respondió 200"
+            assert "FAQPage" in dl_page.content(), "Falta JSON-LD FAQPage en guía SEO"
+            dl_ctx.close()
+
+            # Regresar a móvil principal para probar Modo oscuro y listón diagonal
+            mpage.goto("http://127.0.0.1:18775/", wait_until="load")
+            dismiss_consent(mpage)
 
             # Probar Modo oscuro visible en móvil, detección automática y ausencia de desbordamiento con listón diagonal
             mob_clip = mpage.locator(".brand-logo").evaluate("el => getComputedStyle(el).clipPath")

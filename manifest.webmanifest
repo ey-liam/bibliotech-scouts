@@ -2,7 +2,7 @@
   "name": "BiblioTech Scout: By Liam",
   "short_name": "BiblioTech Scout",
   "id": "./",
-  "description": "Biblioteca digital y buscador documental scout con 882 documentos oficiales ASMAC y WOSM (220 FAES, 82 FES) y 14,816 preguntas con fuentes.",
+  "description": "Biblioteca digital y buscador documental scout con 883 documentos oficiales ASMAC y WOSM (220 FAES, 82 FES), editor de formatos PDF, guías de Foros Provinciales y 21,329 preguntas con fuentes.",
   "lang": "es-MX",
   "start_url": "./",
   "scope": "./",

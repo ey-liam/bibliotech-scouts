@@ -776,6 +776,8 @@ const BT_SECTION_VIEW_MAP = {
   explorar: { view: "biblioteca", libMode: "catalog" },
   "guia-inicio": { view: "guia", guideTab: "temas" },
   secciones: { view: "guia", guideTab: "secciones" },
+  foros: { view: "guia", guideTab: "foros" },
+  "red-jovenes": { view: "guia", guideTab: "foros" },
   servicios: { view: "guia", guideTab: "servicios" },
   cambios: { view: "guia", guideTab: "cambios" },
   "ejes-pjos": { view: "ejes" },
@@ -857,7 +859,7 @@ function btSyncNavigationMenus() {
 
 function btSetGuideTab(tab = "secciones") {
   const normalized = tab === "guia-inicio" ? "temas" : (!tab ? "secciones" : tab);
-  const safeTab = ["secciones", "temas", "servicios", "cambios", "all"].includes(normalized) ? normalized : "secciones";
+  const safeTab = ["secciones", "foros", "temas", "servicios", "cambios", "all"].includes(normalized) ? normalized : "secciones";
   STATE.activeGuideTab = safeTab;
   let activePill = null;
   document.querySelectorAll("#btGuideSubnav [data-guide-tab]").forEach((btn) => {
@@ -1084,13 +1086,19 @@ function setupWorkspaceViews() {
   try {
     const params = new URLSearchParams(window.location.search);
     const vParam = (params.get("vista") || "").toLowerCase();
+    const tabParam = (params.get("tab") || "").toLowerCase();
     const skillParam = (params.get("skill") || "").toLowerCase();
     const hashId = (window.location.hash || "").replace(/^#/, "");
     if (hashId && BT_SECTION_VIEW_MAP[hashId]) {
       btNavigateToSection(hashId, { instant: true });
       initialApplied = true;
     } else if (vParam && ["inicio", "biblioteca", "ejes", "skills", "guia", "agentes", "fogata", "foro", "comunidad", "formatos", "descarga", "app", "acerca"].includes(vParam)) {
-      btSwitchView(vParam, { instant: true, updateUrl: false, skillsTab: skillParam || undefined });
+      btSwitchView(vParam, {
+        instant: true,
+        updateUrl: false,
+        guideTab: vParam === "guia" && tabParam ? tabParam : undefined,
+        skillsTab: skillParam || undefined
+      });
       initialApplied = true;
     }
   } catch (_) {}
@@ -7646,13 +7654,13 @@ function setupIosExperience() {
   setupGlobalShortcuts();
 }
 
-const APP_WEB_VERSION = "12.1.1";
-const APP_MOBILE_VERSION = "6.1.1";
+const APP_WEB_VERSION = "12.2.0";
+const APP_MOBILE_VERSION = "6.2.0";
 const APP_COOKIE_SCHEMA = "9.7";
 const BT_SEEN_VERSION_KEY = "bt_seen_app_version_v1";
 const BT_COOKIE_SCHEMA_KEY = "bt_cookie_schema_v1";
 const BT_ACK_REMOTE_VER_KEY = "bt_ack_remote_version_v1";
-const WEB_OFFLINE_CACHE = "bibliotech-scout-v75";
+const WEB_OFFLINE_CACHE = "bibliotech-scout-v76";
 const WEB_OFFLINE_META_KEY = "bt_web_offline_meta_v1";
 
 function setupVersionAndUpdateChecker() {
@@ -8106,7 +8114,17 @@ function setupWelcomeModal() {
     alreadySeen = localStorage.getItem(BT_WELCOME_SEEN_KEY) === "1";
   } catch (_) {}
 
-  if (!alreadySeen) {
+  const hasDirectDeepLink = (() => {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get("q") || sp.get("doc") || sp.get("vista") || sp.get("seccion") || sp.get("autofill")) return true;
+      const hashClean = (window.location.hash || "").replace(/^#/, "").trim().toLowerCase();
+      if (hashClean && !["inicio", "buscador", "seccion-buscador"].includes(hashClean)) return true;
+    } catch (_) {}
+    return false;
+  })();
+
+  if (!alreadySeen && !hasDirectDeepLink) {
     openWelcome(1);
   }
 
@@ -8265,11 +8283,13 @@ function setupWhatsNewModal() {
     if (e.key === "Escape" && !modal.classList.contains("hidden")) dismissWhatsNew();
   });
 
-  // Mostrar automáticamente solo cuando alguien ya vio la bienvenida y actualizó a una versión nueva
+  // Mostrar automáticamente solo cuando alguien ya vio la bienvenida, actualizó a una versión nueva y no viene por enlace directo
   try {
+    const sp = new URLSearchParams(window.location.search);
+    const isDirectLink = Boolean(sp.get("q") || sp.get("doc") || sp.get("vista") || sp.get("seccion") || sp.get("autofill"));
     const welcomeSeen = localStorage.getItem(BT_WELCOME_SEEN_KEY) === "1";
     const lastVersion = localStorage.getItem(BT_LAST_SEEN_VERSION_KEY);
-    if (welcomeSeen && lastVersion !== APP_WEB_VERSION) {
+    if (welcomeSeen && lastVersion !== APP_WEB_VERSION && !isDirectLink) {
       setTimeout(() => {
         const welcomeEl = document.getElementById("welcomeModal");
         if (welcomeEl && !welcomeEl.classList.contains("hidden")) return;
@@ -14916,13 +14936,28 @@ function setupAnswerQuickActions() {
   if (closeAnsBtn) closeAnsBtn.addEventListener("click", () => BtSpeechReader.stop());
   if (newSearchBtn) newSearchBtn.addEventListener("click", () => BtSpeechReader.stop());
 
+  setupShareStudioAndForos();
+
   if (shareAnsBtn) {
     shareAnsBtn.addEventListener("click", () => {
       const q = (STATE.currentAnswerSnapshot && STATE.currentAnswerSnapshot.query) || document.getElementById("answerQuestionTitle")?.textContent || "";
       if (!q.trim()) return;
+      const bodyRaw = (document.getElementById("answerBody")?.innerText || "").replace(/\s+/g, " ").trim();
+      const excerpt = bodyRaw.length > 290 ? `${bodyRaw.slice(0, 287).trim()}...` : bodyRaw;
       const url = buildShareDeepLink({ q: q.trim() });
-      copyOrShareDeepLink(url, `BiblioTech Scout — ${q.trim()}`, "Enlace de respuesta copiado para compartir.");
-      enqueueAnonTelemetry({ t: "ui_accion", label: "share_answer_link" }, false);
+      if (typeof window.__btOpenShareStudio === "function") {
+        window.__btOpenShareStudio({
+          kicker: "RESPUESTA OFICIAL ASMAC",
+          accent: "#6d28d9",
+          title: q.trim(),
+          lines: excerpt ? [excerpt] : ["Consulta verificada con cita oficial en BiblioTech Scout."],
+          url,
+          whatsappText: `Mira esta respuesta oficial Scout en BiblioTech Scout:\n\n*${q.trim()}*\n${excerpt ? `${excerpt.slice(0, 170)}...\n` : ""}\nAbrir respuesta directa: ${url}`
+        });
+      } else {
+        copyOrShareDeepLink(url, `BiblioTech Scout — ${q.trim()}`, "Enlace de respuesta copiado para compartir.");
+      }
+      enqueueAnonTelemetry({ t: "ui_accion", label: "share_answer_studio" }, false);
     });
   }
 
@@ -14942,15 +14977,534 @@ function setupAnswerQuickActions() {
     shareDocBtn.addEventListener("click", () => {
       const docId = STATE.currentOpenDocId;
       if (!docId) return;
+      const docObj = STATE.docsById[docId] || {};
       const curPage = STATE.activePdfViewer && STATE.activePdfViewer.page > 1 ? STATE.activePdfViewer.page : null;
       const url = buildShareDeepLink(curPage ? { doc: docId, page: curPage } : { doc: docId });
-      const title = STATE.docsById[docId]?.title || "Documento Oficial Scout";
-      copyOrShareDeepLink(
+      const title = docObj.title || "Documento Oficial Scout";
+      const metaBits = [docObj.code, docObj.subcategory || docObj.category, curPage ? `Página ${curPage}` : ""].filter(Boolean);
+      const summary = String(docObj.summary || "").trim();
+      if (typeof window.__btOpenShareStudio === "function") {
+        window.__btOpenShareStudio({
+          kicker: "DOCUMENTO OFICIAL ASMAC",
+          accent: "#0284c7",
+          title,
+          lines: [
+            metaBits.length ? metaBits.join(" · ") : "Acervo oficial ASMAC y WOSM",
+            summary ? (summary.length > 220 ? `${summary.slice(0, 217).trim()}...` : summary) : "Abre y consulta este documento gratis y sin anuncios en BiblioTech Scout."
+          ],
+          url,
+          whatsappText: `Te comparto este documento oficial Scout en BiblioTech Scout:\n\n*${title}*${curPage ? ` (Pág. ${curPage})` : ""}\nAbrir documento: ${url}`
+        });
+      } else {
+        copyOrShareDeepLink(
+          url,
+          title,
+          curPage ? `Enlace directo copiado (Pág. ${curPage}).` : "Enlace directo al documento copiado."
+        );
+      }
+      enqueueAnonTelemetry({ t: "ui_accion", label: "share_doc_studio" }, false);
+    });
+  }
+}
+
+function setupShareStudioAndForos() {
+  // 1. Sub-pestañas y botones de documentos oficiales en Guía -> Foros y Red
+  const forosTabs = document.getElementById("btForosSubTabs");
+  if (forosTabs && !forosTabs.dataset.btBound) {
+    forosTabs.dataset.btBound = "1";
+    forosTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-foros-tab]");
+      if (!btn) return;
+      const target = btn.getAttribute("data-foros-tab") || "roles";
+      forosTabs.querySelectorAll("[data-foros-tab]").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      document.querySelectorAll("#foros [data-foros-pane]").forEach((pane) => {
+        pane.classList.toggle("hidden", pane.getAttribute("data-foros-pane") !== target);
+      });
+    });
+  }
+
+  document.querySelectorAll("#foros [data-open-doc]").forEach((btn) => {
+    if (btn.dataset.btBound) return;
+    btn.dataset.btBound = "1";
+    btn.addEventListener("click", () => {
+      const docId = btn.getAttribute("data-open-doc");
+      const doc = docId && STATE.docsById ? STATE.docsById[docId] : null;
+      if (doc && typeof openDocModal === "function") {
+        openDocModal(doc);
+      } else if (docId) {
+        btSwitchView("biblioteca", { instant: true });
+      }
+    });
+  });
+
+  // 2. Estudio Estético de Compartir (Canvas HD 1080x1920 Historia IG y 1080x1080 Post/DM)
+  const modal = document.getElementById("btShareStudioModal");
+  const closeBtn = document.getElementById("closeShareStudioBtn");
+  const canvas = document.getElementById("btSharePreviewCanvas");
+  const summaryEl = document.getElementById("btSharePreviewSummary");
+  const formatTabs = document.getElementById("btShareFormatTabs");
+  const themeTabs = document.getElementById("btShareThemeTabs");
+  const waBtn = document.getElementById("btShareWhatsappBtn");
+  const igBtn = document.getElementById("btShareInstagramBtn");
+  const dlBtn = document.getElementById("btShareDownloadBtn");
+  const copyBtn = document.getElementById("btShareCopyLinkBtn");
+  if (!modal || !canvas || modal.dataset.btBound) return;
+  modal.dataset.btBound = "1";
+
+  let activePayload = null;
+  let activeFormat = "story"; // "story" (1080x1920) | "square" (1080x1080)
+  let activeTheme = document.documentElement.getAttribute("data-camp-mode") === "true" ? "dark" : "dark";
+  const imgCache = {};
+
+  const loadAssetImage = (src) => {
+    if (imgCache[src]) return imgCache[src];
+    imgCache[src] = new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+    return imgCache[src];
+  };
+
+  const drawRoundRect = (ctx, x, y, w, h, r) => {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  };
+
+  const wrapCanvasLines = (ctx, text, maxW, maxLines) => {
+    const words = String(text || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+    const lines = [];
+    let current = "";
+    for (const w of words) {
+      const test = current ? `${current} ${w}` : w;
+      if (ctx.measureText(test).width <= maxW) {
+        current = test;
+      } else {
+        if (current) lines.push(current);
+        current = w;
+        if (lines.length >= maxLines) break;
+      }
+    }
+    if (current && lines.length < maxLines) lines.push(current);
+    if (lines.length === maxLines && words.length > lines.join(" ").split(" ").length) {
+      lines[maxLines - 1] = `${lines[maxLines - 1].replace(/[.,;:!?]+$/, "").slice(0, -3)}...`;
+    }
+    return lines;
+  };
+
+  const renderShareCanvas = async () => {
+    if (!activePayload) return;
+    const isStory = activeFormat === "story";
+    const isDark = activeTheme === "dark";
+    const W = 1080;
+    const H = isStory ? 1920 : 1080;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const accent = activePayload.accent || "#6d28d9";
+    const [logoImg, qrImg] = await Promise.all([
+      loadAssetImage("img/logo-flor.png"),
+      loadAssetImage("img/qr-bibliotech.png")
+    ]);
+
+    // Fondo editorial Scout Atelier
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    if (isDark) {
+      bgGrad.addColorStop(0, "#090d1a");
+      bgGrad.addColorStop(0.52, "#131934");
+      bgGrad.addColorStop(1, "#0b1122");
+    } else {
+      bgGrad.addColorStop(0, "#fbfaf7");
+      bgGrad.addColorStop(0.52, "#f3f0ff");
+      bgGrad.addColorStop(1, "#e0f2fe");
+    }
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Orbes radiales suaves
+    const orb1 = ctx.createRadialGradient(W * 0.16, H * 0.14, 20, W * 0.16, H * 0.14, 460);
+    orb1.addColorStop(0, isDark ? "rgba(124, 58, 237, 0.34)" : "rgba(124, 58, 237, 0.16)");
+    orb1.addColorStop(1, "rgba(124, 58, 237, 0)");
+    ctx.fillStyle = orb1;
+    ctx.fillRect(0, 0, W, H);
+
+    const orb2 = ctx.createRadialGradient(W * 0.86, H * 0.84, 20, W * 0.86, H * 0.84, 480);
+    orb2.addColorStop(0, isDark ? "rgba(14, 165, 233, 0.28)" : "rgba(14, 165, 233, 0.15)");
+    orb2.addColorStop(1, "rgba(14, 165, 233, 0)");
+    ctx.fillStyle = orb2;
+    ctx.fillRect(0, 0, W, H);
+
+    // Retícula sutil
+    ctx.strokeStyle = isDark ? "rgba(255,255,255,0.04)" : "rgba(15,23,42,0.04)";
+    ctx.lineWidth = 1;
+    for (let gx = 48; gx < W; gx += 54) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+    }
+    for (let gy = 48; gy < H; gy += 54) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+
+    // Margen seguro para Instagram Stories (evita tapar cabecera/barra inferior)
+    const padX = 76;
+    const topSafe = isStory ? 210 : 68;
+    const bottomSafe = isStory ? 200 : 68;
+
+    // Listón diagonal BiblioTech Scout
+    ctx.save();
+    const ribX = padX;
+    const ribY = topSafe;
+    const ribW = 408;
+    const ribH = 78;
+    ctx.beginPath();
+    ctx.moveTo(ribX + 16, ribY);
+    ctx.lineTo(ribX + ribW, ribY);
+    ctx.lineTo(ribX + ribW - 22, ribY + ribH);
+    ctx.lineTo(ribX + 16, ribY + ribH);
+    ctx.arcTo(ribX, ribY + ribH, ribX, ribY, 16);
+    ctx.arcTo(ribX, ribY, ribX + 16, ribY, 16);
+    ctx.closePath();
+    const ribGrad = ctx.createLinearGradient(ribX, ribY, ribX + ribW, ribY + ribH);
+    ribGrad.addColorStop(0, "#6d28d9");
+    ribGrad.addColorStop(0.56, "#4f46e5");
+    ribGrad.addColorStop(1, "#0284c7");
+    ctx.fillStyle = ribGrad;
+    ctx.fill();
+    if (logoImg) {
+      drawRoundRect(ctx, ribX + 14, ribY + 13, 52, 52, 12);
+      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      ctx.fill();
+      ctx.drawImage(logoImg, ribX + 19, ribY + 18, 42, 42);
+    }
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 34px Outfit, 'Segoe UI', sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.fillText("BiblioTech", ribX + 80, ribY + 40);
+    drawRoundRect(ctx, ribX + 266, ribY + 21, 96, 36, 8);
+    ctx.fillStyle = "#facc15";
+    ctx.fill();
+    ctx.fillStyle = "#101828";
+    ctx.font = "900 19px 'Plus Jakarta Sans', 'Segoe UI', sans-serif";
+    ctx.fillText("SCOUT", ribX + 281, ribY + 40);
+    ctx.restore();
+
+    // Tarjeta principal de contenido
+    const cardX = padX;
+    const cardY = ribY + ribH + (isStory ? 56 : 36);
+    const cardW = W - padX * 2;
+    const footerH = isStory ? 236 : 186;
+    const cardH = H - bottomSafe - footerH - cardY - (isStory ? 44 : 28);
+
+    ctx.save();
+    drawRoundRect(ctx, cardX, cardY, cardW, cardH, 34);
+    ctx.fillStyle = isDark ? "rgba(18, 24, 42, 0.92)" : "rgba(255, 255, 255, 0.96)";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = isDark ? "rgba(148, 163, 184, 0.24)" : "rgba(91, 33, 182, 0.16)";
+    ctx.stroke();
+
+    // Franja superior de color
+    drawRoundRect(ctx, cardX, cardY, cardW, 12, 6);
+    ctx.fillStyle = accent;
+    ctx.fill();
+    ctx.restore();
+
+    // Contenido interno de la tarjeta
+    const innerX = cardX + 54;
+    const innerW = cardW - 108;
+    let cursorY = cardY + 62;
+
+    // Kicker pill
+    const kickerText = String(activePayload.kicker || "BIBLIOTECH SCOUT").toUpperCase();
+    ctx.font = "800 22px 'Plus Jakarta Sans', 'Segoe UI', sans-serif";
+    const kickerW = Math.min(innerW, ctx.measureText(kickerText).width + 44);
+    drawRoundRect(ctx, innerX, cursorY, kickerW, 46, 23);
+    ctx.fillStyle = isDark ? "rgba(124, 58, 237, 0.26)" : "rgba(91, 33, 182, 0.1)";
+    ctx.fill();
+    ctx.fillStyle = isDark ? "#c4b5fd" : "#5b21b6";
+    ctx.textBaseline = "middle";
+    ctx.fillText(kickerText, innerX + 22, cursorY + 24);
+    cursorY += 86;
+
+    // Título principal
+    ctx.fillStyle = isDark ? "#ffffff" : "#101828";
+    const titleSize = isStory ? 54 : 42;
+    ctx.font = `800 ${titleSize}px Outfit, 'Segoe UI', sans-serif`;
+    ctx.textBaseline = "top";
+    const titleLines = wrapCanvasLines(ctx, activePayload.title || "BiblioTech Scout", innerW, isStory ? 4 : 3);
+    for (const line of titleLines) {
+      ctx.fillText(line, innerX, cursorY);
+      cursorY += titleSize * 1.18;
+    }
+    cursorY += 22;
+
+    // Línea divisora sutil
+    ctx.fillStyle = isDark ? "rgba(148,163,184,0.22)" : "rgba(15,23,42,0.1)";
+    ctx.fillRect(innerX, cursorY, innerW, 2);
+    cursorY += 32;
+
+    // Párrafos o puntos clave
+    const bodySize = isStory ? 31 : 25;
+    ctx.font = `500 ${bodySize}px 'Plus Jakarta Sans', 'Segoe UI', sans-serif`;
+    ctx.fillStyle = isDark ? "#cbd5e1" : "#344054";
+    const maxCardBottom = cardY + cardH - 42;
+    const bodyItems = Array.isArray(activePayload.lines) ? activePayload.lines : [];
+    for (const block of bodyItems) {
+      if (cursorY > maxCardBottom - bodySize) break;
+      const wrapped = wrapCanvasLines(ctx, block, innerW, isStory ? 9 : 5);
+      for (const l of wrapped) {
+        if (cursorY > maxCardBottom - bodySize) break;
+        ctx.fillText(l, innerX, cursorY);
+        cursorY += bodySize * 1.44;
+      }
+      cursorY += 18;
+    }
+
+    // Pie con QR real y URL corta
+    const footY = H - bottomSafe - footerH;
+    drawRoundRect(ctx, padX, footY, cardW, footerH, 28);
+    ctx.fillStyle = isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(255, 255, 255, 0.9)";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = isDark ? "rgba(255, 255, 255, 0.14)" : "rgba(15, 23, 42, 0.1)";
+    ctx.stroke();
+
+    const qrSize = isStory ? 168 : 132;
+    const qrBoxX = padX + 30;
+    const qrBoxY = footY + Math.round((footerH - (qrSize + 20)) / 2);
+    drawRoundRect(ctx, qrBoxX, qrBoxY, qrSize + 20, qrSize + 20, 18);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    if (qrImg) {
+      ctx.drawImage(qrImg, qrBoxX + 10, qrBoxY + 10, qrSize, qrSize);
+    }
+
+    const txtX = qrBoxX + qrSize + 48;
+    const txtY = footY + (isStory ? 54 : 38);
+    ctx.fillStyle = isDark ? "#ffffff" : "#101828";
+    ctx.font = `800 ${isStory ? 31 : 26}px Outfit, 'Segoe UI', sans-serif`;
+    ctx.textBaseline = "top";
+    ctx.fillText("Consúltalo gratis en BiblioTech Scout", txtX, txtY);
+    ctx.fillStyle = isDark ? "#94a3b8" : "#475467";
+    ctx.font = `600 ${isStory ? 21 : 19}px 'Plus Jakarta Sans', 'Segoe UI', sans-serif`;
+    ctx.fillText("883 docs ASMAC · 21,329 respuestas · Gratis", txtX, txtY + (isStory ? 44 : 36));
+    ctx.fillStyle = isDark ? "#38bdf8" : "#5b21b6";
+    ctx.font = `700 ${isStory ? 22 : 19}px 'Plus Jakarta Sans', 'Segoe UI', sans-serif`;
+    ctx.fillText("ey-liam.github.io/bibliotech-scouts", txtX, txtY + (isStory ? 88 : 72));
+  };
+
+  const closeShareStudio = () => {
+    modal.classList.add("hidden");
+    releaseDialogFocusTrap(modal);
+  };
+
+  const openShareStudio = (payload) => {
+    if (!payload) return;
+    activePayload = payload;
+    if (summaryEl) {
+      summaryEl.textContent = `${payload.title} — ${payload.url}`;
+    }
+    modal.classList.remove("hidden");
+    activateDialogFocusTrap(modal, "#btShareWhatsappBtn");
+    renderShareCanvas();
+  };
+
+  window.__btOpenShareStudio = openShareStudio;
+
+  const getCanvasBlob = () =>
+    new Promise((resolve) => {
+      try {
+        canvas.toBlob((blob) => resolve(blob), "image/png");
+      } catch (_) {
+        resolve(null);
+      }
+    });
+
+  const downloadSharePng = async () => {
+    const blob = await getCanvasBlob();
+    if (!blob) return false;
+    const objUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = objUrl;
+    a.download = `bibliotech-scout-${activeFormat === "story" ? "historia-ig" : "post-dm"}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(objUrl), 1500);
+    return true;
+  };
+
+  if (closeBtn) closeBtn.addEventListener("click", closeShareStudio);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeShareStudio();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.classList.contains("hidden")) closeShareStudio();
+  });
+
+  if (formatTabs) {
+    formatTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-share-format]");
+      if (!btn) return;
+      activeFormat = btn.getAttribute("data-share-format") || "story";
+      formatTabs.querySelectorAll("[data-share-format]").forEach((b) => {
+        const act = b === btn;
+        b.classList.toggle("is-active", act);
+        b.setAttribute("aria-selected", String(act));
+      });
+      renderShareCanvas();
+    });
+  }
+
+  if (themeTabs) {
+    themeTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-share-theme]");
+      if (!btn) return;
+      activeTheme = btn.getAttribute("data-share-theme") || "dark";
+      themeTabs.querySelectorAll("[data-share-theme]").forEach((b) => {
+        const act = b === btn;
+        b.classList.toggle("is-active", act);
+        b.setAttribute("aria-selected", String(act));
+      });
+      renderShareCanvas();
+    });
+  }
+
+  if (waBtn) {
+    waBtn.addEventListener("click", () => {
+      if (!activePayload) return;
+      const text = activePayload.whatsappText || `${activePayload.title}\n${activePayload.url}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      enqueueAnonTelemetry({ t: "ui_accion", label: "share_whatsapp" }, false);
+    });
+  }
+
+  if (igBtn) {
+    igBtn.addEventListener("click", async () => {
+      if (!activePayload) return;
+      const blob = await getCanvasBlob();
+      const fileName = `bibliotech-scout-${activeFormat === "story" ? "historia-ig" : "post-dm"}.png`;
+      const shareText = `${activePayload.title} — ${activePayload.url}`;
+      if (blob && typeof File === "function" && typeof navigator.share === "function") {
+        try {
+          const file = new File([blob], fileName, { type: "image/png" });
+          if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: activePayload.title,
+              text: shareText,
+              url: activePayload.url,
+              files: [file]
+            });
+            enqueueAnonTelemetry({ t: "ui_accion", label: "share_instagram_native" }, false);
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      await downloadSharePng();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareText);
+        }
+      } catch (_) {}
+      showWebToast("Tarjeta PNG descargada y enlace copiado: súbela a tu Historia o pégala en Instagram DM.");
+      enqueueAnonTelemetry({ t: "ui_accion", label: "share_instagram_download" }, false);
+    });
+  }
+
+  if (dlBtn) {
+    dlBtn.addEventListener("click", async () => {
+      const ok = await downloadSharePng();
+      if (ok) showWebToast("Tarjeta PNG HD guardada en tu dispositivo.");
+      enqueueAnonTelemetry({ t: "ui_accion", label: "share_download_png" }, false);
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      if (!activePayload) return;
+      copyOrShareDeepLink(activePayload.url, activePayload.title, "Enlace directo copiado.");
+      enqueueAnonTelemetry({ t: "ui_accion", label: "share_copy_link" }, false);
+    });
+  }
+
+  // 3. Botones de compartir en Skills (Claves, Mochila) y Guía (Foros y Red)
+  const cipherShareBtn = document.getElementById("btCipherShareBtn");
+  if (cipherShareBtn) {
+    cipherShareBtn.addEventListener("click", () => {
+      const rawText = (document.getElementById("btCipherTextInput")?.value || "SIEMPRE LISTOS").trim();
+      const activeKindBtn = document.querySelector("#btCipherTypePills .bt-skill-pill.is-active");
+      const kindLabel = activeKindBtn ? activeKindBtn.textContent.trim() : "Clave Scout";
+      const outText = (document.getElementById("btCipherOutputArea")?.innerText || "").replace(/\s+/g, " ").trim();
+      const url = `${buildShareDeepLink({ vista: "skills" })}#claves`;
+      openShareStudio({
+        kicker: `SKILLS SCOUT · CLAVE ${kindLabel.toUpperCase()}`,
+        accent: "#ea580c",
+        title: `¿Puedes descifrar este mensaje en ${kindLabel}?`,
+        lines: [
+          outText ? `Mensaje cifrado: ${outText.slice(0, 150)}` : `Frase practicada: ${rawText}`,
+          "Descífralo o crea el tuyo con 20 claves interactivas en BiblioTech Scout."
+        ],
         url,
-        title,
-        curPage ? `Enlace directo copiado (Pág. ${curPage}).` : "Enlace directo al documento copiado."
-      );
-      enqueueAnonTelemetry({ t: "ui_accion", label: "share_doc_link" }, false);
+        whatsappText: `Reto Scout en clave *${kindLabel}*:\n${outText ? outText.slice(0, 140) : rawText}\n\nDescífralo gratis en BiblioTech Scout: ${url}`
+      });
+    });
+  }
+
+  const packShareBtn = document.getElementById("btPackShareBtn");
+  if (packShareBtn) {
+    packShareBtn.addEventListener("click", () => {
+      const modeLabel = document.querySelector("#btPackTypePills .bt-skill-pill.is-active")?.textContent?.trim() || "Campamento";
+      const climateLabel = document.querySelector("#btPackClimatePills .bt-skill-pill.is-active")?.textContent?.trim() || "Templado";
+      const countText = document.getElementById("btPackCountBadge")?.textContent?.trim() || "0 / 0";
+      const loadText = document.getElementById("btPackLoadStatus")?.textContent?.trim() || "Peso calculado";
+      const url = `${buildShareDeepLink({ vista: "skills" })}#mochila`;
+      openShareStudio({
+        kicker: "TU MOCHILA SCOUT · CHECKLIST",
+        accent: "#16a34a",
+        title: `Mochila lista: ${modeLabel} (${climateLabel})`,
+        lines: [
+          `Progreso empacado: ${countText} artículos marcados.`,
+          loadText,
+          "Arma tu mochila por zonas de peso y clima sin señal en BiblioTech Scout."
+        ],
+        url,
+        whatsappText: `Checklist de mochila Scout (*${modeLabel} · ${climateLabel}*): ${countText} — ${loadText}.\nArma la tuya en BiblioTech Scout: ${url}`
+      });
+    });
+  }
+
+  const forosShareBtn = document.getElementById("btForosShareBtn");
+  if (forosShareBtn) {
+    forosShareBtn.addEventListener("click", () => {
+      const url = buildShareDeepLink({ vista: "guia", tab: "foros" });
+      openShareStudio({
+        kicker: "FOROS PROVINCIALES ASMAC · 2026",
+        accent: "#db2777",
+        title: "Guía para Representantes Juveniles y Coordinadores (NO «foristas»)",
+        lines: [
+          "Tropa: Representantes Juveniles (10 a <14). Comunidad (CPRC): máx. 15 años 11 meses. Clan (CPRJ): 18 a 19 años 11 meses.",
+          "Asesor elegido por el Comité en <=15 días (>=3 de 4 votos). Evaluaciones cada 4 meses (Comité mín. 95/190 · Asesor mín. 94/140).",
+          "Normativa oficial basada en JSN 25.137, Taller Foros 2026 y Guías de Redes."
+        ],
+        url,
+        whatsappText: `¿Te vas a postular o vas al Foro Provincial? Aquí está la guía oficial ASMAC (requisitos, votación, elección de asesor, evaluaciones cada 4 meses y por qué NO se dice "foristas"): ${url}`
+      });
     });
   }
 }
@@ -17716,6 +18270,26 @@ function setupScoutSkillsHub() {
     activeZoomKnotId = "";
   };
 
+  const knotZoomShareBtn = document.getElementById("btKnotZoomShareBtn");
+  if (knotZoomShareBtn) {
+    knotZoomShareBtn.addEventListener("click", () => {
+      const k = getKnotById(activeZoomKnotId);
+      if (!k || typeof window.__btOpenShareStudio !== "function") return;
+      const url = `${buildShareDeepLink({ vista: "skills" })}#nudos`;
+      window.__btOpenShareStudio({
+        kicker: `CABUYERÍA SCOUT · ${String(k.catLabel || "NUDO").toUpperCase()}`,
+        accent: "#0284c7",
+        title: k.name,
+        lines: [
+          `Uso principal: ${k.use}`,
+          ...((k.steps || []).slice(0, 3).map((s, idx) => `${idx + 1}. ${s.tip}`))
+        ],
+        url,
+        whatsappText: `Guía paso a paso del nudo *${k.name}* (${k.use}) en BiblioTech Scout:\n${url}`
+      });
+    });
+  }
+
   const setKnotStep = (id, idx) => {
     const k = getKnotById(id);
     if (!k) return;
@@ -18911,6 +19485,29 @@ function setupAutofillQrSharing() {
 }
 
 const BT_RELEASE_NOTES = [
+  {
+    id: "12.2.0",
+    version: "Web v12.2.0 / APK v6.2.0",
+    date: "28/12/2026",
+    sections: {
+      added: [
+        "Nueva pestaña oficial «Foros y Red» dentro de Guía con toda la normativa ASMAC de Foros Provinciales: por qué NO se les dice «foristas», requisitos y votaciones para Representantes Juveniles de Tropa y Coordinadores Entrantes y Salientes (CPRC y CPRJ), organización paso a paso, elección del Asesor/a y evaluaciones cada 4 meses.",
+        "Estudio estético de Compartir para WhatsApp e Instagram: genera tarjetas HD listas para Historia de Instagram (9:16) y Post/DM (1:1) con código QR desde respuestas, documentos, claves, nudos, mochila y guía de Foros.",
+        "8 páginas estáticas indexables en /guias/, sitemap.xml ampliado y portada social OpenGraph (1200x630) para posicionamiento en Google y vistas previas limpias al compartir."
+      ],
+      improved: [
+        "Los enlaces directos compartidos (?q=, ?doc=, ?vista= o #sección) ya abren de inmediato el contenido sin bloquear la pantalla con el modal de bienvenida.",
+        "Banco ampliado a 21,329 preguntas oficiales (+8 nuevas consultas de Foros Provinciales, Coordinadores, Asesores y Evaluaciones) y manifest.webmanifest actualizado."
+      ],
+      changed: [],
+      removed: []
+    },
+    items: [
+      "Guía completa de Foros Provinciales, Representantes Juveniles, Coordinadores Entrantes/Salientes (NO «foristas»), Asesores y Evaluaciones cada 4 meses.",
+      "Estudio de Compartir para WhatsApp e Instagram (tarjetas 9:16 Historia y 1:1 Post/DM con QR).",
+      "8 guías indexables para Google, portada social 1200x630 y enlaces directos sin modal bloqueante."
+    ]
+  },
   {
     id: "12.1.1",
     version: "Web v12.1.1 / APK v6.1.1",

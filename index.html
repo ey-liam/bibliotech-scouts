@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>BiblioTech Scout: By Liam</title>
-  <meta name="description" content="Biblioteca digital y buscador documental scout: 883 documentos oficiales accesibles ASMAC y WOSM (incluyendo 220 FAES y 82 FES), los 4 Ejes del PJOS, Skills de campo y 21,321 preguntas y respuestas con fuentes." />
+  <title>BiblioTech Scout — Biblioteca, Buscador y Formatos Oficiales ASMAC | By Liam</title>
+  <meta name="description" content="Biblioteca digital y buscador documental scout oficial ASMAC y WOSM: 883 documentos (220 FAES, 82 FES), Editor de Formatos PDF, Foros Provinciales y Red de Jóvenes, 4 Ejes PJOS, Skills de campo y 21,329 preguntas con fuentes." />
   <meta name="author" content="Liam Durán - Provincia TLXH" />
   <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)" />
@@ -23,30 +23,35 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BiblioTech Scout" />
   <meta property="og:locale" content="es_MX" />
-  <meta property="og:title" content="BiblioTech Scout: By Liam" />
-  <meta property="og:description" content="Consulta 883 documentos oficiales ASMAC y WOSM, 220 FAES, 82 especialidades FES, herramientas de los 4 Ejes del PJOS, Skills de campo, plantillas RECME y 21,321 preguntas con fuentes." />
+  <meta property="og:title" content="BiblioTech Scout — Biblioteca y Buscador Oficial ASMAC" />
+  <meta property="og:description" content="Consulta 883 documentos oficiales ASMAC y WOSM, 220 FAES, 82 especialidades FES, Foros Provinciales, 4 Ejes del PJOS, Skills offline, Editor PDF y 21,329 preguntas con fuentes." />
   <meta property="og:url" content="https://ey-liam.github.io/bibliotech-scouts/" />
-  <meta property="og:image" content="https://ey-liam.github.io/bibliotech-scouts/img/photos/p01.jpg" />
-  <meta property="og:image:alt" content="Comunidad de Caminantes en campamento" />
-  <meta property="og:image:width" content="1100" />
-  <meta property="og:image:height" content="731" />
+  <meta property="og:image" content="https://ey-liam.github.io/bibliotech-scouts/img/og-bibliotech.png" />
+  <meta property="og:image:alt" content="BiblioTech Scout — Biblioteca y Buscador Oficial ASMAC con 883 documentos y 21,329 respuestas" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="BiblioTech Scout: By Liam" />
-  <meta name="twitter:description" content="Consulta 883 documentos oficiales ASMAC y WOSM, 220 FAES, 82 especialidades FES, herramientas de los 4 Ejes del PJOS, Skills y plantillas RECME." />
-  <meta name="twitter:image" content="https://ey-liam.github.io/bibliotech-scouts/img/photos/p01.jpg" />
+  <meta name="twitter:title" content="BiblioTech Scout — Biblioteca y Buscador Oficial ASMAC" />
+  <meta name="twitter:description" content="883 documentos oficiales ASMAC y WOSM, 21,329 preguntas con fuentes, Editor de Formatos PDF, Foros Provinciales y Skills 100% offline." />
+  <meta name="twitter:image" content="https://ey-liam.github.io/bibliotech-scouts/img/og-bibliotech.png" />
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "BiblioTech Scout: By Liam",
-      "alternateName": "BiblioTech",
+      "name": "BiblioTech Scout",
+      "alternateName": "BiblioTech Scout: By Liam",
       "url": "https://ey-liam.github.io/bibliotech-scouts/",
-      "description": "Biblioteca digital y buscador documental scout con documentos oficiales de ASMAC y WOSM.",
+      "description": "Biblioteca digital y buscador documental scout con 883 documentos oficiales de ASMAC y WOSM, Editor PDF, Foros Provinciales y 21,329 respuestas.",
       "inLanguage": "es-MX",
       "author": {
         "@type": "Person",
         "name": "Liam Durán"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://ey-liam.github.io/bibliotech-scouts/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
       }
     }
   </script>
@@ -54,7 +59,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=62" />
+  <link rel="stylesheet" href="styles.css?v=63" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -786,6 +791,7 @@
       <div class="container bt-subview-bar-inner">
         <div class="bt-guide-pills bt-tabs" role="tablist" aria-label="Apartados de Guía">
           <button type="button" class="bt-guide-pill active" data-guide-tab="secciones" role="tab" aria-selected="true">Secciones</button>
+          <button type="button" class="bt-guide-pill" data-guide-tab="foros" role="tab" aria-selected="false">Foros y Red</button>
           <button type="button" class="bt-guide-pill" data-guide-tab="temas" role="tab" aria-selected="false">Temas frecuentes</button>
           <button type="button" class="bt-guide-pill" data-guide-tab="servicios" role="tab" aria-selected="false">Trámites y portales</button>
           <button type="button" class="bt-guide-pill" data-guide-tab="cambios" role="tab" aria-selected="false">Vigencia documental</button>
@@ -1707,6 +1713,161 @@
       </div>
     </section>
 
+    <section id="foros" class="bt-foros-section bt-view-hidden" data-bt-view="guia" data-bt-guide-panel="foros" aria-labelledby="forosSectionTitle">
+      <div class="container">
+        <div class="section-heading-row">
+          <div class="section-heading-copy">
+            <h2 id="forosSectionTitle" class="section-title">Foros Provinciales y Redes Juveniles</h2>
+            <p class="section-subtitle">Normativa oficial ASMAC para Representantes Juveniles de Tropa, Coordinadores Entrantes y Salientes (CPRC y CPRJ), Asesores y evaluaciones.</p>
+          </div>
+          <div class="bt-foros-head-actions">
+            <button type="button" id="btForosShareBtn" class="bt-btn bt-btn--secondary">Compartir guía</button>
+          </div>
+        </div>
+
+        <div class="bt-foros-callout" role="note">
+          <div class="bt-foros-callout-badge">Nomenclatura oficial ASMAC</div>
+          <h3>NO se les dice «foristas»</h3>
+          <p>En la ASMAC el término <strong>«foristas» es incorrecto</strong>. Quienes asisten a un Foro se llaman <strong>participantes</strong> (o portavoces de su Patrulla, Equipo o Clan), y quienes resultan electos tienen nombre oficial según su sección: <strong>Representantes Juveniles</strong> en Tropa de Scouts, y <strong>Coordinadores/as Entrantes y Salientes</strong> en Comunidad de Caminantes (<strong>CPRC / CNRC</strong>) y Clan de Rovers (<strong>CPRJ / CNRJ</strong>).</p>
+        </div>
+
+        <div id="btForosSubTabs" class="bt-tabs bt-foros-subtabs" role="tablist" aria-label="Temas de Foros Provinciales">
+          <button type="button" class="bt-skill-pill is-active" data-foros-tab="roles" role="tab" aria-selected="true">Requisitos y roles</button>
+          <button type="button" class="bt-skill-pill" data-foros-tab="organizacion" role="tab" aria-selected="false">Cómo hacer el Foro</button>
+          <button type="button" class="bt-skill-pill" data-foros-tab="asesor" role="tab" aria-selected="false">Asesor y gestión</button>
+          <button type="button" class="bt-skill-pill" data-foros-tab="evaluacion" role="tab" aria-selected="false">Evaluaciones</button>
+        </div>
+
+        <div class="bt-foros-pane" data-foros-pane="roles">
+          <div class="bt-foros-grid">
+            <article class="bt-foros-card is-tropa">
+              <span class="bt-foros-kicker">Tropa de Scouts · 10 a &lt;14 años</span>
+              <h3>Representantes Juveniles</h3>
+              <ul class="bt-foros-list">
+                <li><strong>Integración:</strong> 2 Representantes Scouts de Provincia + 2 Suplentes (y durante la sesión: Presidenta/e, Secretaria/o y Lector/a).</li>
+                <li><strong>Requisitos:</strong> registro vigente en SISAS, edad reglamentaria de Tropa y participación clara y argumentada durante el Foro Provincial.</li>
+                <li><strong>Votación:</strong> voto abierto de cada <strong>Consejo de Patrulla</strong> presente (lo expresa el/la Guía o Subguía de Patrulla).</li>
+                <li><strong>Misión:</strong> llevar las recomendaciones de su Provincia al Foro Nacional de Scouts y dar seguimiento local.</li>
+              </ul>
+            </article>
+
+            <article class="bt-foros-card is-comunidad">
+              <span class="bt-foros-kicker">Comunidad de Caminantes · CPRC / CNRC</span>
+              <h3>Coordinadores Entrantes y Salientes</h3>
+              <ul class="bt-foros-list">
+                <li><strong>Integración:</strong> 4 coordinadores con periodo escalonado de <strong>2 años</strong> (<strong>2 Salientes</strong> en año 2 + <strong>2 Entrantes</strong> en año 1) y <strong>2 Suplentes</strong>.</li>
+                <li><strong>Requisitos:</strong> registro vigente SISAS, <strong>máximo 15 años con 11 meses</strong> al ser electo, al menos <strong>2 ciclos de programa</strong>, Compromiso/Promesa, haber vivido un Foro Provincial y manejo digital.</li>
+                <li><strong>Votación:</strong> cada <strong>Equipo de Comunidad</strong> (mín. 4 presentes) emite <strong>2 votos diferenciados y no acumulativos</strong>; abstenciones no cuentan.</li>
+                <li><strong>Entrantes vs. Salientes:</strong> los Salientes transmiten experiencia y cierran metas; los Entrantes co-ejecutan y lideran al año siguiente.</li>
+              </ul>
+            </article>
+
+            <article class="bt-foros-card is-clan">
+              <span class="bt-foros-kicker">Clan de Rovers · CPRJ / CNRJ</span>
+              <h3>Coordinadores Entrantes y Salientes</h3>
+              <ul class="bt-foros-list">
+                <li><strong>Integración:</strong> 4 coordinadores con periodo escalonado de <strong>2 años</strong> (<strong>2 Salientes</strong> + <strong>2 Entrantes</strong>) y <strong>2 Suplentes</strong>.</li>
+                <li><strong>Requisitos:</strong> registro vigente SISAS en su Provincia, <strong>entre 18 y 19 años con 11 meses</strong> al ser electo, certificado <strong>Safe From Harm</strong>, experiencia en participación juvenil, coordinación y redacción digital.</li>
+                <li><strong>Votación:</strong> cada <strong>Clan</strong> participante emite <strong>2 votos diferenciados y no acumulativos</strong> (voto abierto por el/la Promotor/a).</li>
+                <li><strong>Nivel Nacional (CNRJ):</strong> requiere ser miembro activo de su CPRJ, certificados SFH I y II, Safe Online, Diálogo Intergeneracional y dominio de inglés o francés.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="bt-foros-pane hidden" data-foros-pane="organizacion">
+          <div class="bt-foros-grid bt-foros-grid--2">
+            <article class="bt-foros-card">
+              <span class="bt-foros-kicker">Paso a paso · Comunicado JSN 25.137</span>
+              <h3>Cómo se organiza un Foro Provincial</h3>
+              <ol class="bt-foros-steps">
+                <li><strong>Convocatoria y espacios seguros:</strong> convocan VPME/CPJP y la Subcomisión junto con CPRC (Caminantes) o CPRJ (Rovers) al menos 1 vez al año (mínimo 2 meses antes del Foro Nacional). La VPA asegura espacios seguros 3 meses antes (presencial, en línea o híbrido).</li>
+                <li><strong>Instalación y mesa directiva:</strong> registro, acreditación y elección abierta de Presidenta/e, Secretaria/o y Lector/a de recomendaciones.</li>
+                <li><strong>Ponencias y mesas de trabajo:</strong> análisis con preguntas orientadoras de los temas nacionales, provinciales y de los 4 Ejes Temáticos del PJOS, clasificando propuestas por nivel (Grupo, Provincia o Nacional).</li>
+                <li><strong>Enmiendas y Recomendaciones Finales:</strong> lectura en pleno; cada participante tiene <strong>1 voto individual</strong> para enmiendas y aprobación final.</li>
+                <li><strong>Elección y Acta de Instalación:</strong> votación por Patrulla, Equipo o Clan para elegir 2 titulares entrantes + 2 suplentes; firma del Acta de Instalación y entrega al Presidente/a de Provincia y CEP.</li>
+                <li><strong>De FOROS a CASA:</strong> seguimiento mínimo 2 veces al año convirtiendo recomendaciones en proyectos locales.</li>
+              </ol>
+            </article>
+
+            <article class="bt-foros-card">
+              <span class="bt-foros-kicker">Qué deben cumplir en su año de gestión</span>
+              <h3>Las 10 responsabilidades base del Comité</h3>
+              <ul class="bt-foros-list">
+                <li>Realizar el <strong>Foro Provincial</strong> mínimo 2 meses antes del Foro Nacional y enviar el <strong>Acta de Instalación</strong> al Comité Nacional.</li>
+                <li>Elaborar y presentar el <strong>Plan Anual de Trabajo</strong> y la <strong>Estrategia de Comunicaciones</strong> ante la Red Provincial, CEP y Comité Nacional.</li>
+                <li>Mantener completo el directorio (4 coordinadores + 1 asesor) y sesionar periódicamente con <strong>minutas</strong>.</li>
+                <li>Asistir a las sesiones de <strong>CEP y Consejo de Provincia</strong> (se sugiere presentar informe mensual de avances).</li>
+                <li>Organizar mínimo <strong>1 a 2 actividades anuales de cohesión</strong> de la Red Provincial e impulsar proyectos juveniles.</li>
+                <li>Bajar las recomendaciones del Foro (<strong>De FOROS a CASA</strong>), darles seguimiento y representar a la Provincia en el <strong>Foro Nacional</strong>.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="bt-foros-pane hidden" data-foros-pane="asesor">
+          <div class="bt-foros-grid bt-foros-grid--2">
+            <article class="bt-foros-card">
+              <span class="bt-foros-kicker">Apoyo adulto sin interferencia</span>
+              <h3>Cómo se elige al Asesor/a (CPRC y CPRJ)</h3>
+              <ol class="bt-foros-steps">
+                <li><strong>Convocatoria previa:</strong> la CPJP o VPME publica la convocatoria de postulación al menos <strong>15 días antes del Foro Provincial</strong> (si el asesor actual desea continuar, debe volver a postularse).</li>
+                <li><strong>Entrega de postulaciones:</strong> concluido el Foro e instalado el nuevo Comité, la VPME/CPJP entrega las candidaturas a los jóvenes.</li>
+                <li><strong>Elección juvenil en máximo 15 días:</strong> el propio CPRC o CPRJ elige a su Asesor/a requiriendo la afinidad de <strong>al menos 3 de sus 4 coordinadores</strong>, levantando acta hacia VPME, CPJP y nivel Nacional.</li>
+                <li><strong>En Tropa de Scouts:</strong> asesora el/la Subcomisionado/a de Tropa o Colaborador/a de Provincia.</li>
+              </ol>
+            </article>
+
+            <article class="bt-foros-card">
+              <span class="bt-foros-kicker">Perfil y funciones oficiales</span>
+              <h3>Requisitos y rol del Asesor/a</h3>
+              <ul class="bt-foros-list">
+                <li><strong>Requisitos:</strong> Scouter o Dirigente con registro vigente ASMAC, <strong>Insignia de Madera vigente</strong> de la sección, certificado <strong>Safe From Harm</strong>, empatía con jóvenes, trabajo en redes y disponibilidad de tiempo.</li>
+                <li><strong>Acompañamiento sin imponer:</strong> orientar el diseño y ejecución del Plan Anual e informes respetando la voz juvenil.</li>
+                <li><strong>Normativa y enlace:</strong> cuidar el cumplimiento de ordenamientos ASMAC, enlazar con CPJP, VPME y Consejo de Provincia y apoyar vinculaciones institucionales.</li>
+                <li><strong>Comunicación con Grupos:</strong> mantener informados a los Scouters y dirigentes sobre el avance de los jóvenes del Comité.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="bt-foros-pane hidden" data-foros-pane="evaluacion">
+          <div class="bt-foros-grid bt-foros-grid--2">
+            <article class="bt-foros-card">
+              <span class="bt-foros-kicker">Cada 4 meses · Escala 5 / 3 / 1</span>
+              <h3>Evaluación de Coordinadores (CPRC / CPRJ)</h3>
+              <ul class="bt-foros-list">
+                <li><strong>Periodicidad:</strong> cada <strong>4 meses contados a partir del Foro Nacional</strong> (en Guías 2020 era semestral; actualizado en <em>Taller Foros 2026</em>).</li>
+                <li><strong>Escala por criterio:</strong> <strong>Adecuado = 5 pts</strong>, <strong>Suficiente = 3 pts</strong>, <strong>Insuficiente = 1 pt</strong>.</li>
+                <li><strong>Quién evalúa y puntaje:</strong> al CPRC lo evalúa su propia Red Provincial mediante formulario sobre <strong>38 criterios</strong> (<strong>máx. 190 pts · mínimo aprobatorio 95 pts</strong>).</li>
+                <li><strong>Relevo o renuncia:</strong> si hay incumplimiento reiterado tras acta de compromiso, releva el <strong>Suplente</strong>. En CPRJ la renuncia usa <em>Carta de cesión (Anexo 4.1)</em> y la revocación usa <em>Acta de pruebas (Anexo 4.2)</em> firmada por 3 de 4 coordinadores (30 días de aviso y foro extraordinario en máximo 1 mes).</li>
+              </ul>
+            </article>
+
+            <article class="bt-foros-card">
+              <span class="bt-foros-kicker">Evaluado por el Comité · 28 criterios</span>
+              <h3>Evaluación del Asesor/a</h3>
+              <ul class="bt-foros-list">
+                <li><strong>Periodicidad y quién aplica:</strong> cada <strong>4 meses desde el Foro Nacional</strong>, aplicada directamente por el Comité con consenso de <strong>al menos 3 de sus 4 coordinadores</strong>.</li>
+                <li><strong>Puntaje oficial:</strong> <strong>28 criterios</strong> específicos con <strong>máximo 140 puntos</strong> y <strong>mínimo aprobatorio de 94 puntos</strong>.</li>
+                <li><strong>Si obtiene menos de 94 pts:</strong> se firma un <strong>acta de acuerdos de mejora</strong> con compromisos verificables.</li>
+                <li><strong>Reincidencia:</strong> si en la siguiente evaluación cuatrimestral no aprueba, procede <strong>destitución irrevocable</strong> y elección de nuevo Asesor/a en máximo <strong>1 mes</strong> (cubriendo temporalmente CPJP o VPME).</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="bt-foros-docs-bar">
+          <span class="bt-foros-docs-label">Documentos oficiales de respaldo:</span>
+          <button type="button" class="bt-btn bt-btn--ghost bt-foros-doc-btn" data-open-doc="doc-0212">JSN 25.137 · Foros 2026</button>
+          <button type="button" class="bt-btn bt-btn--ghost bt-foros-doc-btn" data-open-doc="doc-0206">Taller Foros 2026</button>
+          <button type="button" class="bt-btn bt-btn--ghost bt-foros-doc-btn" data-open-doc="doc-0539">Guía Red de Caminantes (010)</button>
+          <button type="button" class="bt-btn bt-btn--ghost bt-foros-doc-btn" data-open-doc="doc-0540">Guía La Red de Jóvenes (09)</button>
+          <button type="button" class="bt-btn bt-btn--ghost bt-foros-doc-btn" data-open-doc="doc-0314">De FOROS a CASA</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ====================================================================== -->
     <!-- VISTA 5: SKILLS (5 PESTAÑAS 100% OFFLINE)                              -->
     <!-- ====================================================================== -->
@@ -1738,6 +1899,7 @@
                 <p>20 claves tradicionales interactivas con vista visual y audio Morse.</p>
               </div>
               <div class="bt-ejes-inline-actions" style="margin-top:0;">
+                <button type="button" id="btCipherShareBtn" class="bt-btn bt-btn--secondary bt-sf-btn bt-skills-no-print">Compartir</button>
                 <button type="button" id="btCipherCopyBtn" class="bt-btn bt-btn--secondary bt-sf-btn bt-skills-no-print">Copiar</button>
                 <button type="button" id="btCipherPrintBtn" class="bt-btn bt-btn--secondary bt-sf-btn bt-skills-no-print">Imprimir hoja</button>
               </div>
@@ -1836,7 +1998,10 @@
                 <h3>Mochila y equipo</h3>
                 <p>Acomodo de peso y lista interactiva por modalidad y clima.</p>
               </div>
-              <span id="btPackCountBadge" class="bt-prog-badge">0 / 0</span>
+              <div class="bt-ejes-inline-actions" style="margin-top:0;align-items:center;">
+                <button type="button" id="btPackShareBtn" class="bt-btn bt-btn--secondary bt-sf-btn bt-skills-no-print">Compartir</button>
+                <span id="btPackCountBadge" class="bt-prog-badge">0 / 0</span>
+              </div>
             </div>
 
             <div class="bt-pack-filters-top">
@@ -2609,7 +2774,7 @@
       <div class="container">
         <div class="app-download-shell">
           <div class="app-download-copy">
-            <span class="app-download-eyebrow">Android (.apk) · Web App iOS · 6.1.1 Mobile · Web 12.1.1</span>
+            <span class="app-download-eyebrow">Android (.apk) · Web App iOS · 6.2.0 Mobile · Web 12.2.0</span>
             <h2 class="app-download-title">Descarga</h2>
             <p class="app-download-subtitle">
               Todas las herramientas funcionan directo en tu navegador. Si prefieres llevar la aplicación o el catálogo en tu teléfono, elige plataforma:
@@ -2675,7 +2840,7 @@
                   <span id="iosOfflineStatusBadge" class="ios-offline-badge">Sin descargar</span>
                 </div>
                 <p class="ios-offline-desc">
-                  Guarda las <strong>21,321 preguntas</strong>, el catálogo de 883 documentos y las tablas Excel dentro de Safari (~<code>17 MB</code>) para consultarlos en campamentos sin señal.
+                  Guarda las <strong>21,329 preguntas</strong>, el catálogo de 883 documentos y las tablas Excel dentro de Safari (~<code>17 MB</code>) para consultarlos en campamentos sin señal.
                 </p>
                 <label class="ios-offline-check">
                   <input type="checkbox" id="iosIncludeChunksToggle" />
@@ -2765,7 +2930,7 @@
               Plataforma gratuita y de código abierto para consultar documentación oficial vigente de <strong>ASMAC</strong> y <strong>World Scouting (WOSM)</strong>.
             </p>
             <ul class="about-features-list">
-              <li><strong>Buscador:</strong> 21,321 respuestas con cita de documento o página.</li>
+              <li><strong>Buscador:</strong> 21,329 respuestas con cita de documento o página.</li>
               <li><strong>Biblioteca y Guía:</strong> 883 archivos, 220 FAES, 82 FES, Centenario y guías por sección.</li>
               <li><strong>Ejes y Skills:</strong> 4 Ejes PJOS, 20 claves, silbato, nudos, mochila y botiquín.</li>
               <li><strong>Editor y Comunidad:</strong> 16 formatos editables con firma digital, Agentes de Cambio y La Fogata.</li>
@@ -2893,9 +3058,9 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
           <span>Escuchar</span>
         </button>
-        <button type="button" id="btnShareDocLink" class="bt-btn bt-btn--ghost bt-qol-pill" title="Copiar enlace directo a este documento y página">
+        <button type="button" id="btnShareDocLink" class="bt-btn bt-btn--ghost bt-qol-pill" title="Compartir en WhatsApp, Instagram o copiar enlace">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-          <span>Compartir enlace</span>
+          <span>Compartir</span>
         </button>
         <div class="bt-reader-zoom-group" role="group" aria-label="Zoom">
           <button type="button" id="btnZoomOut" class="bt-btn bt-btn--ghost bt-qol-pill bt-qol-zoom-btn" title="Reducir tamaño" aria-label="Reducir zoom">−</button>
@@ -2984,7 +3149,7 @@
 
       <div class="footer-legal-disclaimer">
         <p class="footer-db-cutoff">
-          Base de datos: 24/12/2026 (883 documentos · 21,321 entradas) · v12.1.1 Web - 6.1.1 Mobile (24/12/2026) ·
+          Base de datos: 28/12/2026 (883 documentos · 21,329 entradas) · v12.2.0 Web - 6.2.0 Mobile (28/12/2026) ·
           <button type="button" id="openConsentModalBtn" class="footer-privacy-btn">Privacidad y cookies</button> ·
           <button type="button" id="openSettingsFooterBtn" class="footer-privacy-btn" data-action-open-settings="1">Ajustes y versión</button>
         </p>
@@ -3371,7 +3536,7 @@
       </div>
 
       <div class="bt-whatsnew-meta-row">
-        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v12.1.1</span>
+        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v12.2.0</span>
         <span id="whatsNewDateLabel" class="bt-changelog-item-date">24/12/2026</span>
       </div>
 
@@ -3635,7 +3800,7 @@
             <div class="bt-setting-block-head">
               <div>
                 <h4>iPhone / iPad (App Web) y Modo sin conexión</h4>
-                <p>Descarga las 21,321 preguntas y el catálogo completo para abrir BiblioTech aunque no tengas cobertura.</p>
+                <p>Descarga las 21,329 preguntas y el catálogo completo para abrir BiblioTech aunque no tengas cobertura.</p>
               </div>
               <span id="settingsOfflineStatusBadge" class="bt-setting-pill">Sin descargar</span>
             </div>
@@ -3729,7 +3894,7 @@
           <div class="bt-setting-block bt-settings-update-card">
             <div class="bt-setting-block-head">
               <div>
-                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v12.1.1</span>
+                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v12.2.0</span>
                 <h4 style="margin-top:0.4rem;">Recargar y Buscar Actualización</h4>
                 <p id="settingsPlatformDesc">Limpia la caché local y recarga el sitio desde aquí.</p>
               </div>
@@ -3804,9 +3969,66 @@
       </div>
       <div id="btKnotZoomSteps" class="bt-knot-steps-row" role="group" aria-label="Paso del nudo"></div>
       <p id="btKnotZoomTip" class="bt-knot-tip"></p>
+      <div class="bt-knot-zoom-footer">
+        <button type="button" id="btKnotZoomShareBtn" class="bt-btn bt-btn--secondary">Compartir este nudo</button>
+      </div>
     </div>
   </div>
 
-  <script src="app.js?v=62"></script>
+  <!-- MODAL ESTUDIO DE COMPARTIR (WHATSAPP + TARJETAS INSTAGRAM 9:16 Y 1:1) -->
+  <div id="btShareStudioModal" class="bt-consent-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="btShareStudioTitle">
+    <div class="bt-consent-card bt-share-studio-card">
+      <div class="bt-bug-head bt-settings-head">
+        <div>
+          <span class="bt-consent-kicker">Compartir · WhatsApp e Instagram</span>
+          <h3 id="btShareStudioTitle">Tarjeta lista para compartir</h3>
+        </div>
+        <button type="button" id="closeShareStudioBtn" class="bt-icon-btn bt-bug-close" aria-label="Cerrar ventana de compartir">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="bt-share-controls-row">
+        <div id="btShareFormatTabs" class="bt-tabs" role="tablist" aria-label="Formato de tarjeta">
+          <button type="button" class="bt-skill-pill is-active" data-share-format="story" role="tab" aria-selected="true">Historia IG (9:16)</button>
+          <button type="button" class="bt-skill-pill" data-share-format="square" role="tab" aria-selected="false">Post / DM (1:1)</button>
+        </div>
+        <div id="btShareThemeTabs" class="bt-tabs" role="tablist" aria-label="Estilo visual">
+          <button type="button" class="bt-skill-pill is-active" data-share-theme="dark" role="tab" aria-selected="true">Oscuro</button>
+          <button type="button" class="bt-skill-pill" data-share-theme="light" role="tab" aria-selected="false">Claro</button>
+        </div>
+      </div>
+
+      <div class="bt-share-studio-body">
+        <div class="bt-share-preview-box">
+          <canvas id="btSharePreviewCanvas" width="1080" height="1920" aria-label="Vista previa de tarjeta para compartir"></canvas>
+        </div>
+
+        <div class="bt-share-actions-col">
+          <p id="btSharePreviewSummary" class="bt-share-summary"></p>
+          <div class="bt-share-actions-grid">
+            <button type="button" id="btShareWhatsappBtn" class="bt-btn bt-btn--primary bt-share-wa-btn">
+              <span>Enviar por WhatsApp</span>
+            </button>
+            <button type="button" id="btShareInstagramBtn" class="bt-btn bt-btn--primary bt-share-ig-btn">
+              <span>Instagram (Historia / DM)</span>
+            </button>
+            <button type="button" id="btShareDownloadBtn" class="bt-btn bt-btn--secondary">
+              <span>Descargar PNG HD</span>
+            </button>
+            <button type="button" id="btShareCopyLinkBtn" class="bt-btn bt-btn--secondary">
+              <span>Copiar enlace directo</span>
+            </button>
+          </div>
+          <p class="bt-share-hint">En celular, el botón de Instagram abre la hoja nativa para enviar la tarjeta directo a tu Historia o mensaje. En computadora descarga la imagen PNG y copia el enlace para pegarlo al instante.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=63"></script>
 </body>
 </html>

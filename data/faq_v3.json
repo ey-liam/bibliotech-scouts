@@ -1468,6 +1468,108 @@
         "doc-0306",
         "doc-0310"
       ]
+    },
+    {
+      "q": "¿Se les dice «foristas» a los participantes o coordinadores de los Foros Scouts en la ASMAC?",
+      "a": "No. En la ASMAC **NO se les dice «foristas»**; ese término es incorrecto. Quienes asisten a un Foro se llaman **participantes** (o portavoces/delegados de su Patrulla, Equipo o Clan). Quienes resultan electos reciben su nombre oficial según la sección:\n- **Tropa de Scouts (10 a <14 años):** **Representantes Juveniles** (o Representantes Scouts de Provincia, 2 titulares + 2 suplentes).\n- **Comunidad de Caminantes (14 a <18 años):** **Coordinadores/as Entrantes y Salientes** del **CPRC** (Provincia) y **CNRC** (Nacional).\n- **Clan de Rovers (18 a <22 años):** **Coordinadores/as Entrantes y Salientes** del **CPRJ** (Provincia) y **CNRJ** (Nacional).",
+      "doc_id": "doc-0212",
+      "related_doc_ids": [
+        "doc-0206",
+        "doc-0539",
+        "doc-0540"
+      ],
+      "topic_id": "foros_provinciales_representantes_coordinadores_asesores_evaluacion",
+      "section": "general",
+      "category": "Foros y Participación Juvenil"
+    },
+    {
+      "q": "¿Qué necesito para ser Representante Juvenil de Tropa o Coordinador Entrante de Comunidad (CPRC) o Clan (CPRJ)?",
+      "a": "Los requisitos oficiales (Comunicado **ASMAC/JSN/25.137**, **Taller Foros 2026**, **Guía Red de Caminantes 010** y **Guía La Red de Jóvenes 09**) dependen de tu sección:\n1. **Representante Juvenil de Tropa (10 a <14 años):** registro vigente en SISAS, edad reglamentaria de Tropa y desempeño participativo durante el Foro Provincial (claridad de ideas y argumentación). Te elige el voto abierto de los **Consejos de Patrulla**.\n2. **Coordinador/a Entrante de Comunidad (CPRC):** registro vigente en SISAS, **máximo 15 años con 11 meses** al momento de la elección (para cumplir 2 años antes de cumplir 18), al menos **2 ciclos de programa** en Comunidad, **Compromiso/Promesa**, haber participado en un Foro Provincial y manejo de trabajo en equipo/herramientas digitales. Te eligen los **Equipos de Comunidad** (2 votos diferenciados y no acumulativos).\n3. **Coordinador/a Entrante de Clan (CPRJ):** registro vigente en SISAS, **entre 18 y 19 años con 11 meses** al momento de la elección (para cumplir 2 años antes de cumplir 22), certificado **Safe From Harm**, experiencia en participación juvenil, comunicación digital y mantener registro en tu Provincia. Te eligen los **Clanes** (2 votos diferenciados y no acumulativos).",
+      "doc_id": "doc-0212",
+      "related_doc_ids": [
+        "doc-0206",
+        "doc-0539",
+        "doc-0540"
+      ],
+      "topic_id": "foros_provinciales_representantes_coordinadores_asesores_evaluacion",
+      "section": "general",
+      "category": "Foros y Participación Juvenil"
+    },
+    {
+      "q": "¿Cuál es la diferencia entre Coordinadores Entrantes y Coordinadores Salientes en Comunidad y Clan?",
+      "a": "Los Comités Provinciales (**CPRC** en Comunidad y **CPRJ** en Clan) y Nacionales (**CNRC** y **CNRJ**) están formados por **4 coordinadores/as** con periodos de **2 años de forma escalonada (desfasada por 1 año)** más **2 suplentes**:\n- **2 Coordinadores/as Entrantes (Año 1):** son elegidos en el Foro del año en curso; se capacitan, co-ejecutan el Plan Anual de Trabajo y al siguiente año pasan a ser Salientes.\n- **2 Coordinadores/as Salientes (Año 2):** están en su segundo y último año de gestión; transfieren la memoria institucional, acompañan a los Entrantes para no empezar desde cero y aseguran la continuidad de proyectos, recomendaciones y organización del siguiente Foro.",
+      "doc_id": "doc-0539",
+      "related_doc_ids": [
+        "doc-0540",
+        "doc-0212",
+        "doc-0206"
+      ],
+      "topic_id": "foros_provinciales_representantes_coordinadores_asesores_evaluacion",
+      "section": "general",
+      "category": "Foros y Participación Juvenil"
+    },
+    {
+      "q": "¿Cómo se organiza y se hace un Foro Provincial paso a paso en la ASMAC?",
+      "a": "De acuerdo con el **Comunicado ASMAC/JSN/25.137** y el **Taller Foros 2026**, un Foro Provincial se realiza al menos **1 vez al año** (mínimo 2 meses antes del Foro Nacional, en modalidad presencial, en línea o híbrida):\n1. **Organización previa:** convocan la **VPME / CPJP** y la Subcomisión de sección junto con el **CPRC** (Caminantes) o **CPRJ** (Rovers); la **VPA** asegura espacios seguros con mínimo 3 meses de anticipación.\n2. **Apertura y mesa:** acreditación y elección abierta de **Presidenta/e**, **Secretaria/o** y **Lector/a de recomendaciones**.\n3. **Ponencias y mesas de trabajo:** discusión con preguntas orientadoras sobre los temas nacionales/provinciales y los 4 Ejes Temáticos, clasificando propuestas (Grupo, Provincia o Nacional).\n4. **Recomendaciones finales:** lectura en pleno, enmiendas y votación individual (**1 voto por participante**).\n5. **Elecciones y cierre:** votación por Patrulla (Tropa), Equipo (Comunidad) o Clan (Rovers) para elegir 2 Representantes o 2 Coordinadores Entrantes + 2 Suplentes; firma del **Acta de Instalación** y entrega de recomendaciones al Presidente/a de Provincia y CEP.\n6. **Seguimiento (De FOROS a CASA):** revisión al menos 2 veces al año llevando las propuestas a proyectos locales.",
+      "doc_id": "doc-0212",
+      "related_doc_ids": [
+        "doc-0206",
+        "doc-0314",
+        "doc-0205"
+      ],
+      "topic_id": "foros_provinciales_representantes_coordinadores_asesores_evaluacion",
+      "section": "general",
+      "category": "Foros y Participación Juvenil"
+    },
+    {
+      "q": "¿Cómo se elige al Asesor o Asesora del CPRC o CPRJ y qué requisitos necesita?",
+      "a": "El proceso oficial (**Taller Foros 2026**, págs. 2 y 48; **Guía Red de Caminantes 010** y **Guía Red de Jóvenes 09**) funciona bajo el principio de *apoyo adulto sin interferencia*:\n1. **Convocatoria previa:** la **CPJP** o **VPME** publica la convocatoria para postulantes a Asesor/a al menos **15 días antes del Foro Provincial** (si el asesor actual desea continuar, debe volver a postularse).\n2. **Requisitos:** ser Scouter o Dirigente con **registro vigente en la ASMAC**, **Insignia de Madera vigente** en la sección correspondiente, certificado **Safe From Harm**, empatía con jóvenes, conocimiento de trabajo en redes y disponibilidad de tiempo.\n3. **Elección por los jóvenes:** una vez instalado el nuevo Comité (**CPRC** o **CPRJ**), dispone de máximo **15 días** para elegir a su Asesor/a con la afinidad de **al menos 3 de los 4 coordinadores**, levantando acta para VPME, CPJP y el nivel Nacional. (En Tropa asesora el/la Subcomisionado/a de Tropa o Colaborador/a de Provincia).",
+      "doc_id": "doc-0206",
+      "related_doc_ids": [
+        "doc-0539",
+        "doc-0540",
+        "doc-0212"
+      ],
+      "topic_id": "foros_provinciales_representantes_coordinadores_asesores_evaluacion",
+      "section": "general",
+      "category": "Foros y Participación Juvenil"
+    },
+    {
+      "q": "¿Qué tienen que cumplir y hacer los Coordinadores del CPRC y CPRJ durante su año de gestión?",
+      "a": "Con base en el Anexo 3 de **La Red de Jóvenes (09)** y la **Guía Red de Caminantes (010)**, las responsabilidades clave de los Coordinadores (Entrantes y Salientes) son:\n1. Organizar el **Foro Provincial** (mínimo 2 meses antes del Foro Nacional) y enviar el **Acta de Instalación** al Comité Nacional (CNRC/CNRJ).\n2. Elaborar y entregar su **Plan Anual de Trabajo** y su **Estrategia de Comunicaciones** a la Red Provincial, CEP y Comité Nacional.\n3. Bajar las recomendaciones del Foro (**De FOROS a CASA**) a los Grupos y darles seguimiento mínimo 2 veces al año.\n4. Sesionar periódicamente con **minutas**, mantener actualizado el directorio del Comité (4 coordinadores + 1 asesor) y asistir a reuniones de **CEP y Consejo de Provincia** (se sugiere informe mensual).\n5. Impulsar al menos **1 o 2 actividades anuales de cohesión** de la Red Provincial y representar a su Provincia en el **Foro Nacional**.",
+      "doc_id": "doc-0540",
+      "related_doc_ids": [
+        "doc-0539",
+        "doc-0212",
+        "doc-0314"
+      ],
+      "topic_id": "foros_provinciales_representantes_coordinadores_asesores_evaluacion",
+      "section": "general",
+      "category": "Foros y Participación Juvenil"
+    },
+    {
+      "q": "¿Cómo se hacen y cada cuánto son las evaluaciones de los Coordinadores (CPRC/CPRJ) y del Asesor?",
+      "a": "Según el **Taller Foros 2026** (págs. 44–58) y la **Guía Red de Caminantes (010)**:\n- **Periodicidad:** se realizan **cada 4 meses contados a partir del Foro Nacional** (en las Guías 2020 era cada 6 meses).\n- **Escala oficial por criterio:** *Adecuado = 5 puntos*, *Suficiente = 3 puntos*, *Insuficiente = 1 punto*.\n- **Evaluación al Comité (CPRC):** la aplica su propia Red Provincial mediante formulario sobre **38 criterios** (**máximo 190 puntos**, **mínimo aprobatorio 95 puntos**; en la rúbrica 2020 de 22 criterios era máximo 110 / mínimo 74).\n- **Evaluación al Asesor/a:** la aplica directamente el Comité (**cada 4 meses** con consenso de **al menos 3 de 4 coordinadores**) sobre **28 criterios** (**máximo 140 puntos**, **mínimo aprobatorio 94 puntos**).",
+      "doc_id": "doc-0206",
+      "related_doc_ids": [
+        "doc-0539",
+        "doc-0540"
+      ],
+      "topic_id": "foros_provinciales_representantes_coordinadores_asesores_evaluacion",
+      "section": "general",
+      "category": "Foros y Participación Juvenil"
+    },
+    {
+      "q": "¿Qué pasa si un Coordinador o un Asesor reprueba su evaluación, renuncia o abandona funciones?",
+      "a": "Los ordenamientos vigentes (**Taller Foros 2026** y **Guía Red de Jóvenes 09**, Anexos 4.1 y 4.2) contemplan procedimientos claros:\n- **Coordinadores (CPRC / CPRJ):** si un integrante incumple el plan o reprueba su evaluación tras firmar acta de compromiso de mejora, es relevado por su **Suplente** asentado en el Acta de Instalación. En el **CPRJ**, la renuncia voluntaria se formaliza con **Carta de cesión de responsabilidades (Anexo 4.1)** y la revocación por abandono de funciones con **Acta de pruebas (Anexo 4.2)** firmada por 3 de 4 integrantes (con 30 días de aviso previo y foro extraordinario en máximo 1 mes si no hay suplente).\n- **Asesor/a:** si obtiene **menos de 94 de 140 puntos**, se firma un **acta de acuerdos de mejora**; si en la siguiente evaluación cuatrimestral vuelve a reprobar, procede su **destitución irrevocable** y el Comité elige a un nuevo Asesor/a en un plazo máximo de **1 mes** (mientras CPJP o VPME cubre temporalmente).",
+      "doc_id": "doc-0540",
+      "related_doc_ids": [
+        "doc-0206",
+        "doc-0539"
+      ],
+      "topic_id": "foros_provinciales_representantes_coordinadores_asesores_evaluacion",
+      "section": "general",
+      "category": "Foros y Participación Juvenil"
     }
   ]
 }
