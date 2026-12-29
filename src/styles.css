@@ -6530,6 +6530,27 @@ html[data-camp-mode="true"] .app-ios-status-pill { color: #c4b5fd; }
   transform: scale(1.04);
 }
 
+.footer-guides-links {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem 0.72rem;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+
+.footer-guides-links a {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-guides-links a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
 .footer-legal-disclaimer {
   margin-top: 0.9rem;
   font-size: 0.78rem;
