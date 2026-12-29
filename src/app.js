@@ -855,6 +855,14 @@ function btSyncNavigationMenus() {
     if (isAct) btn.setAttribute("aria-current", "page");
     else btn.removeAttribute("aria-current");
   });
+
+  const headerDlBtn = document.getElementById("btnHeaderDownload");
+  if (headerDlBtn) {
+    const isDl = nextView === "descarga";
+    headerDlBtn.classList.toggle("is-active", isDl);
+    if (isDl) headerDlBtn.setAttribute("aria-current", "page");
+    else headerDlBtn.removeAttribute("aria-current");
+  }
 }
 
 function btSetGuideTab(tab = "secciones") {
@@ -7633,6 +7641,78 @@ function setupIosExperience() {
   if (IS_APPLE_TOUCH) setPlatform("ios");
   else setPlatform("pwa");
 
+  // Detección inteligente de dispositivo y navegador (Windows, macOS, Linux, Android, iPhone/iPad)
+  const ua = (navigator && navigator.userAgent) || "";
+  const isAndroidBrowser = /Android/i.test(ua);
+  const isMacDesktop = !IS_APPLE_TOUCH && /Macintosh|Mac OS X/i.test(ua);
+  const isWinDesktop = /Windows/i.test(ua);
+  const isLinuxDesktop = !isAndroidBrowser && /Linux/i.test(ua);
+  const isEdge = /Edg\//i.test(ua);
+  const isFirefox = /Firefox|FxiOS/i.test(ua);
+  const isSafari = /Safari/i.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Brave|Firefox/i.test(ua);
+  const isChromium = /Chrome|Chromium|Edg|OPR|Brave/i.test(ua) && !isFirefox;
+  const browserLabel = isEdge ? "Edge" : isSafari ? "Safari" : isFirefox ? "Firefox" : isChromium ? "Chrome" : "tu navegador";
+
+  const recPwa = document.getElementById("recBadgePwa");
+  const recAndroid = document.getElementById("recBadgeAndroid");
+  const recIos = document.getElementById("recBadgeIos");
+  const pwaGuideTitle = document.getElementById("pwaGuideTitle");
+  const pwaGuideSteps = document.getElementById("pwaGuideSteps");
+
+  const renderPwaSteps = (title, steps) => {
+    if (pwaGuideTitle) pwaGuideTitle.textContent = title;
+    if (pwaGuideSteps && Array.isArray(steps)) {
+      pwaGuideSteps.innerHTML = steps
+        .map(
+          (html, idx) =>
+            `<li><span class="app-download-step-num" aria-hidden="true">${idx + 1}</span><p>${html}</p></li>`
+        )
+        .join("");
+    }
+  };
+
+  if (IS_APPLE_TOUCH) {
+    if (recIos) recIos.classList.remove("hidden");
+  } else if (isAndroidBrowser) {
+    if (recPwa) recPwa.classList.remove("hidden");
+    if (recAndroid) recAndroid.classList.remove("hidden");
+    renderPwaSteps(`Cómo instalarla en Android (${browserLabel})`, [
+      "Toca <strong>Instalar App Web</strong> a la izquierda (o menú <code>⋮</code> → <strong>Instalar aplicación</strong>).",
+      "Confirma <strong>Instalar</strong>: aparece en tu pantalla principal sin avisos de Play Protect.",
+      "Si vas a campamento sin señal y quieres bajar los 883 PDFs, usa la pestaña <strong>Android</strong>."
+    ]);
+  } else if (isMacDesktop && isSafari) {
+    if (recPwa) recPwa.classList.remove("hidden");
+    renderPwaSteps("Cómo instalarla en Mac (Safari)", [
+      "En la barra superior de Safari abre <strong>Archivo → Agregar al Dock</strong> (o botón <strong>Compartir → Agregar al Dock</strong>).",
+      "Pulsa <strong>Agregar</strong> para fijar BiblioTech Scout con su ícono en tu Dock.",
+      "Ábrela directo desde el Dock como una aplicación independiente en macOS."
+    ]);
+  } else if (isMacDesktop) {
+    if (recPwa) recPwa.classList.remove("hidden");
+    renderPwaSteps(`Cómo instalarla en Mac (${browserLabel})`, [
+      "Haz clic en <strong>Instalar App Web</strong> (o en el ícono de instalar dentro de la barra de direcciones).",
+      "Confirma <strong>Instalar</strong> para abrirla en su propia ventana en macOS.",
+      "Encuéntrala siempre en Aplicaciones, Spotlight o fíjala en tu Dock."
+    ]);
+  } else if (isWinDesktop || isLinuxDesktop) {
+    if (recPwa) recPwa.classList.remove("hidden");
+    const osName = isWinDesktop ? "Windows" : "Linux";
+    if (isFirefox) {
+      renderPwaSteps(`Cómo usarla en ${osName} (Firefox)`, [
+        "Firefox aún no instala apps web en 1 clic: ábrela en <strong>Chrome</strong> o <strong>Edge</strong> para instalarla como ventana propia.",
+        "También puedes pulsar <strong>Guardar preguntas sin señal</strong> y fijar esta pestaña en tus marcadores.",
+        "Todas las herramientas, el Editor PDF y las 21,331 respuestas ya funcionan completas aquí."
+      ]);
+    } else {
+      renderPwaSteps(`Cómo instalarla en ${osName} (${browserLabel})`, [
+        "Haz clic en <strong>Instalar App Web</strong> a la izquierda (o en el ícono de instalar de la barra superior).",
+        "Confirma <strong>Instalar</strong> en la ventana emergente del navegador.",
+        "Ábrela directo desde tu escritorio o menú Inicio como app dedicada."
+      ]);
+    }
+  }
+
   // Instalador real de PWA (beforeinstallprompt + estado Service Worker + respaldo por sistema)
   let deferredPwaPrompt = null;
   const pwaStatusBadge = document.getElementById("pwaStatusBadge");
@@ -7649,25 +7729,34 @@ function setupIosExperience() {
         (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
     if (installedNow) {
       if (pwaStatusBadge) {
-        pwaStatusBadge.textContent = "App Web (PWA) instalada";
+        pwaStatusBadge.textContent = "App instalada";
         pwaStatusBadge.classList.add("ready");
       }
       if (btnInstallPwaLabel) btnInstallPwaLabel.textContent = "App Web ya instalada";
-      if (btnInstallPwaSub) btnInstallPwaSub.textContent = "Ya abres BiblioTech Scout en modo app";
+      if (btnInstallPwaSub) btnInstallPwaSub.textContent = "Ya abres BiblioTech en modo app";
       return;
     }
     if (deferredPwaPrompt) {
       if (pwaStatusBadge) {
-        pwaStatusBadge.textContent = "Lista para instalar en 1 clic";
+        pwaStatusBadge.textContent = "Lista en 1 clic";
         pwaStatusBadge.classList.add("ready");
       }
-      if (btnInstallPwaLabel) btnInstallPwaLabel.textContent = "Instalar App Web (PWA) ahora";
-      if (btnInstallPwaSub) btnInstallPwaSub.textContent = "1 toque · Sin Play Store ni archivo APK";
+      if (btnInstallPwaLabel) btnInstallPwaLabel.textContent = "Instalar App Web ahora";
+      if (btnInstallPwaSub) btnInstallPwaSub.textContent = `1 clic en ${browserLabel} · Gratis`;
+      return;
+    }
+    if (isMacDesktop && isSafari) {
+      if (pwaStatusBadge) {
+        pwaStatusBadge.textContent = "Compatible con Dock de Mac";
+        pwaStatusBadge.classList.add("ready");
+      }
+      if (btnInstallPwaLabel) btnInstallPwaLabel.textContent = "Agregar al Dock (Mac)";
+      if (btnInstallPwaSub) btnInstallPwaSub.textContent = "Safari: Archivo → Agregar al Dock";
       return;
     }
     if (pwaStatusBadge) {
       const hasSw = "serviceWorker" in navigator;
-      pwaStatusBadge.textContent = hasSw ? "PWA activa en este navegador" : "Disponible en Chrome / Safari";
+      pwaStatusBadge.textContent = hasSw ? "Disponible aquí" : "Disponible en Chrome / Safari";
       pwaStatusBadge.classList.toggle("ready", hasSw);
     }
   };
@@ -7681,7 +7770,7 @@ function setupIosExperience() {
   window.addEventListener("appinstalled", () => {
     deferredPwaPrompt = null;
     syncPwaInstallUi();
-    showWebToast("BiblioTech Scout quedó instalada como App Web (PWA) en tu dispositivo.");
+    showWebToast("BiblioTech Scout quedó instalada como App Web en tu dispositivo.");
     enqueueAnonTelemetry({ t: "ui_accion", label: "pwa_installed" }, false);
   });
 
@@ -7692,27 +7781,36 @@ function setupIosExperience() {
           deferredPwaPrompt.prompt();
           const choice = await deferredPwaPrompt.userChoice;
           if (choice && choice.outcome === "accepted") {
-            showWebToast("Instalando App Web (PWA) de BiblioTech Scout...");
+            showWebToast("Instalando App Web de BiblioTech Scout...");
           }
           deferredPwaPrompt = null;
           syncPwaInstallUi();
           return;
         } catch (_) {}
       }
-      const ua = (navigator && navigator.userAgent) || "";
       if (IS_APPLE_TOUCH) {
         setPlatform("ios");
-        showWebToast("En Safari toca Compartir → Agregar a pantalla de inicio (Abrir como app web).");
-      } else if (/Android/i.test(ua)) {
+        showWebToast("En Safari toca Compartir → Agregar a pantalla de inicio.");
+      } else if (isMacDesktop && isSafari) {
         if (pwaInstallHint) {
-          pwaInstallHint.textContent = "Abre el menú ⋮ (arriba a la derecha en Chrome/Edge) y toca «Instalar aplicación» o «Agregar a la pantalla principal».";
+          pwaInstallHint.textContent = "En Safari de Mac abre Archivo → Agregar al Dock (o botón Compartir → Agregar al Dock).";
+        }
+        showWebToast("En Safari de Mac: Archivo → Agregar al Dock.");
+      } else if (isAndroidBrowser) {
+        if (pwaInstallHint) {
+          pwaInstallHint.textContent = "Abre el menú ⋮ del navegador (arriba a la derecha) y toca «Instalar aplicación».";
         }
         showWebToast("En Android abre el menú ⋮ del navegador → Instalar aplicación.");
+      } else if (isFirefox) {
+        if (pwaInstallHint) {
+          pwaInstallHint.textContent = "Para instalar en 1 clic abre BiblioTech en Chrome o Edge (o guárdala en marcadores).";
+        }
+        showWebToast("Para instalar como app en PC/Mac abre este sitio en Chrome o Edge.");
       } else {
         if (pwaInstallHint) {
-          pwaInstallHint.textContent = "En Chrome o Edge de escritorio haz clic en el ícono de Instalar en la barra de direcciones (o Menú ⋮ → Guardar y compartir → Instalar página como app).";
+          pwaInstallHint.textContent = `En ${browserLabel} haz clic en el ícono de instalar de la barra de direcciones (o menú ⋮ → Instalar página como app).`;
         }
-        showWebToast("Haz clic en el ícono de instalar en la barra de direcciones de Chrome o Edge.");
+        showWebToast(`Haz clic en el ícono de instalar en la barra superior de ${browserLabel}.`);
       }
     });
   }
@@ -7732,16 +7830,24 @@ function setupIosExperience() {
 
   const osPill = document.getElementById("appDetectedOsBadge");
   if (osPill) {
-    const ua = (navigator && navigator.userAgent) || "";
-    const isAndroidBrowser = /Android/i.test(ua);
     if (IS_APPLE_TOUCH) {
       osPill.textContent = isStandalone
-        ? "Detectado: iPhone / iPad en modo App Web (PWA) activa"
-        : "Detectado: iPhone / iPad (iOS Safari) · Instálala gratis como App Web (PWA)";
+        ? "Detectado: iPhone / iPad · App Web ya activa"
+        : "Detectado: iPhone / iPad (iOS Safari) · Recomendada: iPhone / iPad";
     } else if (isAndroidBrowser) {
-      osPill.textContent = "Detectado: Android · Usa App Web (PWA) sin APK o elige Android (.apk) para guardar 883 PDFs offline";
+      osPill.textContent = `Detectado: Android (${browserLabel}) · Recomendada: App Web (1 toque) o Android para PDFs offline`;
+    } else if (isMacDesktop) {
+      osPill.textContent = isSafari
+        ? "Detectado: macOS (Safari) · Recomendada: App Web (Agregar al Dock)"
+        : `Detectado: macOS (${browserLabel}) · Recomendada: App Web (1 clic)`;
+    } else if (isWinDesktop) {
+      osPill.textContent = isFirefox
+        ? "Detectado: Windows (Firefox) · Usa Chrome o Edge para instalar en 1 clic"
+        : `Detectado: Windows (${browserLabel}) · Recomendada: App Web (1 clic)`;
+    } else if (isLinuxDesktop) {
+      osPill.textContent = `Detectado: Linux (${browserLabel}) · Recomendada: App Web`;
     } else {
-      osPill.textContent = "Detectado: Escritorio · Instálala como App Web (PWA) o elige Android / iOS abajo";
+      osPill.textContent = "Recomendada: App Web (funciona en celular, PC y Mac)";
     }
     osPill.classList.remove("hidden");
   }
@@ -7765,13 +7871,13 @@ function setupIosExperience() {
   setupGlobalShortcuts();
 }
 
-const APP_WEB_VERSION = "12.2.1";
-const APP_MOBILE_VERSION = "6.2.1";
+const APP_WEB_VERSION = "12.2.2";
+const APP_MOBILE_VERSION = "6.2.2";
 const APP_COOKIE_SCHEMA = "9.7";
 const BT_SEEN_VERSION_KEY = "bt_seen_app_version_v1";
 const BT_COOKIE_SCHEMA_KEY = "bt_cookie_schema_v1";
 const BT_ACK_REMOTE_VER_KEY = "bt_ack_remote_version_v1";
-const WEB_OFFLINE_CACHE = "bibliotech-scout-v77";
+const WEB_OFFLINE_CACHE = "bibliotech-scout-v78";
 const WEB_OFFLINE_META_KEY = "bt_web_offline_meta_v1";
 
 function setupVersionAndUpdateChecker() {
@@ -19596,6 +19702,27 @@ function setupAutofillQrSharing() {
 }
 
 const BT_RELEASE_NOTES = [
+  {
+    id: "12.2.2",
+    version: "Web v12.2.2 / APK v6.2.2",
+    date: "28/12/2026",
+    sections: {
+      added: [
+        "Acceso directo de Descarga / Instalación en la barra superior junto a Ajustes (en escritorio y móvil).",
+        "Detección automática de sistema y navegador (Windows, macOS Safari/Chrome, Linux, Android e iPhone/iPad) con etiqueta «Recomendada» y pasos breves adaptados a cada dispositivo, incluyendo Agregar al Dock en macOS."
+      ],
+      improved: [
+        "Apartado Instalar BiblioTech más breve, claro y amigable, con detalles técnicos de archivo en formato discreto."
+      ],
+      changed: [],
+      removed: []
+    },
+    items: [
+      "Ícono directo de descarga/instalación en la cabecera junto a Ajustes.",
+      "Detección inteligente por sistema y navegador (incluyendo macOS Safari → Agregar al Dock) con insignia «Recomendada».",
+      "Instrucciones más cortas, claras y amigables para instalar en celular, PC o Mac."
+    ]
+  },
   {
     id: "12.2.1",
     version: "Web v12.2.1 / APK v6.2.1",

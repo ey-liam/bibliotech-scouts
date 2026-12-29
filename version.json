@@ -1,8 +1,8 @@
 {
-  "version": "12.2.1",
-  "mobileVersion": "6.2.1",
-  "cache": "bibliotech-scout-v77",
+  "version": "12.2.2",
+  "mobileVersion": "6.2.2",
+  "cache": "bibliotech-scout-v78",
   "releasedAt": "2026-12-28",
   "schemaCookieVersion": "9.7",
-  "notes": "Versión 12.2.1 / Mobile 6.2.1: Pestaña e instalador directo de App Web (PWA) en Descarga con comparativa frente al APK, corrección menor de 82 fichas FES y 21,331 preguntas verificadas."
+  "notes": "Versión 12.2.2 / Mobile 6.2.2: Ícono directo de descarga/instalación en cabecera, detección por sistema y navegador (incluyendo macOS Safari → Agregar al Dock) con insignia «Recomendada» y guía resumida."
 }

@@ -6397,6 +6397,48 @@ html[data-camp-mode="true"] .app-ios-status-pill { color: #c4b5fd; }
   line-height: 1.42;
 }
 
+.app-platform-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.bt-rec-pill {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 0.12rem 0.46rem;
+  border-radius: var(--radius-pill);
+  background: rgba(22, 163, 74, 0.16);
+  color: var(--bt-ink-ok);
+  line-height: 1.2;
+}
+
+.app-platform-tab.active .bt-rec-pill {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.app-download-meta-subtle {
+  font-size: 0.74rem !important;
+  color: var(--ink-3) !important;
+  opacity: 0.88;
+}
+
+.app-download-meta-subtle code {
+  font-size: 0.72rem;
+}
+
+.btn-header-download.is-active {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+html[data-camp-mode="true"] .btn-header-download.is-active {
+  color: #c4b5fd;
+}
+
 @media (max-width: 560px) {
   .bt-pwa-compare-grid {
     grid-template-columns: 1fr;

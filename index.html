@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=64" />
+  <link rel="stylesheet" href="styles.css?v=65" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -175,6 +175,22 @@
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="bt-icon-btn btn-header-download"
+          id="btnHeaderDownload"
+          data-bt-go-view="descarga"
+          data-bt-native-open-offline="1"
+          title="Instalar app o descargar sin conexión"
+          aria-label="Instalar app o descargar sin conexión"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
         </button>
 
@@ -2775,32 +2791,35 @@
       <div class="container">
         <div class="app-download-shell">
           <div class="app-download-copy">
-            <span class="app-download-eyebrow">App Web (PWA) · Android (.apk) · iPhone / iPad · 6.2.1 Mobile · Web 12.2.1</span>
-            <h2 class="app-download-title">Descarga e instalación</h2>
+            <span class="app-download-eyebrow">App Web · Android · iPhone / iPad · PC y Mac · v12.2.2</span>
+            <h2 class="app-download-title">Instalar BiblioTech</h2>
             <p class="app-download-subtitle">
-              Puedes instalar BiblioTech Scout en 1 toque como <strong>App Web (PWA)</strong> sin Play Store ni APK, o descargar el <strong>APK Android</strong> para llevar los 883 PDFs sin señal.
+              Llévala como app en tu pantalla principal o escritorio, gratis y sin anuncios.
             </p>
             <p id="appDetectedOsBadge" class="app-detected-os-pill hidden" aria-live="polite"></p>
 
             <div class="app-platform-tabs bt-tabs" role="tablist" aria-label="Elegir modo de instalación">
               <button type="button" class="app-platform-tab active" id="tabAppPwa" role="tab" aria-selected="true" aria-controls="paneAppPwa">
-                App Web (PWA)
+                <span>App Web</span>
+                <span id="recBadgePwa" class="bt-rec-pill hidden">Recomendada</span>
               </button>
               <button type="button" class="app-platform-tab" id="tabAppAndroid" role="tab" aria-selected="false" aria-controls="paneAppAndroid">
-                Android (.apk)
+                <span>Android</span>
+                <span id="recBadgeAndroid" class="bt-rec-pill hidden">PDFs offline</span>
               </button>
               <button type="button" class="app-platform-tab" id="tabAppIos" role="tab" aria-selected="false" aria-controls="paneAppIos">
-                iPhone / iPad (iOS)
+                <span>iPhone / iPad</span>
+                <span id="recBadgeIos" class="bt-rec-pill hidden">Recomendada</span>
               </button>
             </div>
 
             <div id="paneAppPwa" class="app-platform-pane" role="tabpanel" aria-labelledby="tabAppPwa">
               <div class="bt-pwa-explainer">
                 <div class="bt-pwa-status-row">
-                  <strong>¿Qué es una PWA (App Web)?</strong>
-                  <span id="pwaStatusBadge" class="ios-offline-badge">Verificando soporte...</span>
+                  <strong>Instalación directa desde tu navegador</strong>
+                  <span id="pwaStatusBadge" class="ios-offline-badge">Verificando...</span>
                 </div>
-                <p>Es este mismo sitio instalado directo desde tu navegador (<strong>Chrome, Edge o Safari</strong>) como una app con ícono en tu pantalla principal: abre a pantalla completa, se actualiza sola, funciona sin señal y <strong>no requiere tiendas, archivos APK ni avisos de Play Protect</strong>.</p>
+                <p>Funciona en <strong>celular, PC y Mac</strong>: crea su ícono en tu pantalla o Dock, abre como app propia, se actualiza sola y no muestra avisos de seguridad.</p>
               </div>
 
               <div class="app-download-actions">
@@ -2809,43 +2828,47 @@
                     <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14" />
                   </svg>
                   <span>
-                    <strong id="btnInstallPwaLabel">Instalar App Web (PWA)</strong>
-                    <small id="btnInstallPwaSub">Gratis · Android, iPhone y PC · Sin APK</small>
+                    <strong id="btnInstallPwaLabel">Instalar App Web</strong>
+                    <small id="btnInstallPwaSub">1 clic · Celular, PC y Mac</small>
                   </span>
                 </button>
                 <button type="button" id="btnPwaPrepareOffline" class="bt-btn bt-btn--secondary">
-                  Guardar preguntas offline (~17 MB)
+                  Guardar preguntas sin señal
                 </button>
               </div>
 
-              <p id="pwaInstallHint" class="app-download-meta">
-                Compatible con Chrome, Edge y Brave en Android/PC y Safari en iPhone/iPad. Tus notas, guardados y perfil local se conservan en tu dispositivo.
+              <p id="pwaInstallHint" class="app-download-meta app-download-meta-subtle">
+                App Web (PWA) · Sin tiendas ni instaladores externos · Caché offline opcional (~17 MB).
               </p>
             </div>
 
             <div id="paneAppAndroid" class="app-platform-pane hidden" role="tabpanel" aria-labelledby="tabAppAndroid">
+              <div class="bt-pwa-explainer">
+                <div class="bt-pwa-status-row">
+                  <strong>App Android completa para campamentos</strong>
+                  <span class="ios-offline-badge ready">883 PDFs offline</span>
+                </div>
+                <p>Ideal si vas a zonas sin señal: incluye gestor nativo para descargar al teléfono los manuales oficiales que elijas y leerlos sin internet.</p>
+              </div>
+
               <div class="app-download-actions">
                 <a class="bt-btn bt-btn--primary app-download-btn" href="https://github.com/ey-liam/bibliotech-scouts-app/releases/latest/download/bibliotech-scout.apk" rel="noopener">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14" />
                   </svg>
                   <span>
-                    <strong>Descargar APK</strong>
-                    <small>Última versión · Android 7 o superior</small>
+                    <strong>Descargar para Android</strong>
+                    <small>Android 7 o superior · Gratis</small>
                   </span>
                 </a>
                 <a class="bt-btn bt-btn--secondary app-download-releases" href="https://github.com/ey-liam/bibliotech-scouts-app/releases/latest" target="_blank" rel="noopener noreferrer">
-                  Ver notas de la versión ↗
+                  Novedades ↗
                 </a>
               </div>
 
-              <p class="app-download-meta">
-                Archivo: <code>bibliotech-scout.apk</code> · Aprox. 53 MB · Firma oficial ·
-                <a href="https://github.com/ey-liam/bibliotech-scouts-app/releases/latest/download/bibliotech-scout.apk.sha256" target="_blank" rel="noopener noreferrer">Verificar SHA-256 ↗</a>
-              </p>
-
-              <p class="app-download-safe">
-                <strong>Aplicación segura y de código abierto.</strong> Compilada desde el repositorio público de BiblioTech Scout y firmada con la clave oficial del proyecto.
+              <p class="app-download-meta app-download-meta-subtle">
+                Paquete oficial firmado: <code>bibliotech-scout.apk</code> (~53 MB) · Código abierto ·
+                <a href="https://github.com/ey-liam/bibliotech-scouts-app/releases/latest/download/bibliotech-scout.apk.sha256" target="_blank" rel="noopener noreferrer">SHA-256 ↗</a>
               </p>
             </div>
 
@@ -2894,77 +2917,74 @@
           </div>
 
           <div class="app-download-guide" id="appGuidePwa">
-            <h3>Cómo instalar la App Web (PWA) en 10 segundos</h3>
-            <ol class="app-download-steps">
+            <h3 id="pwaGuideTitle">Cómo instalarla en tu dispositivo</h3>
+            <ol id="pwaGuideSteps" class="app-download-steps">
               <li>
                 <span class="app-download-step-num" aria-hidden="true">1</span>
-                <p><strong>Android (Chrome / Edge):</strong> pulsa <strong>Instalar App Web (PWA)</strong> a la izquierda o abre el menú <code>⋮</code> → <strong>Instalar aplicación</strong>.</p>
+                <p><strong>Windows / PC (Chrome o Edge):</strong> pulsa <strong>Instalar App Web</strong> o el ícono de instalar en la barra de direcciones.</p>
               </li>
               <li>
                 <span class="app-download-step-num" aria-hidden="true">2</span>
-                <p><strong>iPhone / iPad (Safari):</strong> toca <strong>Compartir</strong> → <strong>Agregar a pantalla de inicio</strong> con <em>Abrir como app web</em> activo.</p>
+                <p><strong>Mac (Safari):</strong> abre el menú <strong>Archivo → Agregar al Dock</strong> (en Chrome/Edge usa <strong>Instalar App Web</strong>).</p>
               </li>
               <li>
                 <span class="app-download-step-num" aria-hidden="true">3</span>
-                <p><strong>Computadora (Chrome / Edge):</strong> haz clic en el ícono de instalar en la barra de direcciones para abrirla como ventana propia.</p>
+                <p><strong>Celular (Android / iPhone):</strong> en Chrome toca <strong>Instalar App Web</strong>; en Safari toca <strong>Compartir → Agregar a inicio</strong>.</p>
               </li>
             </ol>
             <div class="bt-pwa-compare-grid">
               <div class="bt-pwa-compare-card">
-                <strong>App Web (PWA)</strong>
-                <p>Recomendada para empezar: sin APK, sin Play Protect, funciona en Android, iOS y PC, y guarda las 21,331 preguntas offline.</p>
+                <strong>App Web (rápida)</strong>
+                <p>1 clic en celular, PC y Mac. Sin tiendas, se actualiza sola y guarda las preguntas offline.</p>
               </div>
               <div class="bt-pwa-compare-card">
-                <strong>Android (.apk)</strong>
-                <p>Ideal para campamentos sin señal: añade descarga local de cualquiera de los 883 PDFs y lector nativo en Android.</p>
+                <strong>Android (campamento)</strong>
+                <p>Añade descarga de cualquiera de los 883 PDFs dentro del teléfono para abrirlos sin señal.</p>
               </div>
             </div>
           </div>
 
           <div class="app-download-guide hidden" id="appGuideAndroid">
-            <h3>Cómo descargarla e instalarla en Android</h3>
+            <h3>Cómo instalarla en Android</h3>
             <ol class="app-download-steps">
               <li>
                 <span class="app-download-step-num" aria-hidden="true">1</span>
-                <p><strong>Descarga el APK.</strong> Pulsa el botón y espera a que termine la descarga en tu navegador.</p>
+                <p>Pulsa <strong>Descargar para Android</strong> y abre el archivo al terminar.</p>
               </li>
               <li>
                 <span class="app-download-step-num" aria-hidden="true">2</span>
-                <p><strong>Permite la instalación.</strong> Abre el archivo desde Descargas y autoriza instalar apps desde tu navegador si Android lo pide.</p>
+                <p>Si Android lo pide, permite instalar desde tu navegador y confirma <strong>Instalar</strong>.</p>
               </li>
               <li>
                 <span class="app-download-step-num" aria-hidden="true">3</span>
-                <p><strong>Instala y abre.</strong> Si ya tenías la app, instala encima para conservar tus archivos y notas.</p>
+                <p>Si ya la tenías, instala encima para conservar tus documentos y notas.</p>
               </li>
             </ol>
             <div class="app-download-alert">
-              <strong>Si aparece el aviso de Play Protect</strong>
-              <p>Pulsa <strong>Analizar app</strong> para verificarla o <strong>Más detalles → Instalar de todos modos</strong>. Descarga únicamente desde este enlace oficial.</p>
+              <strong>Si aparece Play Protect</strong>
+              <p>Toca <strong>Analizar app</strong> o <strong>Más detalles → Instalar de todos modos</strong>. Es normal por no distribuirse desde Play Store.</p>
             </div>
-            <p class="app-download-update-note">
-              La app actualiza contenido automáticamente cuando tienes internet desde <strong>Ajustes → Actualizaciones</strong>.
-            </p>
           </div>
 
           <div class="app-download-guide hidden" id="appGuideIos">
-            <h3>Cómo instalarla en iPhone o iPad (Safari)</h3>
+            <h3>Cómo instalarla en iPhone o iPad</h3>
             <ol class="app-download-steps">
               <li>
                 <span class="app-download-step-num" aria-hidden="true">1</span>
-                <p><strong>Abre en Safari</strong> en <code>https://ey-liam.github.io/bibliotech-scouts/</code>.</p>
+                <p>Abre BiblioTech en <strong>Safari</strong>.</p>
               </li>
               <li>
                 <span class="app-download-step-num" aria-hidden="true">2</span>
-                <p><strong>Pulsa Compartir</strong> y selecciona <strong>Agregar a pantalla de inicio</strong>.</p>
+                <p>Toca <strong>Compartir</strong> y elige <strong>Agregar a pantalla de inicio</strong>.</p>
               </li>
               <li>
                 <span class="app-download-step-num" aria-hidden="true">3</span>
-                <p><strong>Activa «Abrir como app web»</strong> y toca <strong>Agregar</strong> para usarla a pantalla completa.</p>
+                <p>Deja activo <strong>Abrir como app web</strong> y pulsa <strong>Agregar</strong>.</p>
               </li>
             </ol>
             <div class="app-download-alert">
-              <strong>Lectura de PDFs y modo sin conexión en iOS</strong>
-              <p>Si estás en zona sin señal real, apaga Wi-Fi y Datos móviles antes de abrir la App Web para cargar al instante desde caché.</p>
+              <strong>Sin señal en campamento</strong>
+              <p>Activa primero <strong>Descargar modo sin conexión</strong> a la izquierda; sin cobertura, desactiva Wi-Fi y datos antes de abrir la app.</p>
             </div>
           </div>
         </div>
@@ -3222,7 +3242,7 @@
 
       <div class="footer-legal-disclaimer">
         <p class="footer-db-cutoff">
-          Base de datos: 28/12/2026 (883 documentos · 21,331 entradas) · v12.2.1 Web - 6.2.1 Mobile (28/12/2026) ·
+          Base de datos: 28/12/2026 (883 documentos · 21,331 entradas) · v12.2.2 Web - 6.2.2 Mobile (28/12/2026) ·
           <button type="button" id="openConsentModalBtn" class="footer-privacy-btn">Privacidad y cookies</button> ·
           <button type="button" id="openSettingsFooterBtn" class="footer-privacy-btn" data-action-open-settings="1">Ajustes y versión</button>
         </p>
@@ -3609,7 +3629,7 @@
       </div>
 
       <div class="bt-whatsnew-meta-row">
-        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v12.2.1</span>
+        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v12.2.2</span>
         <span id="whatsNewDateLabel" class="bt-changelog-item-date">24/12/2026</span>
       </div>
 
@@ -3967,7 +3987,7 @@
           <div class="bt-setting-block bt-settings-update-card">
             <div class="bt-setting-block-head">
               <div>
-                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v12.2.1</span>
+                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v12.2.2</span>
                 <h4 style="margin-top:0.4rem;">Recargar y Buscar Actualización</h4>
                 <p id="settingsPlatformDesc">Limpia la caché local y recarga el sitio desde aquí.</p>
               </div>
@@ -4102,6 +4122,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=64"></script>
+  <script src="app.js?v=65"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 **Proyecto sin fines de lucro · Creador:** Liam Durán · Comunidad de Caminantes · Provincia Tláhuac-Xochimilco  
 **Contacto:** `rdc.tlxh@gmail.com`  
 **Fuentes documentales:** Documentos oficiales de la Asociación de Scouts de México, A.C. (ASMAC) y World Scouting (WOSM)  
-**Base de datos:** 28/12/2026 • **Versión:** `12.2.1` (Web) • `6.2.1` Mobile  
+**Base de datos:** 28/12/2026 • **Versión:** `12.2.2` (Web) • `6.2.2` Mobile  
 **Sitio web público:** https://ey-liam.github.io/bibliotech-scouts/  
 **App Android oficial (APK):** https://github.com/ey-liam/bibliotech-scouts-app/releases
 
@@ -15,8 +15,8 @@
 
 - **Acceso inmediato desde navegador:** Todas las herramientas de búsqueda (`21,331` consultas documentadas con enlaces cruzados), el catálogo oficial (`883` documentos oficiales visibles, `1,035` entradas indexadas y `664` con nomenclatura oficial ASMAC/WOSM), los 8 espacios principales independientes (**Inicio**, **Guía** con pestaña oficial **Foros y Red**, **Biblioteca**, **Ejes Temáticos**, **Skills**, **Editor de archivos**, **Agentes de Cambio** y **La Fogata**), el **Estudio de Compartir** (WhatsApp y tarjetas estéticas 9:16/1:1 para Instagram con QR), el modo oscuro, el visor PDF por página con streaming inteligente para archivos pesados (`50 MB` a `300+ MB`), y el Editor de archivos (16 plantillas oficiales conectadas directo desde el visor con `Llenar en Editor`, firma digital multifirmante y tinta azul oficial) funcionan directamente desde cualquier navegador de escritorio, tablet o celular.
 - **Uso sin conexión (Offline):**
-  - **App Web instalable (PWA — Android, iPhone y PC):** instálala gratis en 1 toque desde **Descarga → App Web (PWA)** (sin Play Store ni APK) con soporte offline en `sw.js` `v77`.
-  - **En Android (APK oficial `v6.2.1`):** la app nativa empaca el acervo e interfaz para abrirlos en todo momento y añade gestor de descargas offline de los `883` documentos oficiales.
+  - **App Web instalable (PWA — Android, iPhone, PC y Mac):** instálala gratis en 1 toque desde el ícono de descarga en la cabecera (`App Web`, compatible también con macOS Safari *Agregar al Dock*) con soporte offline en `sw.js` `v78`.
+  - **En Android (APK oficial `v6.2.2`):** la app nativa empaca el acervo e interfaz para abrirlos en todo momento y añade gestor de descargas offline de los `883` documentos oficiales.
 
 ---
 
