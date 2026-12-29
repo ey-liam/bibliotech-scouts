@@ -1570,6 +1570,24 @@
       "topic_id": "foros_provinciales_representantes_coordinadores_asesores_evaluacion",
       "section": "general",
       "category": "Foros y Participación Juvenil"
+    },
+    {
+      "q": "¿Qué es la PWA (App Web) de BiblioTech Scout y cómo se instala sin descargar APK?",
+      "a": "La **PWA (App Web instalable)** es la misma plataforma de BiblioTech Scout instalada directamente desde tu navegador (**Chrome, Edge o Safari**) como una aplicación en tu pantalla principal, **100% gratis, sin tiendas, sin bajar archivos APK y sin avisos de Google Play Protect**:\n- **En Android (Chrome / Edge):** abre **Menú → Descarga → App Web (PWA)** y pulsa **Instalar App Web (PWA)** (o abre el menú ⋮ del navegador → *Instalar aplicación*).\n- **En iPhone / iPad (Safari):** toca **Compartir → Agregar a pantalla de inicio** activando *Abrir como app web*.\n- **En computadora (Chrome / Edge):** haz clic en el ícono de instalar en la barra de direcciones o en **Instalar App Web (PWA)**.\n- **¿Cuándo elegir PWA vs. APK Android?** La **PWA** es ideal para empezar al instante y guardar las 21,331 preguntas y el catálogo sin conexión (~17 MB); el **APK Android** suma además el gestor nativo para descargar al almacenamiento del teléfono cualquiera de los 883 documentos PDF para leerlos sin señal en campamento.",
+      "doc_id": "",
+      "related_doc_ids": [],
+      "topic_id": "que_es_bibliotech_scout_app_y_creador",
+      "section": "general",
+      "category": "BiblioTech Scout y App"
+    },
+    {
+      "q": "¿Cómo compartir una respuesta, documento, clave o guía en WhatsApp e Instagram desde BiblioTech Scout?",
+      "a": "En cada **respuesta del buscador**, **documento abierto**, **Skills (Claves, Nudos y Mochila)** y en la guía de **Foros y Red**, toca el botón **Compartir** para abrir el estudio visual:\n1. Elige formato **Historia IG (9:16)** (1080x1920 con márgenes seguros) o **Post / DM (1:1)** (1080x1080) en tema **Oscuro** o **Claro**.\n2. Toca **Enviar por WhatsApp** para abrir WhatsApp directo con el mensaje y enlace directo (?q= o ?doc=).\n3. Toca **Instagram (Historia / DM)**: en celular abre la hoja nativa del sistema con la tarjeta PNG HD y código QR para enviarla directo a tu Historia o mensaje; en computadora descarga la tarjeta PNG y copia el enlace al portapapeles.",
+      "doc_id": "",
+      "related_doc_ids": [],
+      "topic_id": "que_es_bibliotech_scout_app_y_creador",
+      "section": "general",
+      "category": "BiblioTech Scout y App"
     }
   ]
 }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BiblioTech Scout — Biblioteca, Buscador y Formatos Oficiales ASMAC | By Liam</title>
-  <meta name="description" content="Biblioteca digital y buscador documental scout oficial ASMAC y WOSM: 883 documentos (220 FAES, 82 FES), Editor de Formatos PDF, Foros Provinciales y Red de Jóvenes, 4 Ejes PJOS, Skills de campo y 21,329 preguntas con fuentes." />
+  <meta name="description" content="Biblioteca digital y buscador documental scout oficial ASMAC y WOSM: 883 documentos (220 FAES, 82 FES), Editor de Formatos PDF, Foros Provinciales y Red de Jóvenes, 4 Ejes PJOS, Skills de campo y 21,331 preguntas con fuentes." />
   <meta name="author" content="Liam Durán - Provincia TLXH" />
   <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)" />
@@ -25,7 +25,7 @@
   <meta property="og:site_name" content="BiblioTech Scout" />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:title" content="BiblioTech Scout — Biblioteca y Buscador Oficial ASMAC" />
-  <meta property="og:description" content="Consulta 883 documentos oficiales ASMAC y WOSM, 220 FAES, 82 especialidades FES, Foros Provinciales, 4 Ejes del PJOS, Skills offline, Editor PDF y 21,329 preguntas con fuentes." />
+  <meta property="og:description" content="Consulta 883 documentos oficiales ASMAC y WOSM, 220 FAES, 82 especialidades FES, Foros Provinciales, 4 Ejes del PJOS, Skills offline, Editor PDF y 21,331 preguntas con fuentes." />
   <meta property="og:url" content="https://ey-liam.github.io/bibliotech-scouts/" />
   <meta property="og:image" content="https://ey-liam.github.io/bibliotech-scouts/img/og-bibliotech.png" />
   <meta property="og:image:alt" content="BiblioTech Scout — Biblioteca y Buscador Oficial ASMAC con 883 documentos y 21,329 respuestas" />
@@ -33,7 +33,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BiblioTech Scout — Biblioteca y Buscador Oficial ASMAC" />
-  <meta name="twitter:description" content="883 documentos oficiales ASMAC y WOSM, 21,329 preguntas con fuentes, Editor de Formatos PDF, Foros Provinciales y Skills 100% offline." />
+  <meta name="twitter:description" content="883 documentos oficiales ASMAC y WOSM, 21,331 preguntas con fuentes, Editor de Formatos PDF, Foros Provinciales y Skills 100% offline." />
   <meta name="twitter:image" content="https://ey-liam.github.io/bibliotech-scouts/img/og-bibliotech.png" />
 
   <script type="application/ld+json">
@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=63" />
+  <link rel="stylesheet" href="styles.css?v=64" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -2775,15 +2775,18 @@
       <div class="container">
         <div class="app-download-shell">
           <div class="app-download-copy">
-            <span class="app-download-eyebrow">Android (.apk) · Web App iOS · 6.2.0 Mobile · Web 12.2.0</span>
-            <h2 class="app-download-title">Descarga</h2>
+            <span class="app-download-eyebrow">App Web (PWA) · Android (.apk) · iPhone / iPad · 6.2.1 Mobile · Web 12.2.1</span>
+            <h2 class="app-download-title">Descarga e instalación</h2>
             <p class="app-download-subtitle">
-              Todas las herramientas funcionan directo en tu navegador. Si prefieres llevar la aplicación o el catálogo en tu teléfono, elige plataforma:
+              Puedes instalar BiblioTech Scout en 1 toque como <strong>App Web (PWA)</strong> sin Play Store ni APK, o descargar el <strong>APK Android</strong> para llevar los 883 PDFs sin señal.
             </p>
             <p id="appDetectedOsBadge" class="app-detected-os-pill hidden" aria-live="polite"></p>
 
-            <div class="app-platform-tabs bt-tabs" role="tablist" aria-label="Elegir plataforma móvil">
-              <button type="button" class="app-platform-tab active" id="tabAppAndroid" role="tab" aria-selected="true" aria-controls="paneAppAndroid">
+            <div class="app-platform-tabs bt-tabs" role="tablist" aria-label="Elegir modo de instalación">
+              <button type="button" class="app-platform-tab active" id="tabAppPwa" role="tab" aria-selected="true" aria-controls="paneAppPwa">
+                App Web (PWA)
+              </button>
+              <button type="button" class="app-platform-tab" id="tabAppAndroid" role="tab" aria-selected="false" aria-controls="paneAppAndroid">
                 Android (.apk)
               </button>
               <button type="button" class="app-platform-tab" id="tabAppIos" role="tab" aria-selected="false" aria-controls="paneAppIos">
@@ -2791,7 +2794,36 @@
               </button>
             </div>
 
-            <div id="paneAppAndroid" class="app-platform-pane" role="tabpanel" aria-labelledby="tabAppAndroid">
+            <div id="paneAppPwa" class="app-platform-pane" role="tabpanel" aria-labelledby="tabAppPwa">
+              <div class="bt-pwa-explainer">
+                <div class="bt-pwa-status-row">
+                  <strong>¿Qué es una PWA (App Web)?</strong>
+                  <span id="pwaStatusBadge" class="ios-offline-badge">Verificando soporte...</span>
+                </div>
+                <p>Es este mismo sitio instalado directo desde tu navegador (<strong>Chrome, Edge o Safari</strong>) como una app con ícono en tu pantalla principal: abre a pantalla completa, se actualiza sola, funciona sin señal y <strong>no requiere tiendas, archivos APK ni avisos de Play Protect</strong>.</p>
+              </div>
+
+              <div class="app-download-actions">
+                <button type="button" id="btnInstallPwaDirect" class="bt-btn bt-btn--primary app-download-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14" />
+                  </svg>
+                  <span>
+                    <strong id="btnInstallPwaLabel">Instalar App Web (PWA)</strong>
+                    <small id="btnInstallPwaSub">Gratis · Android, iPhone y PC · Sin APK</small>
+                  </span>
+                </button>
+                <button type="button" id="btnPwaPrepareOffline" class="bt-btn bt-btn--secondary">
+                  Guardar preguntas offline (~17 MB)
+                </button>
+              </div>
+
+              <p id="pwaInstallHint" class="app-download-meta">
+                Compatible con Chrome, Edge y Brave en Android/PC y Safari en iPhone/iPad. Tus notas, guardados y perfil local se conservan en tu dispositivo.
+              </p>
+            </div>
+
+            <div id="paneAppAndroid" class="app-platform-pane hidden" role="tabpanel" aria-labelledby="tabAppAndroid">
               <div class="app-download-actions">
                 <a class="bt-btn bt-btn--primary app-download-btn" href="https://github.com/ey-liam/bibliotech-scouts-app/releases/latest/download/bibliotech-scout.apk" rel="noopener">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -2841,7 +2873,7 @@
                   <span id="iosOfflineStatusBadge" class="ios-offline-badge">Sin descargar</span>
                 </div>
                 <p class="ios-offline-desc">
-                  Guarda las <strong>21,329 preguntas</strong>, el catálogo de 883 documentos y las tablas Excel dentro de Safari (~<code>17 MB</code>) para consultarlos en campamentos sin señal.
+                  Guarda las <strong>21,331 preguntas</strong>, el catálogo de 883 documentos y las tablas Excel dentro de Safari (~<code>17 MB</code>) para consultarlos en campamentos sin señal.
                 </p>
                 <label class="ios-offline-check">
                   <input type="checkbox" id="iosIncludeChunksToggle" />
@@ -2861,7 +2893,35 @@
             </div>
           </div>
 
-          <div class="app-download-guide" id="appGuideAndroid">
+          <div class="app-download-guide" id="appGuidePwa">
+            <h3>Cómo instalar la App Web (PWA) en 10 segundos</h3>
+            <ol class="app-download-steps">
+              <li>
+                <span class="app-download-step-num" aria-hidden="true">1</span>
+                <p><strong>Android (Chrome / Edge):</strong> pulsa <strong>Instalar App Web (PWA)</strong> a la izquierda o abre el menú <code>⋮</code> → <strong>Instalar aplicación</strong>.</p>
+              </li>
+              <li>
+                <span class="app-download-step-num" aria-hidden="true">2</span>
+                <p><strong>iPhone / iPad (Safari):</strong> toca <strong>Compartir</strong> → <strong>Agregar a pantalla de inicio</strong> con <em>Abrir como app web</em> activo.</p>
+              </li>
+              <li>
+                <span class="app-download-step-num" aria-hidden="true">3</span>
+                <p><strong>Computadora (Chrome / Edge):</strong> haz clic en el ícono de instalar en la barra de direcciones para abrirla como ventana propia.</p>
+              </li>
+            </ol>
+            <div class="bt-pwa-compare-grid">
+              <div class="bt-pwa-compare-card">
+                <strong>App Web (PWA)</strong>
+                <p>Recomendada para empezar: sin APK, sin Play Protect, funciona en Android, iOS y PC, y guarda las 21,331 preguntas offline.</p>
+              </div>
+              <div class="bt-pwa-compare-card">
+                <strong>Android (.apk)</strong>
+                <p>Ideal para campamentos sin señal: añade descarga local de cualquiera de los 883 PDFs y lector nativo en Android.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-download-guide hidden" id="appGuideAndroid">
             <h3>Cómo descargarla e instalarla en Android</h3>
             <ol class="app-download-steps">
               <li>
@@ -2931,7 +2991,7 @@
               Plataforma gratuita y de código abierto para consultar documentación oficial vigente de <strong>ASMAC</strong> y <strong>World Scouting (WOSM)</strong>.
             </p>
             <ul class="about-features-list">
-              <li><strong>Buscador:</strong> 21,329 respuestas con cita de documento o página.</li>
+              <li><strong>Buscador:</strong> 21,331 respuestas con cita de documento o página.</li>
               <li><strong>Biblioteca y Guía:</strong> 883 archivos, 220 FAES, 82 FES, Centenario y guías por sección.</li>
               <li><strong>Ejes y Skills:</strong> 4 Ejes PJOS, 20 claves, silbato, nudos, mochila y botiquín.</li>
               <li><strong>Editor y Comunidad:</strong> 16 formatos editables con firma digital, Agentes de Cambio y La Fogata.</li>
@@ -3162,7 +3222,7 @@
 
       <div class="footer-legal-disclaimer">
         <p class="footer-db-cutoff">
-          Base de datos: 28/12/2026 (883 documentos · 21,329 entradas) · v12.2.0 Web - 6.2.0 Mobile (28/12/2026) ·
+          Base de datos: 28/12/2026 (883 documentos · 21,331 entradas) · v12.2.1 Web - 6.2.1 Mobile (28/12/2026) ·
           <button type="button" id="openConsentModalBtn" class="footer-privacy-btn">Privacidad y cookies</button> ·
           <button type="button" id="openSettingsFooterBtn" class="footer-privacy-btn" data-action-open-settings="1">Ajustes y versión</button>
         </p>
@@ -3549,7 +3609,7 @@
       </div>
 
       <div class="bt-whatsnew-meta-row">
-        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v12.2.0</span>
+        <span id="whatsNewVersionBadge" class="bt-setting-pill">Web v12.2.1</span>
         <span id="whatsNewDateLabel" class="bt-changelog-item-date">24/12/2026</span>
       </div>
 
@@ -3813,7 +3873,7 @@
             <div class="bt-setting-block-head">
               <div>
                 <h4>iPhone / iPad (App Web) y Modo sin conexión</h4>
-                <p>Descarga las 21,329 preguntas y el catálogo completo para abrir BiblioTech aunque no tengas cobertura.</p>
+                <p>Descarga las 21,331 preguntas y el catálogo completo para abrir BiblioTech aunque no tengas cobertura.</p>
               </div>
               <span id="settingsOfflineStatusBadge" class="bt-setting-pill">Sin descargar</span>
             </div>
@@ -3907,7 +3967,7 @@
           <div class="bt-setting-block bt-settings-update-card">
             <div class="bt-setting-block-head">
               <div>
-                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v12.2.0</span>
+                <span id="settingsPlatformPill" class="bt-setting-pill">Web · v12.2.1</span>
                 <h4 style="margin-top:0.4rem;">Recargar y Buscar Actualización</h4>
                 <p id="settingsPlatformDesc">Limpia la caché local y recarga el sitio desde aquí.</p>
               </div>
@@ -4042,6 +4102,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=63"></script>
+  <script src="app.js?v=64"></script>
 </body>
 </html>

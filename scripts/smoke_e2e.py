@@ -376,6 +376,10 @@ def run_e2e(test_webkit: bool = False):
             assert not page.locator("#guia-inicio").is_visible(), "Guía de Uso debe estar oculta en vista Descarga"
 
             # Probar descarga Modo Offline iOS / Web y verificación offline real
+            page.click("#tabAppPwa")
+            assert page.locator("#paneAppPwa").is_visible(), "Pestaña App Web (PWA) no visible"
+            assert page.locator("#btnInstallPwaDirect").is_visible(), "Botón Instalar App Web (PWA) no visible"
+            assert "PWA" in page.locator("#pwaStatusBadge").inner_text(), "Estado PWA no inicializó"
             page.click("#tabAppIos")
             page.click("#btnDownloadWebOffline")
             page.wait_for_function(
@@ -656,7 +660,7 @@ def run_e2e(test_webkit: bool = False):
             assert "AÑADIDO" in wn_txt.upper() and "MEJORADO" in wn_txt.upper(), f"Faltan secciones en #whatsNewModal: {wn_txt[:220]}"
             wn_page.click("#whatsNewAcceptBtn")
             wn_page.locator("#whatsNewModal").wait_for(state="hidden", timeout=3000)
-            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "12.2.0", "No guardó versión vista tras cerrar #whatsNewModal"
+            assert wn_page.evaluate("localStorage.getItem('bt_last_seen_version_v1')") == "12.2.1", "No guardó versión vista tras cerrar #whatsNewModal"
             wn_ctx.close()
 
             page.click('.desktop-quick-nav [data-bt-go-view="inicio"]')

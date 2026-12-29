@@ -1,8 +1,8 @@
 {
-  "version": "12.2.0",
-  "mobileVersion": "6.2.0",
-  "cache": "bibliotech-scout-v76",
+  "version": "12.2.1",
+  "mobileVersion": "6.2.1",
+  "cache": "bibliotech-scout-v77",
   "releasedAt": "2026-12-28",
   "schemaCookieVersion": "9.7",
-  "notes": "Versión 12.2.0 / Mobile 6.2.0: Guía oficial de Foros Provinciales y Redes Juveniles (Representantes Juveniles, Coordinadores Entrantes/Salientes, Asesores y Evaluaciones), Estudio de Compartir WhatsApp/Instagram (9:16 y 1:1), 8 páginas SEO indexables para Google y enlaces directos sin modal bloqueante."
+  "notes": "Versión 12.2.1 / Mobile 6.2.1: Pestaña e instalador directo de App Web (PWA) en Descarga con comparativa frente al APK, corrección menor de 82 fichas FES y 21,331 preguntas verificadas."
 }
