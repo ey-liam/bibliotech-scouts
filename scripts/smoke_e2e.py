@@ -52,6 +52,21 @@ def run_e2e(test_webkit: bool = False):
     server = start_server(18775)
     errors = []
     telemetry_reqs = []
+    simulating_offline = {"active": False}
+
+    def on_pageerror(err):
+        msg = str(err)
+        if simulating_offline["active"] and "Failed to fetch" in msg:
+            return
+        errors.append(f"pageerror: {err}")
+
+    def on_console(msg):
+        if msg.type != "error":
+            return
+        txt = msg.text
+        if simulating_offline["active"] and ("ERR_INTERNET_DISCONNECTED" in txt or "Failed to fetch" in txt):
+            return
+        errors.append(f"console.{msg.type}: {txt}")
 
     try:
         with sync_playwright() as p:
@@ -66,8 +81,8 @@ def run_e2e(test_webkit: bool = False):
             ctx.route("**/workers.dev/**", trap_telemetry)
             ctx.route("**/docs.google.com/**", lambda route: route.fulfill(status=200, content_type="text/html", body="<html><body>Mock PDF Viewer</body></html>"))
             page = ctx.new_page()
-            page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
-            page.on("console", lambda msg: errors.append(f"console.{msg.type}: {msg.text}") if msg.type == "error" else None)
+            page.on("pageerror", on_pageerror)
+            page.on("console", on_console)
 
             page.goto("http://127.0.0.1:18775/", wait_until="networkidle")
 
@@ -391,12 +406,19 @@ def run_e2e(test_webkit: bool = False):
             assert "Listo offline" in badge_text, f"Badge inesperado: {badge_text}"
 
             # Simular sin conexión
+            try:
+                page.wait_for_load_state("networkidle", timeout=3000)
+            except Exception:
+                pass
+            simulating_offline["active"] = True
             ctx.set_offline(True)
             page.evaluate("window.dispatchEvent(new Event('offline'))")
             page.wait_for_timeout(150)
             assert not page.locator("#webOfflineNetBanner").evaluate("el => el.classList.contains('hidden')"), "Banner offline no visible"
             ctx.set_offline(False)
             page.evaluate("window.dispatchEvent(new Event('online'))")
+            page.wait_for_timeout(200)
+            simulating_offline["active"] = False
 
             # Probar menú desplegable -> Reportar error o bug -> formulario
             page.click("#navToggle")
